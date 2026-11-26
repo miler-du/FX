@@ -1,4 +1,14 @@
 <!DOCTYPE html>
+<!--
+  HAIYI FX（海奕智研科技.FX）— 外匯／黃金模擬交易練習 App
+  © 2026 海奕智研科技 HAIYI（HAIYI Intelligent Technologies）. All rights reserved. 版權所有，翻印必究。
+
+  本程式之原始碼、介面設計、圖示、文字與編排均為海奕智研科技 HAIYI 之著作，受中華民國著作權法及國際著作權公約保護。
+  未經書面授權，禁止重製、改作、散布、公開傳輸或用於商業用途。
+  This source code, UI design, icons and text are the copyrighted work of HAIYI.
+  No part may be copied, modified, redistributed or used commercially without prior written permission.
+  授權洽詢 Licensing：https://miler-du.github.io/FX/
+-->
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -7,7 +17,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0c1326">
-<title>HAIYI｜駭異科技.FX</title>
+<title>HAIYI｜海奕智研科技.FX</title>
+<meta name="author" content="海奕智研科技 HAIYI">
+<meta name="copyright" content="© 2026 海奕智研科技 HAIYI. All rights reserved.">
 <style>
 :root{--bg:#070b18;--panel:#0c1326;--panel2:#141d38;--line:#1e2a4c;--tx:#e8ecf8;--mut:#8491b4;--cy:#22d3ee;--vi:#8b5cf6;--up:#26a69a;--dn:#ef5350;--buy:#2f7de1;--sell:#e0473f;--warn:#e3b341}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -250,7 +262,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-ca
  #alerts{top:8px}
 }
 
-/* ---- 駭異科技 Circuit Line 圖示與選取狀態 ---- */
+/* ---- HAIYI Circuit Line 圖示與選取狀態 ---- */
 svg.ic{display:block;width:1.25em;height:1.25em;overflow:visible}
 svg.ic .nd{transition:fill .18s,filter .18s}
 #langBtn{position:relative;display:inline-flex;align-items:center;justify-content:center;line-height:1;color:var(--mut);padding:2px 4px;flex:none;font-size:calc(18px*var(--fz,1))}#langBtn svg.ic{width:1.3em;height:1.3em}#langBtn:active{color:var(--tx)}
@@ -260,6 +272,16 @@ svg.ic .nd{transition:fill .18s,filter .18s}
 .stVer{display:block;margin:4px auto 0;background:none;border:0;color:var(--mut);opacity:.7;font-size:calc(12px*var(--fz,1));padding:6px 10px;-webkit-user-select:none;user-select:none}
 .ntOff{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:var(--panel2);color:var(--mut);margin-bottom:10px;font-size:calc(13px*var(--fz,1))}
 .ntList{display:flex;flex-direction:column;gap:8px}.ntMsg{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}.ntMsg .g{flex:1;min-width:0}.ntMsg b{display:block}.ntMsg span{display:block;color:var(--mut);font-size:calc(13px*var(--fz,1));margin-top:2px;line-height:1.5}.ntMsg small{color:var(--mut);white-space:nowrap;font-size:calc(11.5px*var(--fz,1))}
+.slogan{margin:4px 0 0;font-size:calc(11.5px*var(--fz,1));letter-spacing:.12em;font-weight:600;background:linear-gradient(90deg,#22d3ee,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.crFoot{text-align:center;color:var(--mut);opacity:.75;font-size:calc(11px*var(--fz,1));margin:2px 0 0;letter-spacing:.02em}
+.crHero{display:flex;align-items:flex-end;justify-content:space-between;padding:14px;margin-bottom:12px;border-radius:14px;background:linear-gradient(135deg,#22d3ee1c,#8b5cf633);border:1px solid #8b5cf655}.crHero span{color:var(--mut);font-size:calc(12px*var(--fz,1))}
+.crBox{padding:4px 14px}.crBox p{margin:12px 0;line-height:1.7;font-size:calc(13.5px*var(--fz,1))}
+#wmark em{display:block;font-style:normal;font-size:calc(10px*var(--fz,1));letter-spacing:.2em;color:#9aa8d6;margin-top:2px}
+.nwItem.off b{color:var(--tx)}.nwOrig{display:block;margin-top:2px;font-size:calc(11.5px*var(--fz,1));line-height:1.4}.nwSrc.o{color:#c4b5fd;border-color:#8b5cf688}
+.bkNote{padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);margin-bottom:14px}.bkNote p{margin:6px 0 0;color:var(--mut);line-height:1.6;font-size:calc(13px*var(--fz,1))}
+.bkGo{display:flex;align-items:center;gap:12px;flex:1;min-width:0;background:none;border:0;color:var(--tx);text-align:left;padding:0}.bkGo i{display:inline-flex;color:var(--cy)}.bkGo .g small{display:block;color:var(--mut);font-size:calc(11.5px*var(--fz,1))}
+.bkEntry{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);margin:14px 12px;padding:13px 14px;border-radius:12px;border:1px solid #8b5cf666;background:linear-gradient(135deg,#22d3ee12,#8b5cf622);color:var(--tx);text-align:left}
+.bkEntry svg.ic{width:1.4em;height:1.4em;color:var(--cy);flex:none}.bkEntry span{flex:1;font-weight:600}.bkEntry small{display:block;color:var(--mut);font-weight:400;font-size:calc(12px*var(--fz,1))}.bkEntry b{color:var(--mut);font-size:1.3em;font-weight:400}
 #consent{position:fixed;inset:0;z-index:9999;background:radial-gradient(120% 80% at 50% 0%,#162048 0%,#070b18 70%);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);overflow:auto}
 .cBox{width:100%;max-width:520px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 18px;box-shadow:0 0 0 1px #22d3ee22,0 20px 60px #0008}
 .cBrand{font-weight:800;letter-spacing:.3em;background:linear-gradient(90deg,#22d3ee,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:calc(20px*var(--fz,1))}.cBrand small{display:block;letter-spacing:.15em;font-weight:500;color:var(--mut);-webkit-text-fill-color:var(--mut);font-size:calc(11px*var(--fz,1))}
@@ -467,7 +489,7 @@ html.snapOn #snapBar,html.snapOn #snapFrame{display:flex}
 <div id="app">
   <header>
     <button id="menuBtn" aria-label="選單"></button>
-    <div id="brand" data-noi18n><b>HAIYI</b><span>駭異科技.FX</span></div>
+    <div id="brand" data-noi18n><b>HAIYI</b><span>海奕智研科技.FX</span></div>
     <button id="hSym"></button>
     <div id="hPx"><div><small>賣出 Bid</small><span id="hBid" class="num">—</span></div><div><small>買入 Ask</small><span id="hAsk" class="num">—</span></div></div>
     <div id="acctBar"></div>
@@ -485,7 +507,7 @@ html.snapOn #snapBar,html.snapOn #snapFrame{display:flex}
       <div id="ctabsRow"><div id="ctabs"></div><div id="tools"><button id="drawBtn">✎<span class="tx"> 繪圖</span></button><button id="indBtn">ƒ<span class="tx"> 指標</span></button></div></div>
       <div class="tbSub">時間週期</div><div id="tfs"></div><p class="tbHint">往右滑或點圖表即可收起；在圖表上點兩下可叫出週期圓盤。</p></div>
       <div id="tbShade"></div>
-      <div id="cwrap"><canvas id="cv"></canvas><div id="wmark" data-noi18n aria-hidden="true"><b>HAIYI SIMULATION</b><span id="wmTx"></span></div><div id="dbar"></div><button id="goLive">⇥ 最新</button><button id="edgeH" aria-label="開啟工具">‹</button><div id="dial" hidden></div><div id="snapFrame"></div><div id="snapBar"><span>擷取圖表：先調好K線、指標與畫線</span><button id="snapNo">取消</button><button id="snapGo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3"/></svg>擷取</button></div></div>
+      <div id="cwrap"><canvas id="cv"></canvas><div id="wmark" data-noi18n aria-hidden="true"><b>HAIYI SIMULATION</b><em>© HAIYI</em><span id="wmTx"></span></div><div id="dbar"></div><button id="goLive">⇥ 最新</button><button id="edgeH" aria-label="開啟工具">‹</button><div id="dial" hidden></div><div id="snapFrame"></div><div id="snapBar"><span>擷取圖表：先調好K線、指標與畫線</span><button id="snapNo">取消</button><button id="snapGo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3"/></svg>擷取</button></div></div>
       <div id="qbar"><button id="hub" aria-label="時間週期圓盤"></button>
         <button class="b sellbg" id="qSell">賣出<span class="lbl"> SELL</span><small id="qBid">—</small></button>
         <div id="lotBox"><button id="lotM">−</button><input id="lotIn" inputmode="decimal" aria-label="手數"><button id="lotP">＋</button></div>
@@ -541,8 +563,25 @@ html.snapOn #snapBar,html.snapOn #snapFrame{display:flex}
 <div id="alerts"></div>
 <div id="chView"></div>
 <script>
+/* ================= 全域品牌設定（Global Brand Configuration）=================
+   正式核准公司名稱或品牌更新時，只要改這裡，App 內所有地方會一起更新。
+   （原始碼最上方的著作權註解與 <title> 為靜態文字，改名時請一併手動更新） */
+const BRAND={
+  zh:'海奕智研科技',                         // 中文品牌
+  en:'HAIYI Intelligent Technologies',      // 英文品牌
+  mark:'HAIYI',                             // 標誌字
+  product:'HAIYI FX',                       // 產品品牌
+  slogan:'Think Beyond. Build Better.',     // 標語
+  status:'籌備中',                           // 公司狀態（成立前頁面不使用「公司」字樣）
+  year:2026                                 // 著作權年份
+};
+BRAND.app=BRAND.zh+'.FX';                   // 介面上的產品名（例：海奕智研科技.FX）
+BRAND.owner=BRAND.zh+' '+BRAND.mark;        // 著作權人顯示名稱
+function applyBrand(){try{document.title=BRAND.mark+'｜'+BRAND.app;const m=(n,v)=>{const e=document.querySelector(`meta[name="${n}"]`);if(e)e.setAttribute('content',v)};
+  m('author',BRAND.owner);m('copyright',`© ${BRAND.year} ${BRAND.owner}. All rights reserved.`);m('apple-mobile-web-app-title',BRAND.product);
+  const b=document.querySelector('#brand');if(b)b.innerHTML=`<b>${BRAND.mark}</b><span>${BRAND.app}</span>`}catch(_){}}
 'use strict';
-/* ================= 圖示（駭異科技 Circuit Line，GPT 設計・Claude 校正） ================= */
+/* ================= 圖示（HAIYI Circuit Line，GPT 設計・Claude 校正） ================= */
 const IC={"globe": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M3.5 12h17\"/><path d=\"M12 3.5c2.5 2.4 3.7 5.2 3.7 8.5s-1.2 6.1-3.7 8.5c-2.5-2.4-3.7-5.2-3.7-8.5s1.2-6.1 3.7-8.5z\"/><circle class=\"nd\" cx=\"18.7\" cy=\"6.3\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>","refresh": "<path d=\"M19.5 12a7.5 7.5 0 1 1-2.3-5.4\"/><path d=\"M19.6 4v3.8h-3.8\"/><circle class=\"nd\" cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>","cloud": "<path d=\"M7.5 18.5h9.5a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7 10a4.25 4.25 0 0 0 .5 8.5z\"/><path d=\"M10 14.5h4\"/><circle class=\"nd\" cx=\"15.5\" cy=\"14.5\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/>","quotes": "<path d=\"M5 6.5h8\"/><path d=\"M5 11.5h8\"/><path d=\"M5 16.5h8\"/><path d=\"M18 3.5v7\"/><path d=\"M15.5 6 18 3.5 20.5 6\"/><path d=\"M18 13.5v7\"/><path d=\"M15.5 18 18 20.5 20.5 18\"/><circle class=\"nd\" cx=\"4.5\" cy=\"20\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>", "chart": "<path d=\"M6 4.5v3.5M6 14v5\"/><rect x=\"4.5\" y=\"8\" width=\"3\" height=\"6\" rx=\"0.6\"/><path d=\"M12 3v3M12 13.5v4\"/><rect x=\"10.5\" y=\"6\" width=\"3\" height=\"7.5\" rx=\"0.6\"/><path d=\"M18 6.5v3.5M18 15v3\"/><rect x=\"16.5\" y=\"10\" width=\"3\" height=\"5\" rx=\"0.6\"/><circle class=\"nd\" cx=\"12\" cy=\"19.5\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>", "trade": "<path d=\"M4 7h14\"/><path d=\"M15 4l3 3-3 3\"/><path d=\"M20 17H6\"/><path d=\"M9 14l-3 3 3 3\"/><circle class=\"nd\" cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>", "history": "<path d=\"M4 11a8 8 0 1 1 2.4 5.7\"/><path d=\"M4 6v5h5\"/><path d=\"M12 8v4l3 2\"/><circle class=\"nd\" cx=\"5.5\" cy=\"18\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>", "news": "<path d=\"M5 5.5h12.5A1.5 1.5 0 0 1 19 7v10.5A1.5 1.5 0 0 1 17.5 19H7a2 2 0 0 1-2-2V5.5Z\"/><path d=\"M5 8.5H3.75A.75.75 0 0 0 3 9.25V17a2 2 0 0 0 2 2\"/><rect x=\"7.5\" y=\"8\" width=\"4\" height=\"4\" rx=\"0.6\"/><path d=\"M13.5 8.5H16.5\"/><path d=\"M13.5 11.5H16.5\"/><path d=\"M7.5 15H16.5\"/><path d=\"M7.5 17.5H14.5\"/><circle class=\"nd\" cx=\"19\" cy=\"4.5\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>", "info": "<path d=\"M8 3.5h8l4.5 4.5v8L16 20.5H8L3.5 16V8L8 3.5Z\"/><path d=\"M12 11v5\"/><path d=\"M12 8h.01\"/><circle class=\"nd\" cx=\"20.5\" cy=\"16\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>", "bell": "<path d=\"M6.5 9a5.5 5.5 0 1 1 11 0c0 2 .5 3.8 1.8 5.5H4.7C6 12.8 6.5 11 6.5 9Z\"/><path d=\"M10 18.5a2 2 0 0 0 4 0\"/><path d=\"M12 3.5v-1\"/><circle class=\"nd\" cx=\"18.5\" cy=\"6\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>", "gear": "<path d=\"M12 3.5v2\"/><path d=\"M12 18.5v2\"/><path d=\"M20.5 12h-2\"/><path d=\"M5.5 12h-2\"/><path d=\"M18.01 5.99l-1.41 1.41\"/><path d=\"M7.4 16.6l-1.41 1.41\"/><path d=\"M18.01 18.01l-1.41-1.41\"/><path d=\"M7.4 7.4 5.99 5.99\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.75\"/><circle class=\"nd\" cx=\"18.5\" cy=\"5.5\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>", "menu": "<path d=\"M6 7h12\"/><path d=\"M6 12h12\"/><path d=\"M6 17h12\"/><circle class=\"nd\" cx=\"4.5\" cy=\"17\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>"};
 /* 聊天室圖示（Circuit Line） */
 const CHAT_IC={
@@ -600,7 +639,7 @@ const I18N={
 '雲端同步（綁定 Google）':['Cloud sync (Google)','クラウド同期（Google 連携）','클라우드 동기화 (Google 연동)'],'立即同步':['Sync now','今すぐ同期','지금 동기화'],'連線並同步':['Connect & sync','接続して同期','연결 후 동기화'],'解除綁定':['Unlink','連携解除','연동 해제'],
 '使用 Google 帳號登入並同步':['Sign in with Google to sync','Google でログインして同期','Google 로그인 후 동기화'],
 '交易成本設定':['Trading costs','取引コスト設定','거래 비용 설정'],'字體大小':['Font size','文字サイズ','글자 크기'],'畫面校正':['Screen calibration','画面調整','화면 보정'],'單筆最大手數':['Max lots per order','1注文の最大ロット','주문당 최대 랏'],
-'標準':['Standard','標準','표준'],'大':['Large','大','크게'],'特大':['Extra large','特大','아주 크게'],'小':['Small','小','작게'],'交易帳戶':['Trading account','取引口座','거래 계좌'],'備份與還原':['Backup & restore','バックアップと復元','백업 및 복원'],'行情與交易':['Market & trading','相場と取引','시세 및 거래'],'行情金鑰':['Market data key','相場データキー','시세 API 키'],'報價更新與槓桿':['Quotes & leverage','更新間隔とレバレッジ','시세 갱신 및 레버리지'],'交易成本':['Trading costs','取引コスト','거래 비용'],'應用程式':['App','アプリ','앱'],'字體與畫面':['Text & display','文字と画面','글자 및 화면'],'安全性':['Security','セキュリティ','보안'],'設定金鑰密碼':['Set key passcode','キーのパスコードを設定','키 비밀번호 설정'],'變更金鑰密碼':['Change key passcode','キーのパスコードを変更','키 비밀번호 변경'],'忘記金鑰密碼':['Forgot key passcode','キーのパスコードを忘れた','키 비밀번호 분실'],'刪除密碼':['Remove passcode','パスコードを削除','비밀번호 삭제'],'輸入金鑰密碼':['Enter key passcode','キーのパスコードを入力','키 비밀번호 입력'],'未綁定':['Not linked','未連携','미연동'],'已綁定':['Linked','連携済み','연동됨'],'尚未登入':['Not signed in','未ログイン','로그인 안 됨'],'個人':['Personal','個人','개인'],'通知設定':['Notification settings','通知設定','알림 설정'],'目前沒有通知':['No notifications','通知はありません','알림이 없습니다'],'清除全部':['Clear all','すべて消去','모두 지우기'],'合約規格':['Contract specs','取引条件','계약 사양'],'離開創作端':['Exit creator mode','クリエイターモード終了','크리에이터 모드 종료'],'創作端':['Creator','クリエイター','크리에이터'],'用戶專區':['Community','ユーザー','사용자 공간'],'意見回饋問卷':['Feedback survey','フィードバック','의견 설문'],'贊助 HAIYI':['Support HAIYI','HAIYI を支援','HAIYI 후원'],'風險與模擬聲明':['Risk & simulation notice','リスク告知','위험 고지'],'已同意':['Agreed','同意済み','동의함'],'前往贊助頁面':['Go to support page','支援ページへ','후원 페이지로 이동'],'技術指標狀態（客觀讀數）':['Indicator status (objective readings)','テクニカル指標の状態（客観値）','지표 상태 (객관적 수치)']
+'標準':['Standard','標準','표준'],'大':['Large','大','크게'],'特大':['Extra large','特大','아주 크게'],'小':['Small','小','작게'],'交易帳戶':['Trading account','取引口座','거래 계좌'],'備份與還原':['Backup & restore','バックアップと復元','백업 및 복원'],'行情與交易':['Market & trading','相場と取引','시세 및 거래'],'行情金鑰':['Market data key','相場データキー','시세 API 키'],'報價更新與槓桿':['Quotes & leverage','更新間隔とレバレッジ','시세 갱신 및 레버리지'],'交易成本':['Trading costs','取引コスト','거래 비용'],'應用程式':['App','アプリ','앱'],'字體與畫面':['Text & display','文字と画面','글자 및 화면'],'安全性':['Security','セキュリティ','보안'],'設定金鑰密碼':['Set key passcode','キーのパスコードを設定','키 비밀번호 설정'],'變更金鑰密碼':['Change key passcode','キーのパスコードを変更','키 비밀번호 변경'],'忘記金鑰密碼':['Forgot key passcode','キーのパスコードを忘れた','키 비밀번호 분실'],'刪除密碼':['Remove passcode','パスコードを削除','비밀번호 삭제'],'輸入金鑰密碼':['Enter key passcode','キーのパスコードを入力','키 비밀번호 입력'],'未綁定':['Not linked','未連携','미연동'],'已綁定':['Linked','連携済み','연동됨'],'尚未登入':['Not signed in','未ログイン','로그인 안 됨'],'個人':['Personal','個人','개인'],'關於與著作權':['About & copyright','このアプリと著作権','정보 및 저작권'],'通知設定':['Notification settings','通知設定','알림 설정'],'目前沒有通知':['No notifications','通知はありません','알림이 없습니다'],'清除全部':['Clear all','すべて消去','모두 지우기'],'合約規格':['Contract specs','取引条件','계약 사양'],'離開創作端':['Exit creator mode','クリエイターモード終了','크리에이터 모드 종료'],'創作端':['Creator','クリエイター','크리에이터'],'用戶專區':['Community','ユーザー','사용자 공간'],'意見回饋問卷':['Feedback survey','フィードバック','의견 설문'],'贊助 HAIYI':['Support HAIYI','HAIYI を支援','HAIYI 후원'],'風險與模擬聲明':['Risk & simulation notice','リスク告知','위험 고지'],'已同意':['Agreed','同意済み','동의함'],'前往贊助頁面':['Go to support page','支援ページへ','후원 페이지로 이동'],'技術指標狀態（客觀讀數）':['Indicator status (objective readings)','テクニカル指標の状態（客観値）','지표 상태 (객관적 수치)']
 };
 
 /* ================= 語言（繁中／English／日本語／한국어）：交易術語用專業對照表，其餘文字與新聞即時機器翻譯 ================= */
@@ -669,12 +708,12 @@ const DEMO_BASE={'USD/JPY':152.4,'EUR/USD':1.085,'GBP/USD':1.27,'AUD/USD':0.655,
 const KEY='fxp1';
 const DEF={v:1,lang:'',sec:null,creator:false,key:'',interval:30,lev:100,bal:10000,pos:[],orders:[],hist:[],nextId:1,sym:'USD/JPY',tf:'15min',
   ic:{ma:[{on:true,n:20,t:'SMA'},{on:false,n:60,t:'SMA'},{on:false,n:120,t:'EMA'}],bb:{on:false,n:20,k:2},rsi:{on:false,n:14},macd:{on:false,f:12,s:26,g:9},kd:{on:false,n:9,k:3,d:3},sar:{on:false,st:0.02,mx:0.2},ichi:{on:false,a:9,b:26,c:52},atr:{on:false,n:14},cci:{on:false,n:20},wr:{on:false,n:14}},tabs:null,draw:{},showTr:true,magnet:true,
-  nt:{on:false,asked:false,bg:false,sound:true,sl:{on:true,pips:10},mv:{},ref:{},log:[],unread:0},tab:0,upRed:false,fz:1.15,cost:{},maxLots:5,cloud:null,gcid:'',ui:{padT:null,padB:null},lots:0.1,lastSeen:{},credits:{day:'',n:0},px:{}};
+  nt:{on:false,asked:false,bg:false,sound:true,sl:{on:true,pips:10},mv:{},ref:{},log:[],unread:0,ev:{cal:false,pre:15,imp:'high',mine:true,off:false,vol:false,volx:2},evDone:{}},brokers:[],tab:0,upRed:false,fz:1.15,cost:{},maxLots:5,cloud:null,gcid:'',ui:{padT:null,padB:null},lots:0.1,lastSeen:{},credits:{day:'',n:0},px:{}};
 let S=load();
 function load(){let o=JSON.parse(JSON.stringify(DEF));try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1){const ic=o.ic;o=Object.assign(o,j);
     if(!j.ic){o.ic=ic;if(j.ind){ic.ma[0].on=!!j.ind.ma20;ic.ma[1].on=!!j.ind.ma60;ic.bb.on=!!j.ind.bb;ic.rsi.on=!!j.ind.rsi;ic.macd.on=!!j.ind.macd}}
     else for(const k in ic)if(!o.ic[k])o.ic[k]=ic[k];delete o.ind;
-    o.nt=Object.assign(JSON.parse(JSON.stringify(DEF.nt)),j.nt||{});if(!o.nt.sl)o.nt.sl={on:true,pips:10};if(!o.draw)o.draw={}}}catch(e){}
+    o.nt=Object.assign(JSON.parse(JSON.stringify(DEF.nt)),j.nt||{});if(!o.nt.sl)o.nt.sl={on:true,pips:10};o.nt.ev=Object.assign(JSON.parse(JSON.stringify(DEF.nt.ev)),o.nt.ev||{});if(!o.nt.evDone)o.nt.evDone={};if(!o.brokers)o.brokers=[];if(!o.draw)o.draw={}}}catch(e){}
   if(!Array.isArray(o.tabs)||!o.tabs.length){o.tabs=[{sym:o.sym,tf:o.tf}];o.tab=0}if(!o.tabs[o.tab])o.tab=0;o.sym=o.tabs[o.tab].sym;o.tf=o.tabs[o.tab].tf;return o}
 let saveT=null;
 function loadAll(n){clearTimeout(saveT);Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,n);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}location.reload()}
@@ -784,7 +823,7 @@ function notify(title,body,tag){
 }
 function rBell(){const n=S.nt.unread||0,b=$('#bellN');if(!b)return;b.hidden=!n;b.textContent=n>9?'9+':n;$('#bell').classList.toggle('has',!!n);$('#bell').style.opacity=S.nt.on?1:.5}
 function checkAlerts(sym,mid){
-  const n=S.nt;
+  const n=S.nt;try{evVol(sym,mid)}catch(_){}
   for(const d of (S.draw&&S.draw[sym])||[]){if(!d.al)continue;const lp=d.pts[0].p;if((d.dir==='up'&&mid>=lp)||(d.dir==='down'&&mid<=lp)){d.al=false;if(n.on)notify(`價格警報：${sym} ${d.dir==='up'?'漲到':'跌到'} ${fP(sym,lp)}`,`現價 ${fP(sym,mid)}，碰到你畫的水平線（警報已自動關閉，可再次設定）`,'hl'+d.id);else toast(`價格警報：${sym} 碰到 ${fP(sym,lp)}`,4000);save();if(sym===S.sym)requestAnimationFrame(()=>{try{draw()}catch(e){}})}}
   if(!n.on)return;const pip=SYMS[sym].pip;
   if(n.sl.on)for(const p of S.pos){if(p.sym!==sym||!p.sl)continue;const cur=p.side==='buy'?mid-half(sym):mid+half(sym),dist=(p.side==='buy'?cur-p.sl:p.sl-cur)/pip;
@@ -1183,7 +1222,7 @@ function tvWidget(el,name,cfg){cfg=Object.assign({locale:{'zh-TW':'zh_TW',en:'en
   sc.innerHTML=JSON.stringify(Object.assign({width:'100%',height:'100%',colorTheme:'dark',isTransparent:true},cfg));el.firstChild.appendChild(sc);
 }
 /* ---------- 中文新聞（Yahoo奇摩股市 國際財經）＋ 繁中財經日曆（Forex Factory 資料＋術語對照） ---------- */
-let newsTab='news',newsAll=false,calImp='mid',newsKey2='';
+let newsTab='news',newsAll=false,nwMode='fx',calImp='mid',newsKey2='';
 const NEWS_FEEDS=['https://tw.stock.yahoo.com/rss?category=intl-markets','https://tw.stock.yahoo.com/rss?category=news'];
 const CAL_URL='https://nfs.faireconomy.media/ff_calendar_thisweek.json';
 const FX_KW=['匯','美元','美金','日圓','日元','歐元','英鎊','澳幣','澳元','加幣','瑞郎','人民幣','黃金','金價','聯準會','Fed','央行','利率','降息','升息','通膨','CPI','非農','就業','殖利率','美債','日銀','歐銀','關稅','美指','外資'];
@@ -1193,11 +1232,25 @@ async function fetchText(url,ok){const enc=encodeURIComponent,ways=[u=>u,u=>'htt
     try{const r=await fetch(w(url),{signal:ctl.signal});const t=r.ok?await r.text():'';clearTimeout(tm);if(t&&ok(t)){done=true;res(t)}else rej(0)}catch(e){clearTimeout(tm);rej(e)}},i*350))))}
   catch(_){throw new Error('連不上資料來源')}finally{done=true;setTimeout(()=>ctls.forEach(c=>{try{c.abort()}catch(_){}}),0)}}
 const isRss=t=>/<item[\s>]/.test(t),isJson=t=>{try{JSON.parse(t);return true}catch(_){return false}};
+function parseFeedAs(name){return t=>parseFeed(t).map(i=>Object.assign(i,{src:name,off:1,desc:''}))}
 function parseFeed(t){const x=new DOMParser().parseFromString(t,'text/xml');return[...x.querySelectorAll('item')].map(i=>{const g=n=>{const e=i.getElementsByTagName(n)[0];return e?e.textContent.trim():''},sc=g('source');
     return{title:g('title'),link:g('link'),date:Date.parse(g('pubDate'))||Date.now(),desc:g('description').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim(),src:'Yahoo'+(sc?'・'+sc:'')}})}
 function parseCnyes(t){const j=JSON.parse(t),d=(j.items&&j.items.data)||j.data||[];
   return d.map(i=>({title:(i.title||'').trim(),link:'https://news.cnyes.com/news/id/'+i.newsId,date:(i.publishAt||0)*1000||Date.now(),desc:(i.summary||'').replace(/<[^>]+>/g,'').replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim(),src:'鉅亨網'}))}
 // 混合來源：鉅亨網（外匯、國際政經）＋ Yahoo奇摩股市（國際財經、最新）；依時間混排、去除重複標題
+
+/* 官方一手資料（央行、統計機關的新聞稿屬公文，不受著作權保護；只顯示標題＋連結） */
+const OFF_SRC=[{n:'Fed 聯準會',u:'https://www.federalreserve.gov/feeds/press_all.xml'},{n:'ECB 歐洲央行',u:'https://www.ecb.europa.eu/rss/press.html'},
+  {n:'BOJ 日本央行',u:'https://www.boj.or.jp/en/rss/whatsnew.xml'},{n:'BLS 美國勞工統計局',u:'https://www.bls.gov/feed/bls_latest.rss'}];
+async function loadOfficial(){const rs=await Promise.allSettled(OFF_SRC.map(async x=>parseFeedAs(x.n)(await fetchText(x.u,isRss))));
+  const all=[],src=[];rs.forEach((r,i)=>{if(r.status==='fulfilled'&&r.value.length){all.push(...r.value.slice(0,15));src.push(OFF_SRC[i].n)}});if(!all.length)throw new Error('連不上官方資料來源');
+  const o={at:Date.now(),data:all.sort((a,b)=>b.date-a.date).slice(0,50),src};cacheSet('fxp_off',o);return o}
+/* 官方英文標題翻譯（繁中／日／韓），翻過的記住 */
+const offTr={};let offTrBusy=false;
+function offTitle(i){const L=LG();if(L==='en'||!i.off)return i.title;const m=(TRC['off_'+L]||{});return m[i.title]||null}
+async function offTranslate(items,done){const L=LG();if(L==='en'||offTrBusy)return;const m=TRC['off_'+L]=TRC['off_'+L]||{};
+  const need=[...new Set(items.filter(i=>i.off&&!m[i.title]&&!offTr[i.title]).map(i=>i.title))].slice(0,40);if(!need.length)return;offTrBusy=true;need.forEach(k=>offTr[k]=1);
+  try{const out=await mtFetch(need,L==='zh-TW'?'zh-TW':L);need.forEach((k,j)=>{if(out[j])m[k]=out[j]});trcSave();done&&done()}catch(_){}finally{offTrBusy=false}}
 const NEWS_SRC=[{n:'鉅亨網',u:'https://api.cnyes.com/media/api/v1/newslist/category/forex?limit=30',ok:isJson,p:parseCnyes},{n:'鉅亨網',u:'https://api.cnyes.com/media/api/v1/newslist/category/wd_macro?limit=30',ok:isJson,p:parseCnyes},
   {n:'Yahoo奇摩股市',u:'https://tw.stock.yahoo.com/rss?category=intl-markets',ok:isRss,p:parseFeed},{n:'Yahoo奇摩股市',u:'https://tw.stock.yahoo.com/rss?category=news',ok:isRss,p:parseFeed}];
 function cacheGet(k){try{const j=JSON.parse(localStorage.getItem(k));if(j&&j.at&&j.data)return j}catch(_){}return null}
@@ -1238,6 +1291,29 @@ function calZh(t0){let t=t0.trim();if(CAL_DICT[t])return CAL_DICT[t];
   return pre+core+(tags.length?`（${tags.join('，')}）`:'')}
 const CCY={USD:'美國',EUR:'歐元區',GBP:'英國',JPY:'日本',AUD:'澳洲',CAD:'加拿大',CHF:'瑞士',NZD:'紐西蘭',CNY:'中國',ALL:'全球'};
 const IMP={High:['高','#ef5350'],Medium:['中','#f0883e'],Low:['低','#e3b341'],Holiday:['假','#8491b4'],'Non-Economic':['—','#8491b4']};
+
+/* ================= 事件提醒（只陳述事實：什麼事、何時、影響哪些商品；不提供方向或買賣建議） ================= */
+const evCcys=()=>{const set=new Set();const add=s=>{if(!s)return;s.split('/').forEach(c=>set.add(c==='XAU'?'USD':c))};add(S.sym);(S.tabs||[]).forEach(t=>add(t.sym));S.pos.forEach(p=>add(p.sym));return set};
+const evSyms=c=>[...new Set([S.sym,...(S.tabs||[]).map(t=>t.sym),...S.pos.map(p=>p.sym)])].filter(s=>s&&(s.includes(c)||(c==='USD'&&s==='XAU/USD')));
+function evMark(k){const d=S.nt.evDone;d[k]=Date.now();const ks=Object.keys(d);if(ks.length>300)ks.sort((a,b)=>d[a]-d[b]).slice(0,100).forEach(x=>delete d[x])}
+async function evCheck(){const n=S.nt,e=n.ev;if(!n.on||!e.cal)return;let c=cacheGet('fxp_cal');
+  if(!c||Date.now()-c.at>30*60e3){try{c=await loadCal()}catch(_){}}if(!c)return;
+  const now=Date.now(),lv={High:3,Medium:2},min=e.imp==='high'?3:2,mine=evCcys();
+  for(const x of c.data){const t=Date.parse(x.date);if(!t||(lv[x.impact]||0)<min)continue;if(e.mine&&!mine.has(x.country))continue;
+    const nm=calZh(x.title)||x.title,cc=(CCY[x.country]||x.country),syms=evSyms(x.country),rel=syms.length?`相關商品：${syms.join('、')}。`:'',key=x.country+'|'+x.title+'|'+x.date;
+    if(t-now>0&&t-now<=e.pre*60e3&&!n.evDone['p'+key]){evMark('p'+key);notify(`📅 ${e.pre} 分鐘內公布：${cc} ${nm}`,`公布時間 ${fT(t)}（${x.impact==='High'?'高':'中'}影響）。${x.forecast?'預測 '+x.forecast+'，':''}${x.previous?'前值 '+x.previous+'。':''}${rel}數據公布前後，價格波動與點差可能擴大。`,'ev'+key)}
+    else if(now>=t&&now-t<10*60e3&&!n.evDone['r'+key]){evMark('r'+key);notify(`📢 已到公布時間：${cc} ${nm}`,`${x.actual?'公布值 '+x.actual+'。':''}${x.forecast?'預測 '+x.forecast+'，':''}${x.previous?'前值 '+x.previous+'。':''}${rel}`,'evr'+key)}}
+  save()}
+function evOfficial(o){const n=S.nt;if(!o||!o.data.length)return;const last=n.offSeen||0;n.offSeen=Math.max(last,...o.data.map(i=>i.date||0));
+  if(!last||!n.on||!n.ev.off){save();return}const fresh=o.data.filter(i=>i.date>last).slice(0,3);
+  fresh.forEach(i=>notify(`🏛 官方發布：${i.src}`,(offTitle(i)||i.title),'off'+i.link));save()}
+const volBuf={};
+function evVol(sym,mid){const n=S.nt,e=n.ev;if(!n.on||!e.vol)return;const now=Date.now(),b=volBuf[sym]=(volBuf[sym]||[]).filter(q=>now-q[0]<=5*60e3);b.push([now,mid]);if(b.length<2)return;
+  const pip=SYMS[sym].pip,lim=mvOf(sym).pips*e.volx,lo=Math.min(...b.map(q=>q[1])),hi=Math.max(...b.map(q=>q[1])),rng=(hi-lo)/pip;
+  if(rng>=lim&&!(n.evDone['v'+sym]&&now-n.evDone['v'+sym]<15*60e3)){evMark('v'+sym);const up=mid-b[0][1]>=0;
+    notify(`⚡ 異常波動：${sym}`,`5 分鐘內價格區間 ${rng.toFixed(0)} 點（${fP(sym,lo)}～${fP(sym,hi)}），目前 ${fP(sym,mid)}，較 5 分鐘前${up?'高':'低'}。點差可能擴大，請留意持倉風險。`,'vol'+sym);save()}}
+setInterval(()=>{if(!document.hidden)evCheck()},60e3);setTimeout(()=>{evCheck();if(S.nt.on&&S.nt.ev.off)loadOfficial().then(evOfficial).catch(()=>{})},8000);
+setInterval(()=>{if(!document.hidden&&S.nt.on&&S.nt.ev.off)loadOfficial().then(evOfficial).catch(()=>{})},10*60e3);
 function rNews(){
   const k=newsTab;if(k===newsKey2&&$('#nwBody'))return;newsKey2=k;
   const L=[['Investing.com 財經日曆','https://hk.investing.com/economic-calendar/'],['鉅亨網 外匯','https://news.cnyes.com/news/cat/forex'],['Yahoo 外匯新聞','https://tw.stock.yahoo.com/currency-news']];
@@ -1249,13 +1325,18 @@ function rNews(){
 }
 const RFB=id=>`<button class="ibtn" id="${id}" aria-label="更新" title="更新">${ico('refresh')}</button>`;
 let newsSeq=0,calSeq=0;
-function paintNews(r,busy){const B=$('#nwBody');if(!B||newsTab!=='news')return;const list=newsAll?r.data:r.data.filter(i=>FX_KW.some(w=>i.title.includes(w)||i.desc.includes(w)));
-  B.innerHTML=`<div class="nwTools"><div class="seg"><button data-f="fx" class="${newsAll?'':'on'}">外匯／黃金</button><button data-f="all" class="${newsAll?'on':''}">全部財經</button></div>${RFB('nwRefresh')}<span class="mut sm">${fT(r.at)} 更新・<span data-noi18n>${(r.src||['Yahoo奇摩股市']).join('、')}</span></span>${LG()!=='zh-TW'?'<span class="mut sm">（標題與摘要為即時機器翻譯）</span>':''}</div>`
-   +(list.length?list.map(i=>`<a class="nwItem" data-mtw href="${esc(i.link)}" target="_blank" rel="noopener"><b>${esc(i.title)}</b><span class="mut sm"><span class="nwSrc" data-noi18n>${esc(i.src||i.n||'')}</span>${fT(i.date)}</span>${i.desc?`<span class="nwDesc">${esc(i.desc.slice(0,120))}${i.desc.length>120?'…':''}</span>`:''}</a>`).join(''):'<div class="empty">目前沒有相關新聞，可切換「全部財經」</div>');
-  if(busy)$('#nwRefresh').classList.add('spin')}
+function paintNews(r,busy){const B=$('#nwBody');if(!B||newsTab!=='news')return;const off=cacheGet('fxp_off'),offD=off?off.data:[];
+  const base=nwMode==='off'?offD:nwMode==='all'?[...r.data,...offD]:r.data.filter(i=>FX_KW.some(w=>i.title.includes(w)));
+  const list=base.slice().sort((a,b)=>b.date-a.date).slice(0,80);const srcs=[...new Set([...(r.src||[]),...((off&&off.src)||[])])];
+  B.innerHTML=`<div class="nwTools"><div class="seg"><button data-f="off" class="${nwMode==='off'?'on':''}">官方一手</button><button data-f="fx" class="${nwMode==='fx'?'on':''}">外匯／黃金</button><button data-f="all" class="${nwMode==='all'?'on':''}">全部</button></div>${RFB('nwRefresh')}<span class="mut sm">${fT(r.at)} 更新・<span data-noi18n>${srcs.join('、')}</span></span></div>`
+   +(list.length?list.map(i=>{const tt=i.off?offTitle(i):null;return`<a class="nwItem${i.off?' off':''}" ${i.off?'':'data-mtw'} href="${esc(i.link)}" target="_blank" rel="noopener">${i.off?`<b data-noi18n>${esc(tt||i.title)}</b>${tt&&tt!==i.title?`<small class="mut nwOrig" data-noi18n>${esc(i.title)}</small>`:''}`:`<b>${esc(i.title)}</b>`}<span class="mut sm"><span class="nwSrc${i.off?' o':''}" data-noi18n>${i.off?'官方・':''}${esc(i.src||i.n||'')}</span>${fT(i.date)}</span></a>`}).join(''):`<div class="empty">${nwMode==='off'?'官方資料載入中或暫時連不上，請稍後按更新':'目前沒有相關新聞，可切換「全部」'}</div>`)
+   +`<p class="hint" style="padding:6px 12px">只顯示標題與原文連結，內容請點開至來源網站閱讀。官方一手為央行、統計機關公開發布之新聞稿${LG()!=='en'?'，標題為即時機器翻譯，下方小字是原文':''}。</p>`;
+  if(busy)$('#nwRefresh').classList.add('spin');
+  if(offD.length&&LG()!=='en')offTranslate(offD,()=>{if(newsTab==='news'&&$('#nwBody'))paintNews(cacheGet('fxp_news')||r)})}
 async function drawNews(force){const B=$('#nwBody');if(!B)return;const seq=++newsSeq,c=cacheGet('fxp_news');
   if(c)paintNews(c);else B.innerHTML='<div class="empty">載入新聞中…</div>';
-  if(c&&!force&&Date.now()-c.at<10*60e3)return;if(c)paintNews(c,true);
+  if(c&&!force&&Date.now()-c.at<10*60e3){const o=cacheGet('fxp_off');if(!o||Date.now()-o.at>10*60e3)loadOfficial().then(o2=>{evOfficial(o2);paintNews(cacheGet('fxp_news'))}).catch(()=>{});return}if(c)paintNews(c,true);
+  loadOfficial().then(o=>{evOfficial(o);if(newsTab==='news'&&$('#nwBody'))paintNews(cacheGet('fxp_news')||{at:Date.now(),data:[],src:[]})}).catch(()=>{});
   try{const r=await loadNews();if(seq===newsSeq)paintNews(r)}
   catch(e){if(seq!==newsSeq||!$('#nwBody'))return;if(c){paintNews(c);toast('新聞更新失敗，先顯示上次的資料')}else B.innerHTML=`<div class="empty">${e.message}。可以點上方的連結，直接看外匯新聞網站。<br><br><button class="btn" id="nwRetry">重試</button></div>`}}
 async function drawCal(force){const B=$('#nwBody');if(!B)return;const seq=++calSeq,c=cacheGet('fxp_cal');
@@ -1280,7 +1361,7 @@ function paintCal(r,busy){const B=$('#nwBody');if(!B||newsTab!=='cal')return;con
   if(busy)$('#calRefresh').classList.add('spin')}
 $('#vNews').onclick=e=>{const t=e.target.closest('button');if(!t)return;
   if(t.closest('#nwTab')){newsTab=t.dataset.v;newsKey2='';rNews();return}
-  if(t.dataset.f){newsAll=t.dataset.f==='all';const c=cacheGet('fxp_news');c?paintNews(c):drawNews();return}
+  if(t.dataset.f){nwMode=t.dataset.f;newsAll=nwMode==='all';const c=cacheGet('fxp_news');c?paintNews(c):drawNews();return}
   if(t.dataset.i){calImp=t.dataset.i;const c=cacheGet('fxp_cal');c?paintCal(c):drawCal();return}
   if(t.id==='nwRefresh'||t.id==='nwRetry')drawNews(true);if(t.id==='calRefresh')drawCal(true)};
 function rQuotes(){
@@ -1295,7 +1376,7 @@ function rTradeDesk(){
   const cls=v=>v>=0?'up':'dn',f=(s,v)=>v?fP(s,v):'—';
   const rows=S.pos.map(p=>{const c=closePx(p),v=netPL(p,c);return`<tr data-p="${p.id}"><td>#${p.id}</td><td>${fT(p.t)}</td><td><b>${p.sym}</b></td><td class="${p.side==='buy'?'cb':'cs'}">${p.side==='buy'?'買 BUY':'賣 SELL'}</td><td>${p.lots}</td><td>${fP(p.sym,p.open)}</td><td>${f(p.sym,p.sl)}</td><td>${f(p.sym,p.tp)}</td><td>${fP(p.sym,c)}</td><td class="${v==null?'mut':cls(v)}"><b>${v==null?'—':fM(v)}</b></td><td><button class="x" data-close="${p.id}">平倉</button></td></tr>`}).join('')
    +S.orders.map(o=>`<tr data-o="${o.id}"><td>#${o.id}</td><td>${fT(o.t)}</td><td><b>${o.sym}</b></td><td class="${o.type[0]==='b'?'cb':'cs'}">${o.type.toUpperCase()}</td><td>${o.lots}</td><td>${fP(o.sym,o.price)}</td><td>${f(o.sym,o.sl)}</td><td>${f(o.sym,o.tp)}</td><td>${fP(o.sym,px[o.sym]?px[o.sym].mid:null)}</td><td class="mut">掛單中</td><td><button class="x" data-del="${o.id}">取消</button></td></tr>`).join('');
-  $('#vTrade').innerHTML=rows?`<table class="tb"><thead><tr><th>單號</th><th>時間</th><th>商品</th><th>方向</th><th>手數</th><th>價格</th><th>停損</th><th>停利</th><th>現價</th><th>損益</th><th>${S.pos.length>1?'<button class="x" id="closeAll">全部平倉</button>':''}</th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="empty">沒有持倉或掛單。用右側的下單面板開始練習；點一下列表中的訂單可以修改停損／停利。</div>';
+  $('#vTrade').innerHTML=rows?`<table class="tb"><thead><tr><th>單號</th><th>時間</th><th>商品</th><th>方向</th><th>手數</th><th>價格</th><th>停損</th><th>停利</th><th>現價</th><th>損益</th><th>${S.pos.length>1?'<button class="x" id="closeAll">全部平倉</button>':''}</th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="empty">沒有持倉或掛單。用右側的下單面板開始練習；點一下列表中的訂單可以修改停損／停利。</div>'+'<button class="bkEntry" data-broker="1" style="max-width:420px">'+ico('feed')+'<span>前往真實券商下單<small>開啟你自選券商的官方 App／網頁</small></span><b>›</b></button>';
 }
 function rHistDesk(){
   histN=S.hist.length;const t=S.hist.filter(h=>h.sym),w=t.filter(h=>h.pnl>0),l=t.filter(h=>h.pnl<0),net=t.reduce((s,h)=>s+h.pnl,0),gw=w.reduce((s,h)=>s+h.pnl,0),gl=-l.reduce((s,h)=>s+h.pnl,0);
@@ -1314,6 +1395,7 @@ function rTrade(){
   <h3>持倉（${S.pos.length}）</h3>`+(S.pos.length?S.pos.map(p=>{const c=closePx(p),v=netPL(p,c);return`<div class="row" data-p="${p.id}"><div class="g"><b>${p.sym}</b> <span class="${p.side==='buy'?'cb':'cs'}">${p.side==='buy'?'買':'賣'} ${p.lots}</span>
    <div class="sm mut num">${fP(p.sym,p.open)} → ${fP(p.sym,c)}${p.sl?'　SL '+fP(p.sym,p.sl):''}${p.tp?'　TP '+fP(p.sym,p.tp):''}${p.swap?'　利息 '+fM(p.swap):''}</div></div><b class="num ${v==null?'mut':cls(v)}">${v==null?'—':fM(v)}</b><button class="x qc" data-close="${p.id}">平倉</button></div>`}).join('')
    +(S.pos.length>1?'<div style="padding:10px 14px"><button class="btn full" id="closeAll">全部平倉</button></div>':''):'<div class="empty">沒有持倉。到「圖表」按買入或賣出開始練習。</div>')
+   +'<button class="bkEntry" data-broker="1">'+ico('feed')+'<span>前往真實券商下單<small>開啟你自選券商的官方 App／網頁</small></span><b>›</b></button>'
   +`<h3>掛單（${S.orders.length}）</h3>`+(S.orders.length?S.orders.map(o=>`<div class="row" data-o="${o.id}"><div class="g"><b>${o.sym}</b> <span class="${o.type[0]==='b'?'cb':'cs'}">${o.type} ${o.lots}</span>
    <div class="sm mut num">@ ${fP(o.sym,o.price)}${o.sl?'　SL '+fP(o.sym,o.sl):''}${o.tp?'　TP '+fP(o.sym,o.tp):''}</div></div><span class="mut sm">現價 ${fP(o.sym,px[o.sym]?px[o.sym].mid:null)}</span></div>`).join(''):'<div class="empty">沒有掛單</div>');
 }
@@ -1473,6 +1555,13 @@ function ntSettings(){
   sheet(subHead('通知設定')+`<label class="chk"><span><b>啟用通知</b></span>${sw('on',n.on)}</label>
    <div class="sub">鄰近停損</div>
    <div class="ntrow"><div class="g">價格離停損剩不到<div class="hint" style="margin:0">每筆持倉提醒一次；價格拉開到兩倍距離後會重新啟用</div></div><input class="pin" data-n="sl.pips" inputmode="decimal" value="${n.sl.pips}"><span class="sm">點</span>${sw('sl.on',n.sl.on)}</div>
+   <div class="sub">事件提醒</div>
+   <div class="ntrow"><div class="g">重要數據公布提醒<div class="hint" style="margin:0">公布前與公布時各提醒一次（財經日曆）</div></div><input class="pin" data-n="ev.pre" inputmode="numeric" value="${n.ev.pre}"><span class="sm">分前</span>${sw('ev.cal',n.ev.cal)}</div>
+   <div class="ntrow"><div class="g">提醒等級</div><div class="seg" id="evImp"><button data-imp="high" class="${n.ev.imp==='high'?'on':''}">只限高影響</button><button data-imp="mid" class="${n.ev.imp==='mid'?'on':''}">中以上</button></div></div>
+   <label class="chk"><span>只提醒與我的商品、持倉相關的貨幣</span>${sw('ev.mine',n.ev.mine)}</label>
+   <label class="chk"><span>官方一手發布（Fed、ECB、BOJ、BLS 新聞稿）<div class="hint" style="margin:0">App 開著時每 10 分鐘檢查一次</div></span>${sw('ev.off',n.ev.off)}</label>
+   <div class="ntrow"><div class="g">異常波動<div class="hint" style="margin:0">5 分鐘內價格區間超過「價格變動設定 × 倍數」時提醒</div></div><input class="pin" data-n="ev.volx" inputmode="decimal" value="${n.ev.volx}"><span class="sm">倍</span>${sw('ev.vol',n.ev.vol)}</div>
+   <p class="hint">事件提醒只說明發生什麼事、何時公布、影響哪些商品，不提供漲跌方向或買賣建議。</p>
    <div class="sub">價格變動（每個商品分開設定）</div>
    ${Object.keys(SYMS).map(s=>{const m=mvOf(s),sp=SYMS[s];return`<div class="ntrow"><div class="g"><b>${s}</b><div class="hint" style="margin:0" data-h="${s}">每移動 ${m.pips} 點（${(m.pips*sp.pip).toFixed(sp.d)}）通知一次</div></div><input class="pin" data-n="mv.${s}.pips" inputmode="decimal" value="${m.pips}"><span class="sm">點</span>${sw('mv.'+s+'.on',m.on)}</div>`}).join('')}
    <p class="hint">開啟價格變動通知的商品會加入自動更新，每個商品每次更新扣 1 點行情額度。</p>
@@ -1487,6 +1576,7 @@ function ntSettings(){
     save();rBell();schedule();
     if(k==='on'&&t.checked&&!S.nt.asked)bgAsk()};
   $('#sheet').onchange=apply;$('#sheet').oninput=e=>{if(e.target.type!=='checkbox')apply(e)};
+  $('#evImp').onclick=e=>{const b=e.target.closest('[data-imp]');if(!b)return;S.nt.ev.imp=b.dataset.imp;save();$('#evImp').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
   const bgB=$('#ntBg');if(bgB)bgB.onclick=async()=>{if(S.nt.bg&&perm==='granted'){S.nt.bg=false;save();return ntSettings()}await askPerm();ntSettings()};
   $('#ntTest').onclick=()=>{const was=S.nt.on;notify('測試通知','如果你看到這則提示並聽到聲音，通知功能正常。','test');if(!was)toast('提醒：通知總開關目前是關閉的')};
 }
@@ -1539,7 +1629,8 @@ function setSheet(page){if(typeof page!=='string')page='home';
   const P={home:stHome,key:stKey,feed:stFeed,acct:stAcct,cloud:stCloud,backup:stBackup,display:stDisplay,security:stSecurity};
   (P[page]||stHome)();const sh=$('#sheet');sh.scrollTop=0;sh.classList.add('stSheet');
   sh.onclick=e=>{const g=e.target.closest('[data-go]');if(g){e.stopPropagation();stGo(g.dataset.go);return}if(e.target.closest('[data-back]')){e.stopPropagation();setSheet('home')}}}
-function stGo(id){if(id==='spec'){sheet(subHead('合約規格')+`<div class="crTag">創作端</div>`+specCard(S.sym)+`<p class="hint">切換商品後再打開，可查看其他商品規格。</p>`);$('#sheet').classList.add('stSheet');return}if(id==='crOff'){S.creator=false;save();toast('已回到用戶端');return setSheet('home')}if(id==='survey')return openExt(SURVEY_URL,'問卷準備中，敬請期待');if(id==='sponsor')return sponsorSheet();if(id==='legal')return legalSheet();if(id==='lang')return langSheet();if(id==='notify')return ntSettings();if(id==='cost')return costSheet();
+function stRowWrap(){return`<div class="stCard">${stRow('about','info','關於與著作權','© HAIYI')}</div>`}
+function stGo(id){if(id==='broker')return brokerSheet();if(id==='about')return crSheet();if(id==='spec'){sheet(subHead('合約規格')+`<div class="crTag">創作端</div>`+specCard(S.sym)+`<p class="hint">切換商品後再打開，可查看其他商品規格。</p>`);$('#sheet').classList.add('stSheet');return}if(id==='crOff'){S.creator=false;save();toast('已回到用戶端');return setSheet('home')}if(id==='survey')return openExt(SURVEY_URL,'問卷準備中，敬請期待');if(id==='sponsor')return sponsorSheet();if(id==='legal')return legalSheet();if(id==='lang')return langSheet();if(id==='notify')return ntSettings();if(id==='cost')return costSheet();
   if(id==='key'&&S.sec&&S.sec.h&&!stUnlocked)return unlockSheet(()=>{stUnlocked=true;setSheet('key')});setSheet(id)}
 function stHome(){stUnlocked=false;const c=S.cloud&&S.cloud.email,L=(LANGS.find(x=>x[0]===LG())||LANGS[0])[1];
   const lock=S.sec&&S.sec.h?(S.sec.bio?'🔒 Face ID':'🔒 已上鎖'):(S.key?'已設定':'示範模式');
@@ -1552,10 +1643,10 @@ function stHome(){stUnlocked=false;const c=S.cloud&&S.cloud.email,L=(LANGS.find(
    <div class="stGrpT">應用程式</div><div class="stCard">
     ${stRow('lang','globe','語言',L)}${stRow('notify','bell','通知',S.nt.on?'開啟':'關閉')}${stRow('display','text','字體與畫面',{1:'小',1.15:'標準',1.3:'大',1.45:'特大'}[S.fz||1.15])}</div>
    <div class="stGrpT">用戶專區</div><div class="stCard">
-    ${stRow('survey','chat','意見回饋問卷','幫助我們改進')}${stRow('sponsor','heart','贊助 HAIYI','每月小額・搶先體驗')}${stRow('legal','info','風險與模擬聲明',S.consent?'已同意':'')}</div>
+    ${stRow('survey','chat','意見回饋問卷','幫助我們改進')}${stRow('broker','feed','前往真實券商',(S.brokers||[]).length?S.brokers.length+' 家':'')}${stRow('sponsor','heart','贊助 HAIYI','每月小額・搶先體驗')}${stRow('legal','info','風險與模擬聲明',S.consent?'已同意':'')}</div>
    <div class="stGrpT">安全性</div><div class="stCard">${stRow('security','shield','安全性',S.sec&&S.sec.h?'金鑰已加鎖':'未設定')}</div>
    ${S.creator?`<div class="stGrpT">創作端 <span class="crTag">CREATOR</span></div><div class="stCard">${stRow('spec','info','合約規格',S.sym)}${stRow('backup','backup','備份碼與備份檔')}${stRow('crOff','shield','離開創作端')}</div>`:''}
-   <button class="stVer" id="stVer">HAIYI 駭異科技.FX　版本 1.0${S.creator?'・創作端':''}</button>
+   ${stRowWrap()}<p class="slogan" style="text-align:center">${BRAND.slogan}</p><button class="stVer" id="stVer">${BRAND.app}　版本 1.3${S.creator?'・創作端':''}</button><p class="crFoot" data-noi18n>${CR_LINE}</p>
    <p class="disc" style="text-align:center">${discShort()}</p></div>`);
   let taps=0,tt=0;$('#stVer').onclick=()=>{clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(S.creator)return;if(++taps>=7){taps=0;S.creator=true;save();toast('已進入創作端');stHome()}else if(taps>=4)toast(`再點 ${7-taps} 下進入創作端`,900)}}
 /* ---- 行情金鑰（可上鎖） ---- */
@@ -1621,37 +1712,75 @@ const SPONSOR_URL='';   // ← 贊助頁網址（例如 Portaly／Patreon／Recu
 const SURVEY_URL='';    // ← 問卷網址（例如 Google 表單），填好後按鈕就會開啟
 const DISC_V=1;          // 聲明內容有修改時把數字加 1，所有用戶會被要求重新同意
 const DISC={
- 'zh-TW':{t:'風險與模擬聲明',a:'純屬虛擬模擬',at:'駭異科技.FX 為教育與技術研究用途之虛擬模擬軟體，所有資金、下單與損益皆為虛擬計算，不涉及任何真實貨幣交割、金融中介或真實帳戶連結。',
+ 'zh-TW':{t:'風險與模擬聲明',a:'純屬虛擬模擬',at:''+BRAND.app+' 為教育與技術研究用途之虛擬模擬軟體，所有資金、下單與損益皆為虛擬計算，不涉及任何真實貨幣交割、金融中介或真實帳戶連結。',
    b:'非投資顧問建議',bt:'系統內建之技術指標與分析數值，僅為歷史數據之數學公式演算結果，不構成任何買賣邀約、投資建議或獲利保證。使用者若將模擬結果用於真實市場交易，盈虧自負。',
    c:'行情資料',ct:'行情來自第三方資料商，可能延遲或有誤差，與實際成交價格不同。',ok:'我已閱讀並同意以上聲明',go:'同意並開始使用',short:'※ 僅供模擬練習與程式研究參考，非真實金融交易平台亦非投資顧問服務。',when:'同意時間'},
- en:{t:'Risk & Simulation Notice',a:'Simulation only',at:'HAIYI.FX is virtual simulation software for education and technical research. All funds, orders and profits/losses are virtual. No real currency settlement, financial intermediation or real account connection is involved.',
+ en:{t:'Risk & Simulation Notice',a:'Simulation only',at:BRAND.product+' is virtual simulation software for education and technical research. All funds, orders and profits/losses are virtual. No real currency settlement, financial intermediation or real account connection is involved.',
    b:'Not investment advice',bt:'Built-in indicators and analytics are mathematical results calculated from historical data. They are not an offer to buy or sell, investment advice, or a guarantee of profit. If you apply simulated results to real trading, you do so at your own risk.',
    c:'Market data',ct:'Prices come from a third-party data provider and may be delayed or inaccurate.',ok:'I have read and agree to this notice',go:'Agree and continue',short:'※ For simulated practice and software research only. Not a real trading platform or an investment advisory service.',when:'Agreed on'},
- ja:{t:'リスクおよびシミュレーションに関する告知',a:'仮想シミュレーションです',at:'HAIYI.FX は教育および技術研究を目的とした仮想シミュレーションソフトです。資金・注文・損益はすべて仮想の計算であり、実際の通貨の受渡し、金融仲介、実口座との接続は一切ありません。',
+ ja:{t:'リスクおよびシミュレーションに関する告知',a:'仮想シミュレーションです',at:BRAND.product+' は教育および技術研究を目的とした仮想シミュレーションソフトです。資金・注文・損益はすべて仮想の計算であり、実際の通貨の受渡し、金融仲介、実口座との接続は一切ありません。',
    b:'投資助言ではありません',bt:'内蔵のテクニカル指標や分析値は、過去データを数式で計算した結果にすぎず、売買の勧誘、投資助言、利益の保証を構成するものではありません。シミュレーション結果を実際の取引に用いる場合は、自己責任となります。',
    c:'相場データ',ct:'価格は第三者のデータ提供元によるもので、遅延や誤差が生じる場合があります。',ok:'上記の告知を読み、同意します',go:'同意して開始',short:'※ シミュレーション練習およびソフトウェア研究専用です。実際の金融取引プラットフォームや投資助言サービスではありません。',when:'同意日時'},
- ko:{t:'위험 및 모의거래 고지',a:'가상 모의거래입니다',at:'HAIYI.FX는 교육 및 기술 연구 목적의 가상 모의거래 소프트웨어입니다. 모든 자금, 주문 및 손익은 가상으로 계산되며 실제 통화 결제, 금융 중개 또는 실제 계좌 연결과 무관합니다.',
+ ko:{t:'위험 및 모의거래 고지',a:'가상 모의거래입니다',at:BRAND.product+'는 교육 및 기술 연구 목적의 가상 모의거래 소프트웨어입니다. 모든 자금, 주문 및 손익은 가상으로 계산되며 실제 통화 결제, 금융 중개 또는 실제 계좌 연결과 무관합니다.',
    b:'투자 자문이 아닙니다',bt:'내장된 기술적 지표와 분석 수치는 과거 데이터를 수식으로 계산한 결과일 뿐이며, 매매 권유, 투자 자문 또는 수익 보장을 의미하지 않습니다. 모의 결과를 실제 거래에 활용할 경우 손익은 본인 책임입니다.',
    c:'시세 데이터',ct:'시세는 제3자 데이터 제공업체에서 제공되며 지연되거나 오차가 있을 수 있습니다.',ok:'위 고지를 읽었으며 동의합니다',go:'동의하고 시작',short:'※ 모의 연습 및 소프트웨어 연구용입니다. 실제 금융 거래 플랫폼이나 투자 자문 서비스가 아닙니다.',when:'동의 시간'}};
 const DL=()=>DISC[LG()]||DISC['zh-TW'];
 const discShort=()=>`<span data-noi18n>${DL().short}</span>`;
 function discBody(){const d=DL();return`<div class="discBox" data-noi18n><h4>1. ${d.a}</h4><p>${d.at}</p><h4>2. ${d.b}</h4><p>${d.bt}</p><h4>3. ${d.c}</h4><p>${d.ct}</p></div>`}
 function consentGate(){if(S.consent&&S.consent.v>=DISC_V)return;if(navigator.webdriver&&!window.__forceConsent)return;const d=DL(),o=document.createElement('div');o.id='consent';o.setAttribute('data-noi18n','');
-  o.innerHTML=`<div class="cBox"><div class="cBrand">HAIYI<small>駭異科技.FX</small></div><h3>${d.t}</h3>${discBody()}
+  o.innerHTML=`<div class="cBox"><div class="cBrand">HAIYI<small>${BRAND.app}</small></div><p class="slogan">${BRAND.slogan}</p><h3>${d.t}</h3>${discBody()}
    <label class="cChk"><input type="checkbox" id="cAgree"><span>${d.ok}</span></label><button class="btn brand full" id="cGo" disabled>${d.go}</button>
-   <button class="cLang" id="cLang">🌐 ${(LANGS.find(x=>x[0]===LG())||LANGS[0])[1]}</button></div>`;
+   <p class="crFoot" style="margin-top:14px">${CR_LINE}</p><button class="cLang" id="cLang">🌐 ${(LANGS.find(x=>x[0]===LG())||LANGS[0])[1]}</button></div>`;
   document.body.appendChild(o);$('#cAgree').onchange=e=>{$('#cGo').disabled=!e.target.checked};
   $('#cGo').onclick=()=>{if(!$('#cAgree').checked)return;S.consent={v:DISC_V,at:Date.now(),lang:LG()};save();o.remove()};
   $('#cLang').onclick=()=>{const i=LANGS.findIndex(x=>x[0]===LG()),n=LANGS[(i+1)%LANGS.length][0];S.lang=n;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}location.reload()}}
 function legalSheet(){const d=DL(),c=S.consent;sheet(subHead(d.t)+discBody()+`<p class="hint" data-noi18n>${c?`${d.when}：${new Date(c.at).toLocaleString(LG())}`:''}</p>`);$('#sheet').classList.add('stSheet')}
 function openExt(url,soon){if(url)window.open(url,'_blank','noopener');else toast(soon,3500)}
-function sponsorSheet(){sheet(subHead('贊助 HAIYI')+`<div class="spHero"><b>支持駭異科技.FX 持續開發</b><p>這個 App 免費提供給所有想學習交易的人。你的贊助會用在行情資料、伺服器與新功能開發。</p></div>
+function sponsorSheet(){sheet(subHead('贊助 HAIYI')+`<div class="spHero"><b>支持${BRAND.app} 持續開發</b><p>這個 App 免費提供給所有想學習交易的人。你的贊助會用在行情資料、伺服器與新功能開發。</p></div>
   <div class="stCard"><div class="stRow"><i>${ico('wallet')}</i><span class="g">每月小額贊助<small>固定支持開發，金額自由選擇</small></span></div>
    <div class="stRow"><i>${ico('feed')}</i><span class="g">贊助者搶先體驗<small>新功能會先開放給贊助者測試</small></span></div>
    <div class="stRow"><i>${ico('bell')}</i><span class="g">單次請喝咖啡<small>不想訂閱也可以單次支持</small></span></div></div>
   <button class="btn brand full" id="spGo">前往贊助頁面</button>
   <p class="hint">贊助屬於對開發者的自願支持，不是購買投資服務，也不會提供任何投資建議或交易訊號。贊助金流由第三方平台處理，本 App 不會取得你的付款資料。</p>`);
   $('#sheet').classList.add('stSheet');$('#spGo').onclick=()=>openExt(SPONSOR_URL,'贊助頁面準備中，敬請期待')}
+
+/* ================= 著作權聲明 ================= */
+const CR_YEAR=BRAND.year,CR_OWNER=BRAND.owner,CR_LINE=`© ${CR_YEAR} ${CR_OWNER}. All rights reserved.`;
+const CRT={
+ 'zh-TW':{t:'關於與著作權',own:'著作權人',ver:'版本',p1:'本 App 之原始碼、介面設計、圖示、文字與編排，均為'+BRAND.owner+' 之著作，受中華民國著作權法及國際著作權公約保護。',
+   p2:'未經書面授權，禁止重製、改作、散布、公開傳輸，或將本 App 全部或部分用於商業用途。',p3:'行情資料、新聞內容與第三方元件之著作權屬各原權利人所有。',p4:'授權或合作洽詢，請透過「意見回饋問卷」與我們聯繫。',rr:'版權所有，翻印必究'},
+ en:{t:'About & Copyright',own:'Copyright holder',ver:'Version',p1:'The source code, interface design, icons, text and layout of this app are the copyrighted work of HAIYI, protected by the Copyright Act of Taiwan (R.O.C.) and international copyright treaties.',
+   p2:'No part of this app may be copied, modified, redistributed, publicly transmitted or used commercially without prior written permission.',p3:'Market data, news content and third-party components remain the property of their respective owners.',p4:'For licensing or partnership enquiries, please contact us through the feedback survey.',rr:'Unauthorized reproduction is prohibited.'},
+ ja:{t:'このアプリと著作権',own:'著作権者',ver:'バージョン',p1:'本アプリのソースコード、画面デザイン、アイコン、文章および構成は'+BRAND.owner+' の著作物であり、台湾（中華民国）著作権法および国際著作権条約により保護されています。',
+   p2:'書面による許可なく、複製、改変、配布、公衆送信、または全部もしくは一部を商業目的で利用することを禁じます。',p3:'相場データ、ニュース、第三者のコンポーネントの著作権は、それぞれの権利者に帰属します。',p4:'ライセンスや提携のお問い合わせは、フィードバックアンケートからご連絡ください。',rr:'無断転載・複製を禁じます'},
+ ko:{t:'정보 및 저작권',own:'저작권자',ver:'버전',p1:'본 앱의 소스 코드, 화면 디자인, 아이콘, 문구 및 구성은 '+BRAND.owner+'의 저작물이며, 대만(중화민국) 저작권법 및 국제 저작권 조약에 의해 보호됩니다.',
+   p2:'서면 허가 없이 복제, 수정, 배포, 공중 송신하거나 전부 또는 일부를 상업적으로 이용하는 것을 금지합니다.',p3:'시세 데이터, 뉴스 콘텐츠 및 제3자 구성 요소의 저작권은 각 권리자에게 있습니다.',p4:'라이선스 또는 제휴 문의는 의견 설문을 통해 연락해 주세요.',rr:'무단 전재 및 복제 금지'}};
+const CRL=()=>CRT[LG()]||CRT['zh-TW'];
+function crSheet(){const c=CRL();sheet(subHead(c.t)+`<div data-noi18n>
+  <div class="crHero"><div><div class="cBrand">HAIYI<small>${BRAND.app}</small></div><p class="slogan">${BRAND.slogan}</p><small class="mut">${BRAND.en}</small></div><span>${c.ver} 1.3</span></div>
+  <div class="stCard crBox"><p><b>${CR_LINE}</b><br>${c.rr}</p><p>${c.p1}</p><p>${c.p2}</p><p class="mut">${c.p3}</p><p class="mut">${c.p4}</p></div></div>`);$('#sheet').classList.add('stSheet')}
+try{console.log('%cHAIYI '+BRAND.app+'%c\n'+CR_LINE+'\n本程式受著作權法保護，未經授權禁止重製、改作或散布。\nThis code is protected by copyright. Unauthorized copying or redistribution is prohibited.','font:700 16px sans-serif;color:#22d3ee','color:#9aa8d6')}catch(_){}
+
+/* ================= 前往真實券商（只開啟用戶自選券商的官方頁面，本 App 不經手帳號、資金與訂單） ================= */
+const TAIFEX_FCM='https://www.taifex.com.tw/cht/13/futBusinessLink';
+function brokerSheet(){const B=S.brokers||[];
+  sheet(subHead('前往真實券商')+`<div class="bkNote"><b>模擬與真實交易是分開的</b><p>按下券商後，會開啟該券商的官方 App 或網頁，登入與下單都在券商那邊完成。本 App 不經手你的帳號、密碼、資金與訂單，也未與任何券商合作或推薦特定券商。</p></div>
+   <div class="stGrpT">我的券商</div><div class="stCard">${B.length?B.map((b,i)=>`<div class="stRow"><button class="bkGo" data-bk="${i}"><i>${ico('wallet')}</i><span class="g">${esc(b.name)}<small>${esc(b.url.replace(/^https:\/\//,'').slice(0,40))}</small></span><b class="chev">↗</b></button><button class="x" data-bkdel="${i}">刪除</button></div>`).join(''):'<div class="stRow"><span class="g mut">還沒有加入券商</span></div>'}</div>
+   <div class="stGrpT">加入券商</div>
+   <label class="f"><span>名稱</span><input id="bkName" placeholder="例如：我的期貨商" maxlength="20"></label>
+   <label class="f"><span>券商官方網址（https://）</span><input id="bkUrl" placeholder="https://" autocapitalize="off" spellcheck="false"></label>
+   <div class="err" id="bkErr"></div><button class="btn brand full" id="bkAdd">加入</button>
+   <a class="btn full" style="margin-top:10px;display:block;text-align:center" href="${TAIFEX_FCM}" target="_blank" rel="noopener">查詢國內合法期貨商（臺灣期貨交易所）↗</a>
+   <p class="hint">請確認券商為金管會核准之國內合法業者；境外平台在台招攬屬違法。真實交易有虧損風險，盈虧自負。</p>`);$('#sheet').classList.add('stSheet');
+  $('#bkAdd').onclick=()=>{const nm=$('#bkName').value.trim(),u=$('#bkUrl').value.trim();
+    if(!nm)return $('#bkErr').textContent='請輸入名稱';if(!/^https:\/\/[^\s/]+\.[^\s]+/.test(u))return $('#bkErr').textContent='請輸入以 https:// 開頭的官方網址';
+    S.brokers=[...B,{name:nm,url:u}].slice(0,10);save();toast('已加入');brokerSheet()};
+  $('#sheet').querySelectorAll('[data-bkdel]').forEach(b=>b.onclick=()=>{S.brokers.splice(+b.dataset.bkdel,1);save();brokerSheet()});
+  $('#sheet').querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>brokerLeave(B[+b.dataset.bk]))}
+function brokerLeave(b){sheet(head('即將離開本 App')+`<p>你將前往 <b>${esc(b.name)}</b> 的網站（第三方）：</p><p class="mut sm" style="word-break:break-all">${esc(b.url)}</p>
+  <div class="bkNote"><p>真實交易使用真實資金，可能發生虧損，甚至超過原始保證金。本 App 的模擬結果與技術指標不構成任何投資建議。</p></div>
+  <a class="btn brand full" id="bkOk" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center">我了解，前往</a><button class="btn full" id="bkNo" style="margin-top:8px">取消</button>`);
+  $('#bkOk').onclick=()=>setTimeout(closeSheet,300);$('#bkNo').onclick=brokerSheet}
 /* ---- 安全性 ---- */
 function stSecurity(){const on=S.sec&&S.sec.h;
   sheet(subHead('安全性')+`<div class="stCard">${on?`<button class="stRow" id="scChg"><span class="g">變更金鑰密碼</span><b class="chev">›</b></button>`:`<button class="stRow" id="scSet"><span class="g">設定金鑰密碼</span><b class="chev">›</b></button>`}
@@ -1710,6 +1839,7 @@ function stDisplay(){sheet(subHead('字體與畫面')+`<h3 style="margin-left:0"
   $('#sFz').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.fz=+b.dataset.v;save();applyFz();$('#sFz').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
   $('#padReset').onclick=()=>{S.ui={padT:null,padB:null};save();fitApp();setTimeout(padShow,30)};padShow();
   const dg=screenDiag();$('#sDiag').innerHTML=`螢幕 ${screen.width}×${screen.height}，網頁可用 ${dg.sw}×${dg.vh}，縮放 ${window.visualViewport?visualViewport.scale.toFixed(2):'—'}，內容寬 ${document.documentElement.scrollWidth}，頂部安全區 ${Math.round(dg.top)}，主畫面：${standalone()?'是':'否'}。`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-broker]'))brokerSheet()});
 $('#gear').onclick=()=>setSheet('home');$('#bell').onclick=ntSheet;$('#indBtn').onclick=indSheet;$('#drawBtn').onclick=drawSheet;$('#hSym').onclick=()=>go('vQuotes');
 const qTap=(id,side)=>()=>{const b=$(id);if(land()&&!b.classList.contains('peek')){document.querySelectorAll('#qbar .b').forEach(x=>x.classList.remove('peek'));b.classList.add('peek');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('peek'),4000);return}
   b.classList.remove('peek');orderSheet(side)};
@@ -1958,7 +2088,7 @@ function chSnapTake(){
   x.font=F(`${11*d}px`);x.fillStyle='#8491b4';x.textAlign='right';x.fillText(new Date().toLocaleString(LG()==='zh-TW'?'zh-TW':LG(),{hour12:false}),sw-12*d,hd/2);
   x.drawImage(src,0,hd);
   x.save();x.globalAlpha=.09;x.fillStyle='#9aa8d6';x.textAlign='center';x.font=F(`800 ${Math.round(sw/15)}px`);x.fillText('HAIYI SIMULATION',sw/2,hd+sh*.45);x.restore();
-  x.fillStyle='#0c1326';x.fillRect(0,hd+sh,sw,ft);x.textAlign='left';x.fillStyle='#5d6a8f';x.font=F(`${9.5*d}px`);x.fillText('HAIYI 駭異科技.FX ・ SIMULATION ・ '+T('模擬圖表，不構成投資建議'),10*d,hd+sh+ft/2);
+  x.fillStyle='#0c1326';x.fillRect(0,hd+sh,sw,ft);x.textAlign='left';x.fillStyle='#5d6a8f';x.font=F(`${9.5*d}px`);x.fillText('HAIYI '+BRAND.app+' ・ SIMULATION ・ '+T('模擬圖表，不構成投資建議'),10*d,hd+sh+ft/2);
   CH.snap={src:o.toDataURL('image/jpeg',.85),cap:`${S.sym} ${tfName(S.tf)}`};
   const fr=$('#snapFrame');fr.classList.remove('flash');void fr.offsetWidth;fr.classList.add('flash');
   setTimeout(()=>{chSnapEnd(true);chTab('arena');const p=$('#chPrev');p.innerHTML=`<img src="${CH.snap.src}" alt=""><span>已擷取圖表・<b data-noi18n>${esc(CH.snap.cap)}</b><br><small class="mut">可以再打一段說明，按送出分享</small></span><button id="chPrevX" aria-label="移除">×</button>`;p.classList.add('on');chUpd()},380)}
@@ -2006,7 +2136,7 @@ window.__fx={get S(){return S},rollPos,px,C,I,setPx,openPos,closePos,checkBar,ac
   if(demo()){for(const s in SYMS)if(!px[s])px[s]={mid:DEMO_BASE[s],t:Date.now()}}
   const layout=()=>{O={};$('#ticket').innerHTML='';if($('#shade').classList.contains('on'))closeSheet();if(desk())orderSheet('buy',$('#ticket'));go(desk()?'vTrade':'vChart');renderLive()};
   mq.addEventListener('change',layout);lq.addEventListener('change',()=>{renderLive();setTimeout(()=>{fitApp();resize()},80)});
-  i18nInit();consentGate();{const w=$('#wmTx');if(w)w.textContent=DL().short}renderTabs();renderTfs();layout();rBell();cloudInit();chInit();
+  applyBrand();i18nInit();consentGate();{const w=$('#wmTx');if(w)w.textContent=DL().short}renderTabs();renderTfs();layout();rBell();cloudInit();chInit();
   if(!demo())setStatus('wait','連線中…');
   await loadChart();
   await catchUp();
