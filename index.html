@@ -531,13 +531,52 @@ html.snapOn #snapBar,html.snapOn #snapFrame{display:flex}
  .chGrab,.chHint{display:none!important}
  .anCov{height:calc(70px*var(--fz,1))}
 }
+
+/* Desktop order and account panels */
+@media (min-width:1000px) and (min-height:600px){
+ main{grid-template-columns:clamp(196px,15vw,270px) minmax(0,1fr) clamp(292px,23vw,375px)}
+ #side{padding:14px;scrollbar-gutter:stable;background:linear-gradient(155deg,#101a31,#0a1122 65%);border-left-color:#243450}
+ #side .deskCard{min-width:0;background:#10192c;border:1px solid #263550;border-radius:12px;margin-bottom:12px;overflow:hidden}
+ #side .deskTitle{font-size:calc(14px*var(--fz,1));display:flex;align-items:center;gap:9px;margin:0;padding:11px 13px;border-bottom:1px solid #263550;color:#edf4ff}
+ #side .deskTitle small{font-size:.72em;letter-spacing:.15em;color:#a0b3d2}
+ #side .deskTitle::before{content:"";width:13px;height:2px;border-radius:2px;background:linear-gradient(90deg,#00c7e6,#a23bff)}
+ #ticket,#acctBox{padding:11px 12px}
+ #ticket .seg{margin:0 0 8px;padding:3px;gap:3px;background:#0a1223;border-color:#283955}
+ #ticket .seg button{min-width:0;white-space:normal;line-height:1.2;padding:7px 2px;border-radius:5px}
+ #ticket .seg button.on{background:#203454;color:#f0f6ff}
+ #ticket #oSide .b.on{box-shadow:inset 0 -2px #00c7e6}
+ #ticket #oSide .s.on{box-shadow:inset 0 -2px #f28490}
+ #ticket .two{gap:8px}
+ #ticket .f{min-width:0}
+ #ticket .f input{width:100%;min-width:0}
+ #ticket .ticketQty.market #oPriceW{display:none}
+ #ticket .ticketQty.market label{flex:1}
+ #ticket #tpRow{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 10px}
+ #ticket #tpRow>span:first-child{flex-basis:100%;color:#a0b3d2}
+ #ticket #tpLive{flex-basis:100%}
+ #ticket #oInfo{display:grid;gap:5px;margin:8px 0;padding:9px;background:#0a1325;border:1px solid #263550;border-radius:8px}
+ #ticket .orderMetric{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;color:#aabbda}
+ #ticket .orderMetric>strong{font-weight:600;color:#edf4ff}
+ #ticket .orderMetric .dn{color:#ff889b}
+ #ticket .orderMetric .up{color:#59dfc9}
+ #ticket #oGo{min-height:38px;border:1px solid #4779b1;background:linear-gradient(105deg,#143d59,#343263);color:#f4f8ff}
+ #ticket #oGo.red{border-color:#a75c7a;background:linear-gradient(105deg,#50243e,#392958)}
+ #ticket #oGo:hover{filter:brightness(1.18)}
+ #ticket .disc{margin:7px 0 0;padding:0;color:#a0b0cc}
+ #acctBox .kv{gap:8px;padding:6px 2px;border-bottom:1px solid #25324a}
+ #acctBox .kv:last-child{border:0}
+ #acctBox .kv>span:first-child{color:#aabbda}
+ #acctBox .kv>span:last-child{text-align:right}
+ #vTrade .chBan.ch{--tc:#64b8ed!important;background:linear-gradient(105deg,#102942,#171d3d 75%,#10172a)}
+ #ticket :is(button,input):focus-visible{outline:2px solid #78dbf0;outline-offset:1px}
+}
 </style>
 </head>
 <body>
 <div id="app">
   <header>
     <button id="menuBtn" aria-label="選單"></button>
-    <div id="brand" data-noi18n><b>HAIYI</b><span>海奕智研科技.FX</span></div>
+    <div id="brand" data-noi18n><b>HAIYAI.FX</b></div>
     <button id="hSym"></button>
     <div id="hPx"><div><small>賣出 Bid</small><span id="hBid" class="num">—</span></div><div><small>買入 Ask</small><span id="hAsk" class="num">—</span></div></div>
     <div id="acctBar"></div>
@@ -567,7 +606,7 @@ html.snapOn #snapBar,html.snapOn #snapFrame{display:flex}
     <section class="view" id="vInfo"></section>
     <section class="view" id="vNews"></section>
     <div id="dockTabs"></div>
-    <aside id="side"><div class="ph">下單 ORDER</div><div id="ticket"></div><div class="ph">帳戶 ACCOUNT</div><div id="acctBox"></div></aside>
+    <aside id="side"><section class="deskCard"><h2 class="deskTitle">下單 <small>ORDER</small></h2><div id="ticket"></div></section><section class="deskCard"><h2 class="deskTitle">帳戶 <small>ACCOUNT</small></h2><div id="acctBox"></div></section></aside>
   </main>
   <nav id="nav"></nav>
   <div id="navShade"></div>
@@ -627,7 +666,7 @@ BRAND.app=BRAND.zh+'.FX';                   // 介面上的產品名（例：海
 BRAND.owner=BRAND.zh+' '+BRAND.mark;        // 著作權人顯示名稱
 function applyBrand(){try{document.title=BRAND.mark+'｜'+BRAND.app;const m=(n,v)=>{const e=document.querySelector(`meta[name="${n}"]`);if(e)e.setAttribute('content',v)};
   m('author',BRAND.owner);m('copyright',`© ${BRAND.year} ${BRAND.owner}. All rights reserved.`);m('apple-mobile-web-app-title',BRAND.product);
-  const b=document.querySelector('#brand');if(b)b.innerHTML=`<b>${BRAND.mark}</b><span>${BRAND.app}</span>`}catch(_){}}
+}catch(_){}}
 'use strict';
 /* ================= 圖示（HAIYI Circuit Line，GPT 設計・Claude 校正） ================= */
 const IC={"globe": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M3.5 12h17\"/><path d=\"M12 3.5c2.5 2.4 3.7 5.2 3.7 8.5s-1.2 6.1-3.7 8.5c-2.5-2.4-3.7-5.2-3.7-8.5s1.2-6.1 3.7-8.5z\"/><circle class=\"nd\" cx=\"18.7\" cy=\"6.3\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>","refresh": "<path d=\"M19.5 12a7.5 7.5 0 1 1-2.3-5.4\"/><path d=\"M19.6 4v3.8h-3.8\"/><circle class=\"nd\" cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>","cloud": "<path d=\"M7.5 18.5h9.5a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7 10a4.25 4.25 0 0 0 .5 8.5z\"/><path d=\"M10 14.5h4\"/><circle class=\"nd\" cx=\"15.5\" cy=\"14.5\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/>","quotes": "<path d=\"M5 6.5h8\"/><path d=\"M5 11.5h8\"/><path d=\"M5 16.5h8\"/><path d=\"M18 3.5v7\"/><path d=\"M15.5 6 18 3.5 20.5 6\"/><path d=\"M18 13.5v7\"/><path d=\"M15.5 18 18 20.5 20.5 18\"/><circle class=\"nd\" cx=\"4.5\" cy=\"20\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>", "chart": "<path d=\"M6 4.5v3.5M6 14v5\"/><rect x=\"4.5\" y=\"8\" width=\"3\" height=\"6\" rx=\"0.6\"/><path d=\"M12 3v3M12 13.5v4\"/><rect x=\"10.5\" y=\"6\" width=\"3\" height=\"7.5\" rx=\"0.6\"/><path d=\"M18 6.5v3.5M18 15v3\"/><rect x=\"16.5\" y=\"10\" width=\"3\" height=\"5\" rx=\"0.6\"/><circle class=\"nd\" cx=\"12\" cy=\"19.5\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>", "trade": "<path d=\"M4 7h14\"/><path d=\"M15 4l3 3-3 3\"/><path d=\"M20 17H6\"/><path d=\"M9 14l-3 3 3 3\"/><circle class=\"nd\" cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>", "history": "<path d=\"M4 11a8 8 0 1 1 2.4 5.7\"/><path d=\"M4 6v5h5\"/><path d=\"M12 8v4l3 2\"/><circle class=\"nd\" cx=\"5.5\" cy=\"18\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>", "news": "<path d=\"M5 5.5h12.5A1.5 1.5 0 0 1 19 7v10.5A1.5 1.5 0 0 1 17.5 19H7a2 2 0 0 1-2-2V5.5Z\"/><path d=\"M5 8.5H3.75A.75.75 0 0 0 3 9.25V17a2 2 0 0 0 2 2\"/><rect x=\"7.5\" y=\"8\" width=\"4\" height=\"4\" rx=\"0.6\"/><path d=\"M13.5 8.5H16.5\"/><path d=\"M13.5 11.5H16.5\"/><path d=\"M7.5 15H16.5\"/><path d=\"M7.5 17.5H14.5\"/><circle class=\"nd\" cx=\"19\" cy=\"4.5\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>", "info": "<path d=\"M8 3.5h8l4.5 4.5v8L16 20.5H8L3.5 16V8L8 3.5Z\"/><path d=\"M12 11v5\"/><path d=\"M12 8h.01\"/><circle class=\"nd\" cx=\"20.5\" cy=\"16\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>", "bell": "<path d=\"M6.5 9a5.5 5.5 0 1 1 11 0c0 2 .5 3.8 1.8 5.5H4.7C6 12.8 6.5 11 6.5 9Z\"/><path d=\"M10 18.5a2 2 0 0 0 4 0\"/><path d=\"M12 3.5v-1\"/><circle class=\"nd\" cx=\"18.5\" cy=\"6\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>", "gear": "<path d=\"M12 3.5v2\"/><path d=\"M12 18.5v2\"/><path d=\"M20.5 12h-2\"/><path d=\"M5.5 12h-2\"/><path d=\"M18.01 5.99l-1.41 1.41\"/><path d=\"M7.4 16.6l-1.41 1.41\"/><path d=\"M18.01 18.01l-1.41-1.41\"/><path d=\"M7.4 7.4 5.99 5.99\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.75\"/><circle class=\"nd\" cx=\"18.5\" cy=\"5.5\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>", "menu": "<path d=\"M6 7h12\"/><path d=\"M6 12h12\"/><path d=\"M6 17h12\"/><circle class=\"nd\" cx=\"4.5\" cy=\"17\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>"};
@@ -1511,7 +1550,7 @@ function orderSheet(side,el){
   O={side,kind:'market',tpMode:(S.tpM??10)>0?'auto':'off',tpM:S.tpM??10};let sym=S.sym;const modal=!el;
   const html=`<div class="seg" id="oSide"><button data-v="sell" class="s">賣出 SELL</button><button data-v="buy" class="b">買入 BUY</button></div>
   <div class="seg" id="oKind"><button data-v="market">市價</button><button data-v="limit">限價 Limit</button><button data-v="stop">停損單 Stop</button></div>
-  <div class="two"><label class="f"><span>手數（0.01～100）</span><input id="oLots" inputmode="decimal" value="${S.lots}"></label><label class="f" id="oPriceW"><span>掛單價格</span><input id="oPrice" inputmode="decimal"></label></div>
+  <div class="two ticketQty"><label class="f"><span>手數（0.01～100）</span><input id="oLots" inputmode="decimal" value="${S.lots}"></label><label class="f" id="oPriceW"><span>掛單價格</span><input id="oPrice" inputmode="decimal"></label></div>
   <div class="two"><label class="f"><span>停損 SL（選填）</span><input id="oSL" inputmode="decimal" placeholder="不設定"></label><label class="f"><span>停利 TP（選填）</span><input id="oTP" inputmode="decimal" placeholder="不設定"></label></div>
   <div class="tpRow" id="tpRow"><span>參考停利（點差倍數）：</span>${[10,20,30].map(m=>`<button data-m="${m}">點差×${m}</button>`).join('')}<button data-m="0">不設</button><span class="live" id="tpLive"></span></div>
   <div class="hint num" id="oInfo"></div><div class="err" id="oErr"></div><button class="btn full" id="oGo"></button><p class="disc">${discShort()}</p>`;if(modal)sheet(head('新訂單　'+sym)+html);else el.innerHTML=html;
@@ -1523,7 +1562,9 @@ function orderSheet(side,el){
     R.querySelector('#nvLots').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;window.__nvLot=+b.dataset.l;R.querySelector('#oLots').value=b.dataset.l;R.querySelector('#oLots').dispatchEvent(new Event('input',{bubbles:true}))};
     R.querySelector('#nvSL').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;window.__nvSL=1;const pp=SYMS[sym].pip*(+b.dataset.p),v=O.side==='buy'?ask(sym)-pp:bid(sym)+pp;R.querySelector('#oSL').value=fP(sym,v);R.querySelector('#oSL').dispatchEvent(new Event('input',{bubbles:true}))}}
   const upd=()=>{if(!$('#oInfo'))return;sym=S.sym;document.querySelectorAll('#oSide button').forEach(b=>b.classList.toggle('on',b.dataset.v===O.side));document.querySelectorAll('#oKind button').forEach(b=>b.classList.toggle('on',b.dataset.v===O.kind));
-    $('#oPriceW').style.visibility=O.kind==='market'?'hidden':'visible';
+    const market=O.kind==='market';
+    $('#oPriceW').style.visibility=market?'hidden':'visible';
+    $('#oPriceW').parentElement.classList.toggle('market',market);
     const cur0=O.side==='buy'?ask(sym):bid(sym),pr0=O.kind==='market'?cur0:(num($('#oPrice').value)||cur0);
     if(O.tpMode==='auto'&&pr0!=null){const v=tpFor(sym,O.side,pr0,O.tpM);if(document.activeElement!==$('#oTP'))$('#oTP').value=fP(sym,v)}
     document.querySelectorAll('#tpRow button').forEach(b=>b.classList.toggle('on',(O.tpMode==='auto'&&+b.dataset.m===O.tpM)||(O.tpMode==='off'&&b.dataset.m==='0')));
@@ -1532,6 +1573,17 @@ function orderSheet(side,el){
     const cc=costOf(sym);let t=`現價 ${fP(sym,cur)}　所需保證金 ${m==null?'—':fM(m)}　每點 ${pv==null?'—':fM(pv)}`;
     if(pv!=null)t+=`<br>開倉成本：點差 ${cc.sp} 點 ≈ <span class="dn">${fM(-cc.sp*pv)}</span>${cc.cm?`＋手續費 <span class="dn">${fM(-cc.cm*lots)}</span>`:''}　隔夜利息每晚 ${fM((O.side==='buy'?cc.swL:cc.swS)*lots)}`;
     if(pv!=null&&pr){if(sl)t+=`<br>停損距離 ${(Math.abs(pr-sl)/SYMS[sym].pip).toFixed(1)} 點 ≈ <span class="dn">${fM(-Math.abs(pr-sl)/SYMS[sym].pip*pv)}</span>`;if(tp)t+=`<br>停利距離 ${(Math.abs(tp-pr)/SYMS[sym].pip).toFixed(1)} 點 ≈ <span class="up">${fM(Math.abs(tp-pr)/SYMS[sym].pip*pv)}</span>`}
+    if(!modal){
+      const metric=(label,value)=>`<div class="orderMetric"><span>${label}</span><strong>${value}</strong></div>`;
+      t=metric('現價',fP(sym,cur))+metric('所需保證金',m==null?'—':fM(m))+metric('每點價值',pv==null?'—':fM(pv));
+      if(pv!=null){
+        t+=metric('開倉點差・'+cc.sp+' 點',`<span class="dn">${fM(-cc.sp*pv)}</span>`);
+        if(cc.cm)t+=metric('開倉手續費',`<span class="dn">${fM(-cc.cm*lots)}</span>`);
+        t+=metric('隔夜利息／晚',fM((O.side==='buy'?cc.swL:cc.swS)*lots));
+        if(pr&&sl)t+=metric('停損估計',`<span class="dn">${fM(-Math.abs(pr-sl)/SYMS[sym].pip*pv)}</span>`);
+        if(pr&&tp)t+=metric('停利估計',`<span class="up">${fM(Math.abs(pr-tp)/SYMS[sym].pip*pv)}</span>`);
+      }
+    }
     $('#oInfo').innerHTML=t;const g=$('#oGo');g.className='btn full '+(O.side==='buy'?'pri':'red');g.textContent=(O.kind==='market'?'以市價':'掛單：')+(O.side==='buy'?'買入':'賣出')+(O.kind==='market'?'':' '+O.kind.toUpperCase())};
   $('#oSide').onclick=e=>{const b=e.target.closest('button');if(b){O.side=b.dataset.v;if(O.tpMode==='manual'){O.tpMode='off';$('#oTP').value=''}upd()}};
   $('#tpRow').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m;S.tpM=m;save();O.tpM=m;O.tpMode=m>0?'auto':'off';if(!m)$('#oTP').value='';upd()};
@@ -1951,14 +2003,22 @@ const inCh=()=>S.mode==='pro'&&S.acct==='ch'&&S.ch;
 const myTier=()=>inCh()?S.ch.lv:'free';
 const chNeedSL=()=>inCh()&&!!LV[S.ch.lv-1].risk;
 const tierName=t=>t==='free'?'自由練習':`Lv${t} ${LV[t-1].n}`;
-/* 頭像框：自由練習＝三角形；段位 1 圓、2 六角、3 雙框六角、4 八角、5 雙框八角 */
-function tierAv(name,tier,ring){const h=chHash(name),id='t'+h+String(tier),col=tier==='free'?FREE_C:LV[tier-1].c,ini=esc(String(name).replace(/^[^#]*#/,'').slice(0,2));
-  const SH={free:'M12 1.8 22.6 21.2H1.4z',1:null,2:'M12 1.5 21.1 6.75v10.5L12 22.5 2.9 17.25V6.75z',3:'M12 1.2 21.4 6.6v10.8L12 22.8 2.6 17.4V6.6z',4:'M8 1.3h8l6.7 6.7v8L16 22.7H8L1.3 16V8z',5:'M7.8 1h8.4l6.8 6.8v8.4l-6.8 6.8H7.8L1 16.2V7.8z'};
-  const IN={3:'M12 3.6 19.3 7.8v8.4L12 20.4 4.7 16.2V7.8z',5:'M8.7 3.2h6.6l5.5 5.5v6.6l-5.5 5.5H8.7l-5.5-5.5V8.7z'};
-  const shape=tier===1?`<circle cx="12" cy="12" r="10.6" fill="url(#g${id})" stroke="${col}" stroke-width="1.6"/>`:`<path d="${SH[tier]}" fill="url(#g${id})" stroke="${col}" stroke-width="${tier==='free'?1.3:1.6}" stroke-linejoin="round"/>`;
-  const inner=IN[tier]?`<path d="${IN[tier]}" fill="none" stroke="${col}" stroke-width=".7" opacity=".8"/>`:'';
-  return`<svg viewBox="0 0 24 24" class="tav"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14203d"/><stop offset="1" stop-color="#0a1024"/></linearGradient></defs>${shape}${inner}
-   <text x="12" y="${tier==='free'?17.2:15.6}" text-anchor="middle" font-size="${tier==='free'?6.2:7.2}" font-weight="800" fill="#fff" font-family="-apple-system,sans-serif">${ini}</text>${ring&&tier!=='free'?'':''}</svg>`}
+const tierFrames={
+  "free": "<defs><linearGradient id=\"fx\" x2=\"1\" y2=\"1\" gradientUnits=\"objectBoundingBox\"><stop stop-color=\"#00C7E6\"/><stop offset=\"1\" stop-color=\"#A23BFF\"/></linearGradient><linearGradient id=\"well\" x2=\"0\" y2=\"1\"><stop stop-color=\"#14203d\"/><stop offset=\"1\" stop-color=\"#0a1024\"/></linearGradient></defs><path d=\"M 128.00 25.00 L 217.20 179.50 L 38.80 179.50 Z M 128.00 54.00 L 192.09 165.00 L 63.91 165.00 Z\" fill=\"url(#well)\" fill-rule=\"evenodd\"/><path d=\"M 128.00 25.00 L 217.20 179.50 L 38.80 179.50 Z\" fill=\"none\" stroke=\"#344469\" stroke-width=\"10\" stroke-linejoin=\"round\"/><path d=\"M 128.00 25.00 L 217.20 179.50 L 38.80 179.50 Z\" fill=\"none\" stroke=\"url(#fx)\" stroke-width=\"9\" stroke-linejoin=\"round\"/><path d=\"M 59 188 h 45 l 10 -10 h 19\" fill=\"none\" stroke=\"#00C7E6\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"133\" cy=\"178\" r=\"4\" fill=\"#d5f8ff\"/>",
+  "1": "<defs><linearGradient id=\"fx\" x2=\"1\" y2=\"1\" gradientUnits=\"objectBoundingBox\"><stop stop-color=\"#00C7E6\"/><stop offset=\"1\" stop-color=\"#A23BFF\"/></linearGradient><linearGradient id=\"well\" x2=\"0\" y2=\"1\"><stop stop-color=\"#14203d\"/><stop offset=\"1\" stop-color=\"#0a1024\"/></linearGradient></defs><path d=\"M 29 128 a 99 99 0 1 0 198 0 a 99 99 0 1 0 -198 0 Z M 61 128 a 67 67 0 1 0 134 0 a 67 67 0 1 0 -134 0 Z\" fill=\"url(#well)\" fill-rule=\"evenodd\"/><path d=\"M 29 128 a 99 99 0 1 0 198 0 a 99 99 0 1 0 -198 0 Z\" fill=\"none\" stroke=\"#344469\" stroke-width=\"10\" stroke-linejoin=\"round\"/><path d=\"M 29 128 a 99 99 0 1 0 198 0 a 99 99 0 1 0 -198 0 Z\" fill=\"none\" stroke=\"url(#fx)\" stroke-width=\"9\" stroke-linejoin=\"round\"/><path d=\"M 59 188 h 45 l 10 -10 h 19\" fill=\"none\" stroke=\"#00C7E6\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"133\" cy=\"178\" r=\"4\" fill=\"#d5f8ff\"/>",
+  "2": "<defs><linearGradient id=\"fx\" x2=\"1\" y2=\"1\" gradientUnits=\"objectBoundingBox\"><stop stop-color=\"#00C7E6\"/><stop offset=\"1\" stop-color=\"#A23BFF\"/></linearGradient><linearGradient id=\"well\" x2=\"0\" y2=\"1\"><stop stop-color=\"#14203d\"/><stop offset=\"1\" stop-color=\"#0a1024\"/></linearGradient></defs><path d=\"M 128.00 29.00 L 213.74 78.50 L 213.74 177.50 L 128.00 227.00 L 42.26 177.50 L 42.26 78.50 Z M 128.00 61.00 L 186.02 94.50 L 186.02 161.50 L 128.00 195.00 L 69.98 161.50 L 69.98 94.50 Z\" fill=\"url(#well)\" fill-rule=\"evenodd\"/><path d=\"M 128.00 29.00 L 213.74 78.50 L 213.74 177.50 L 128.00 227.00 L 42.26 177.50 L 42.26 78.50 Z\" fill=\"none\" stroke=\"#344469\" stroke-width=\"10\" stroke-linejoin=\"round\"/><path d=\"M 128.00 29.00 L 213.74 78.50 L 213.74 177.50 L 128.00 227.00 L 42.26 177.50 L 42.26 78.50 Z\" fill=\"none\" stroke=\"url(#fx)\" stroke-width=\"9\" stroke-linejoin=\"round\"/><path d=\"M 59 188 h 45 l 10 -10 h 19\" fill=\"none\" stroke=\"#00C7E6\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"133\" cy=\"178\" r=\"4\" fill=\"#d5f8ff\"/><path d=\"M 28 127 h 22 l 12 -12\" fill=\"none\" stroke=\"#00C7E6\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"62\" cy=\"115\" r=\"4\" fill=\"#d5f8ff\"/>",
+  "3": "<defs><linearGradient id=\"fx\" x2=\"1\" y2=\"1\" gradientUnits=\"objectBoundingBox\"><stop stop-color=\"#00C7E6\"/><stop offset=\"1\" stop-color=\"#A23BFF\"/></linearGradient><linearGradient id=\"well\" x2=\"0\" y2=\"1\"><stop stop-color=\"#14203d\"/><stop offset=\"1\" stop-color=\"#0a1024\"/></linearGradient></defs><path d=\"M 128.00 29.00 L 213.74 78.50 L 213.74 177.50 L 128.00 227.00 L 42.26 177.50 L 42.26 78.50 Z M 128.00 61.00 L 186.02 94.50 L 186.02 161.50 L 128.00 195.00 L 69.98 161.50 L 69.98 94.50 Z\" fill=\"url(#well)\" fill-rule=\"evenodd\"/><path d=\"M 128.00 29.00 L 213.74 78.50 L 213.74 177.50 L 128.00 227.00 L 42.26 177.50 L 42.26 78.50 Z\" fill=\"none\" stroke=\"#344469\" stroke-width=\"10\" stroke-linejoin=\"round\"/><path d=\"M 128.00 29.00 L 213.74 78.50 L 213.74 177.50 L 128.00 227.00 L 42.26 177.50 L 42.26 78.50 Z\" fill=\"none\" stroke=\"url(#fx)\" stroke-width=\"11\" stroke-linejoin=\"round\"/><path d=\"M 128.00 48.00 L 197.28 88.00 L 197.28 168.00 L 128.00 208.00 L 58.72 168.00 L 58.72 88.00 Z\" fill=\"none\" stroke=\"#7074c9\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M 59 188 h 45 l 10 -10 h 19\" fill=\"none\" stroke=\"#00C7E6\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"133\" cy=\"178\" r=\"4\" fill=\"#d5f8ff\"/><path d=\"M 28 127 h 22 l 12 -12\" fill=\"none\" stroke=\"#00C7E6\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"62\" cy=\"115\" r=\"4\" fill=\"#d5f8ff\"/>",
+  "4": "<defs><linearGradient id=\"fx\" x2=\"1\" y2=\"1\" gradientUnits=\"objectBoundingBox\"><stop stop-color=\"#00C7E6\"/><stop offset=\"1\" stop-color=\"#A23BFF\"/></linearGradient><linearGradient id=\"well\" x2=\"0\" y2=\"1\"><stop stop-color=\"#14203d\"/><stop offset=\"1\" stop-color=\"#0a1024\"/></linearGradient></defs><path d=\"M 165.89 36.54 L 219.46 90.11 L 219.46 165.89 L 165.89 219.46 L 90.11 219.46 L 36.54 165.89 L 36.54 90.11 L 90.11 36.54 Z M 153.64 66.10 L 189.90 102.36 L 189.90 153.64 L 153.64 189.90 L 102.36 189.90 L 66.10 153.64 L 66.10 102.36 L 102.36 66.10 Z\" fill=\"url(#well)\" fill-rule=\"evenodd\"/><path d=\"M 165.89 36.54 L 219.46 90.11 L 219.46 165.89 L 165.89 219.46 L 90.11 219.46 L 36.54 165.89 L 36.54 90.11 L 90.11 36.54 Z\" fill=\"none\" stroke=\"#344469\" stroke-width=\"10\" stroke-linejoin=\"round\"/><path d=\"M 165.89 36.54 L 219.46 90.11 L 219.46 165.89 L 165.89 219.46 L 90.11 219.46 L 36.54 165.89 L 36.54 90.11 L 90.11 36.54 Z\" fill=\"none\" stroke=\"url(#fx)\" stroke-width=\"11\" stroke-linejoin=\"round\"/><path d=\"M 59 188 h 45 l 10 -10 h 19\" fill=\"none\" stroke=\"#00C7E6\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"133\" cy=\"178\" r=\"4\" fill=\"#d5f8ff\"/><path d=\"M 28 127 h 22 l 12 -12\" fill=\"none\" stroke=\"#00C7E6\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"62\" cy=\"115\" r=\"4\" fill=\"#d5f8ff\"/><path d=\"M 167 41 l 12 14 h 13\" fill=\"none\" stroke=\"#A23BFF\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"192\" cy=\"55\" r=\"4\" fill=\"#d5f8ff\"/><path d=\"M 68 25 H 100 M 156 231 H 188\" fill=\"none\" stroke=\"#6691f5\" stroke-width=\"5\" stroke-linecap=\"round\"/>",
+  "5": "<defs><linearGradient id=\"fx\" x2=\"1\" y2=\"1\" gradientUnits=\"objectBoundingBox\"><stop stop-color=\"#00C7E6\"/><stop offset=\"1\" stop-color=\"#A23BFF\"/></linearGradient><linearGradient id=\"well\" x2=\"0\" y2=\"1\"><stop stop-color=\"#14203d\"/><stop offset=\"1\" stop-color=\"#0a1024\"/></linearGradient></defs><path d=\"M 165.89 36.54 L 219.46 90.11 L 219.46 165.89 L 165.89 219.46 L 90.11 219.46 L 36.54 165.89 L 36.54 90.11 L 90.11 36.54 Z M 153.64 66.10 L 189.90 102.36 L 189.90 153.64 L 153.64 189.90 L 102.36 189.90 L 66.10 153.64 L 66.10 102.36 L 102.36 66.10 Z\" fill=\"url(#well)\" fill-rule=\"evenodd\"/><path d=\"M 165.89 36.54 L 219.46 90.11 L 219.46 165.89 L 165.89 219.46 L 90.11 219.46 L 36.54 165.89 L 36.54 90.11 L 90.11 36.54 Z\" fill=\"none\" stroke=\"#344469\" stroke-width=\"10\" stroke-linejoin=\"round\"/><path d=\"M 165.89 36.54 L 219.46 90.11 L 219.46 165.89 L 165.89 219.46 L 90.11 219.46 L 36.54 165.89 L 36.54 90.11 L 90.11 36.54 Z\" fill=\"none\" stroke=\"url(#fx)\" stroke-width=\"11\" stroke-linejoin=\"round\"/><path d=\"M 158.61 54.09 L 201.91 97.39 L 201.91 158.61 L 158.61 201.91 L 97.39 201.91 L 54.09 158.61 L 54.09 97.39 L 97.39 54.09 Z\" fill=\"none\" stroke=\"#7074c9\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M 59 188 h 45 l 10 -10 h 19\" fill=\"none\" stroke=\"#00C7E6\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"133\" cy=\"178\" r=\"4\" fill=\"#d5f8ff\"/><path d=\"M 28 127 h 22 l 12 -12\" fill=\"none\" stroke=\"#00C7E6\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"62\" cy=\"115\" r=\"4\" fill=\"#d5f8ff\"/><path d=\"M 167 41 l 12 14 h 13\" fill=\"none\" stroke=\"#A23BFF\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"192\" cy=\"55\" r=\"4\" fill=\"#d5f8ff\"/><path d=\"M 208 150 v 12 l -16 16 h -15\" fill=\"none\" stroke=\"#A23BFF\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"177\" cy=\"178\" r=\"4\" fill=\"#d5f8ff\"/><path d=\"M 68 25 H 100 M 156 231 H 188\" fill=\"none\" stroke=\"#6691f5\" stroke-width=\"5\" stroke-linecap=\"round\"/>"
+};
+let tierFrameId=0;
+function tierAv(name,tier){
+  const frame=tierFrames[tier]||tierFrames.free;
+  const id='tierFrame'+(++tierFrameId);
+  const artwork=frame.replace(/\b(fx|well)(?=["\)])/g,(_,key)=>id+key);
+  const ini=esc(String(name).replace(/^[^#]*#/,'').slice(0,2));
+  return `<svg viewBox="0 0 256 256" class="tav">${artwork}<text x="128" y="${tier==='free'?163:148}" text-anchor="middle" font-size="${tier==='free'?61:71}" font-weight="800" fill="#eef7ff" font-family="system-ui,sans-serif">${ini}</text></svg>`;
+}
 function chFresh(lv){const cap=LV[lv-1].cap;return{bal:cap,pos:[],orders:[],hist:[{note:`段位挑戰 Lv${lv} ${LV[lv-1].n} 開始`,amt:cap,ct:Date.now()}],lev:30}}
 function chState(){if(!S.ch)S.ch={lv:1,startAt:Date.now(),peak:LV[0].cap,fails:0,xp:0,certs:[],done:{},guided:false};return S.ch}
 const AF=['bal','pos','orders','hist','lev'];
