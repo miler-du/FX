@@ -577,6 +577,7 @@ html.snapOn #snapBar,html.snapOn #snapFrame{display:flex}
 .officialDirectory a{display:grid;grid-template-columns:1fr auto;gap:4px;padding:8px 10px;background:#10192c;border:1px solid #283955;border-radius:8px;color:#e6eeff;text-decoration:none}
 .officialDirectory small{grid-column:1/-1;color:#67d9ec;letter-spacing:.12em}
 .officialDirectory a:hover{border-color:#66cde5}
+.officialOrig:not([hidden]){display:block;margin:4px 0;line-height:1.45}
 .officialFeedHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
 @media (min-width:1000px) and (min-height:600px){
  #sheet.stDesktop{width:min(820px,calc(100vw - 72px));max-width:none;height:min(530px,calc(100dvh - 80px));max-height:none;padding:0;display:flex;flex-direction:column;overflow:hidden;background:#10192c;border:1px solid #334363;border-radius:16px}
@@ -724,7 +725,7 @@ const I18N={
 '更新':['Refresh','更新','새로고침'],'重試':['Retry','再試行','다시 시도'],'儲存':['Save','保存','저장'],'備份':['Backup','バックアップ','백업'],
 '損益':['P/L','損益','손익'],'手續費':['Commission','手数料','수수료'],'隔夜利息':['Swap','スワップ','스왑'],'庫存費':['Swap','スワップ','스왑'],'利息':['Swap','スワップ','스왑'],
 '單號':['Ticket','チケット','주문번호'],'商品':['Symbol','銘柄','종목'],'方向':['Type','売買','구분'],'進場價':['Open price','約定価格','진입가'],'價格':['Price','価格','가격'],'時間':['Time','時間','시간'],
-'開倉時間':['Open time','約定時間','진입 시간'],'已實現損益':['Realized P/L','確定損益','실현 손익'],'交易筆數':['Trades','取引回数','거래 수'],'獲利筆數占比':['Profitable trades %','利益取引の割合','수익 거래 비율'],'參考停利（點差倍數）：':['Reference TP (× spread):','参考利確（スプレッド倍）：','참고 익절 (스프레드 배수):'],
+'開倉時間':['Open time','約定時間','진입 시간'],'已實現損益':['Realized P/L','確定損益','실현 손익'],'交易筆數':['Trades','取引回数','거래 수'],'獲利筆數占比':['Profitable trades %','利益取引の割合','수익 거래 비율'],'參考停利（進場價變動）：':['Reference TP (entry price change):','参考利確（約定価格の変動率）：','참고 익절 (진입가 변동률):'],
 '平均獲利':['Avg. win','平均利益','평균 이익'],'平均虧損':['Avg. loss','平均損失','평균 손실'],'獲利因子':['Profit factor','プロフィットファクター','수익 팩터'],'還沒有成交紀錄':['No trades yet','取引履歴はまだありません','아직 거래 내역이 없습니다'],
 '入金':['Deposit','入金','입금'],'出金':['Withdraw','出金','출금'],'帳戶重設':['Account reset','口座リセット','계좌 초기화'],'手動':['Manual','手動','수동'],
 '指標':['Indicators','インジケーター','지표'],'繪圖':['Draw','描画','그리기'],'繪圖工具':['Drawing tools','描画ツール','그리기 도구'],'週期':['Timeframe','時間足','주기'],'時間週期':['Timeframe','時間足','주기'],'最新':['Latest','最新','최신'],
@@ -776,9 +777,10 @@ function i18nAttr(el){const dn=attrDone.get(el)||{};for(const a of ATTR){const v
 function i18nWalk(root){if(root.nodeType===3){i18nText(root);return}if(root.nodeType!==1||skip(root))return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())i18nText(n);
   if(root.matches&&root.matches('[placeholder],[title],[aria-label]'))i18nAttr(root);root.querySelectorAll&&root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(e=>{if(!skip(e))i18nAttr(e)})}
-async function mtFetch(keys,tl){
-  try{const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl='+tl+'&dt=t&q='+encodeURIComponent(keys.join('\n')));
+async function mtFetch(keys,tl,signal){
+  try{const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl='+tl+'&dt=t&q='+encodeURIComponent(keys.join('\n')),{signal});
     if(r.ok){const j=await r.json(),out=(j[0]||[]).map(x=>x&&x[0]||'').join('').split('\n').map(x=>x.trim());if(out.length===keys.length)return out}}catch(_){}
+  if(signal)return keys.map(()=>null);
   const res=[];for(const k of keys){let v=null;
     try{const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl='+tl+'&dt=t&q='+encodeURIComponent(k));if(r.ok){const j=await r.json();v=(j[0]||[]).map(x=>x&&x[0]||'').join('').trim()||null}}catch(_){}
     if(v==null)try{const r=await fetch('https://api.mymemory.translated.net/get?langpair=zh-TW|'+tl+'&q='+encodeURIComponent(k.slice(0,480)));if(r.ok){const j=await r.json();v=j.responseData&&j.responseData.translatedText||null}}catch(_){}
@@ -1397,10 +1399,44 @@ function rNews(){
   paintOfficial(cached,cached.at?'上次取得 '+fT(cached.at):'正在取得官方標題，上方原文入口可直接使用。');
   refreshOfficialNews();
 }
+const officialZhReviewed={"Boris Vujčić: Interview with Kurier":"鮑里斯・武伊契奇接受《信使報》專訪","Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)":"歐洲央行管理委員會決議（利率決議以外）","ECB Consumer Expectations Survey results – October 2026":"歐洲央行消費者預期調查結果：2026 年 10 月","Meeting of 28-29 October 2026":"2026 年 10 月 28 至 29 日會議","Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions":"美國監管機關公布消費信貸與租賃規則的適用金額門檻","Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans":"美國監管機關公布高價抵押貸款免評估規定的小額貸款門檻","ECB and Sveriges Riksbank conclude agreement for Sweden to join T2":"歐洲央行與瑞典央行達成協議，瑞典將加入 T2 支付系統","Card payments edge past cash in shops; euro area consumers want both":"實體店刷卡付款略超現金，歐元區消費者希望保留兩種選項","Minutes of the Board's discount rate meetings on October 19 and October 28, 2026":"聯準會 2026 年 10 月 19 日及 28 日貼現率會議紀要","Boris Vujčić: Resilience in an age of shocks: lessons from central and eastern Europe":"鮑里斯・武伊契奇談變局中的韌性：中東歐經驗","Philip R. Lane: Climate change and monetary policy":"菲利普・連恩談氣候變遷與貨幣政策","ECB expands acceptance of DLT-based assets as eligible Eurosystem collateral":"歐洲央行擴大接受以分散式帳本技術發行的資產作為合格擔保品","Federal Reserve announces College Fed Challenge winners":"聯準會公布大學生聯準會挑戰賽優勝隊伍","Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances":"聯準會公布銀行財務主管的準備金管理策略調查","Christine Lagarde: Acting in time":"克莉絲蒂娜・拉加德：及時採取行動","Federal Reserve Board issues enforcement action with former employee of First Security Bancorp":"聯準會對 First Security Bancorp 前員工採取執法行動","Minutes of the Federal Open Market Committee, October 27-28, 2026":"聯邦公開市場委員會 2026 年 10 月 27 至 28 日會議紀要","Boris Vujčić: Financial Stability Review - November 2026":"鮑里斯・武伊契奇：2026 年 11 月金融穩定評估","Risks from AI valuations, fiscal imbalances and geoeconomic tensions weigh on financial stability outlook":"AI 估值、財政失衡及地緣經濟緊張拖累金融穩定前景","Philip R. Lane: The practice and science of monetary policy communication: the ECB experience":"菲利普・連恩談貨幣政策溝通：歐洲央行的實務與研究","Frank Elderson: Smart supervision for small banks":"法蘭克・艾德森談小型銀行的風險監理","Boris Vujčić: Risks and resilience in the euro area financial system":"鮑里斯・武伊契奇談歐元區金融體系的風險與韌性","Agencies extend comment period for proposed third-party risk management guidance":"美國監管機關延長第三方風險管理指引草案徵詢期限","Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services":"聯準會公布 2027 年支付服務定價與支票服務調整，自 1 月 1 日生效","Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027":"聯準會公布修訂後的 2027 年 FOMC 暫定會議日程","Federal Reserve Board issues enforcement action with former employee of United Community Bank":"聯準會對 United Community Bank 前員工採取執法行動","Federal Reserve Board announces approval of two applications by Mutual Federal Bancorp, MHC, and MFB Bancorp, Inc.":"聯準會核准 Mutual Federal Bancorp, MHC 與 MFB Bancorp 的兩項申請","Federal Reserve Board announces termination of enforcement action with Allegiant United Holdings, LLC, Nano Financial Holdings, Inc., and Nano Banc":"聯準會公告終止對 Allegiant United Holdings、Nano Financial Holdings 及 Nano Banc 的執法措施","Federal Reserve Board announces approval of application by The Bank of Nova Scotia":"聯準會核准豐業銀行的申請","Federal Reserve issues FOMC statement":"聯準會發布 FOMC 聲明","Federal Reserve Board announces termination of enforcement actions with Gardner Bancshares, Inc. and Small Business Bank":"聯準會公告終止對 Gardner Bancshares 及 Small Business Bank 的執法措施","Minutes of the Board's discount rate meetings on August 17, September 9, and September 16, 2026":"聯準會 2026 年 8 月 17 日、9 月 9 日及 16 日貼現率會議紀要","Federal Reserve Board releases results of the 2025 Survey of Consumer Finances, which provides the public and policymakers with detailed insights into the economic condition of American families":"聯準會公布 2025 年家庭財務調查結果","Federal Reserve Board announces enforcement action against American Express Company to address, among other things, the firm’s failure to sufficiently detect and report certain suspicious activity related to money laundering":"聯準會對美國運通採取執法行動，涉及未充分識別及通報部分洗錢相關可疑活動","Minutes of the Federal Open Market Committee, September 15-16, 2026":"聯邦公開市場委員會 2026 年 9 月 15 至 16 日會議紀要"};
+let pendingOfficialZh=false;
+const missedOfficialZh=new Set();
+function updateOfficialHeadlines(feed,cache){
+  for(const row of feed.querySelectorAll('[data-official-title]')){
+    const original=row.dataset.officialTitle;
+    const translated=Object.hasOwn(officialZhReviewed,original)?officialZhReviewed[original]:Object.hasOwn(cache,original)?cache[original]:'';
+    if(!translated)continue;
+    row.querySelector('b').textContent=translated;
+    const label=row.querySelector('.officialOrig');
+    label.textContent=(Object.hasOwn(officialZhReviewed,original)?'原文：':'機器翻譯・原文：')+original;
+    label.hidden=false;
+  }
+}
+async function translateOfficialHeadlines(feed,items){
+  if(LG()!=='zh-TW')return;
+  const cache=TRC.officialZh||(TRC.officialZh={});
+  updateOfficialHeadlines(feed,cache);
+  if(pendingOfficialZh)return;
+  const queue=[...new Set(items.map(i=>i.title))].filter(t=>!HAN.test(t)&&!Object.hasOwn(officialZhReviewed,t)&&!Object.hasOwn(cache,t)&&!missedOfficialZh.has(t));
+  if(!queue.length)return;
+  pendingOfficialZh=true;
+  try{
+    for(let i=0;i<queue.length;i+=6){
+      const batch=queue.slice(i,i+6),ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),2500);
+      const results=await mtFetch(batch,'zh-TW',ctl.signal).finally(()=>clearTimeout(timer));
+      batch.forEach((title,j)=>{const v=results[j];if(typeof v==='string'&&HAN.test(v))cache[title]=v;else missedOfficialZh.add(title)});
+      const current=$('#officialFeed');if(current)updateOfficialHeadlines(current,cache);
+      if(!results.some(v=>typeof v==='string'&&HAN.test(v)))break;
+    }
+    trcSave();
+  }finally{pendingOfficialZh=false}
+}
 function paintOfficial(o,status){
   const feed=$('#officialFeed');if(!feed)return;
   $('#officialStatus').textContent=status;
-  feed.innerHTML=o.data.map(i=>`<a class="nwItem off" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer"><b data-noi18n>${esc(i.title)}</b><span class="mut sm" data-noi18n>${esc(i.src)} ・ ${i.date?fT(i.date):'官方未提供發布時間'}</span></a>`).join('');
+  feed.innerHTML=o.data.map(i=>`<a class="nwItem off" data-official-title="${esc(i.title)}" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer"><b data-noi18n>${esc(i.title)}</b><small class="officialOrig mut" data-noi18n hidden></small><span class="mut sm" data-noi18n>${esc(i.src)} ・ ${i.date?fT(i.date):'官方未提供發布時間'}</span></a>`).join('');
+  translateOfficialHeadlines(feed,o.data);
 }
 async function refreshOfficialNews(){
   const button=$('#nwRefresh');if(!button)return;
@@ -1514,14 +1550,19 @@ function checkStops(sym,side,price,sl,tp){
   return null;
 }
 let O={};
-const tpFor=(sym,side,price,m)=>{const d=m*costOf(sym).sp*SYMS[sym].pip;return side==='buy'?price+d:price-d};
+function tpFor(sym,side,price,bps){
+  const scale=10**SYMS[sym].d, buy=side==='buy';
+  const target=price*(1+(buy?1:-1)*bps/10000)*scale;
+  return (buy?Math.ceil(target-1e-8):Math.floor(target+1e-8))/scale;
+}
 function orderSheet(side,el){
-  O={side,kind:'market',tpMode:(S.tpM??10)>0?'auto':'off',tpM:S.tpM??10};let sym=S.sym;const modal=!el;
+  const preset=[0,10,20,30].includes(S.tpBps)?S.tpBps:S.tpM===0?0:10;
+  O={side,kind:'market',tpMode:preset>0?'auto':'off',tpBps:preset};let sym=S.sym;const modal=!el;
   const html=`<div class="seg" id="oSide"><button data-v="sell" class="s">賣出 SELL</button><button data-v="buy" class="b">買入 BUY</button></div>
   <div class="seg" id="oKind"><button data-v="market">市價</button><button data-v="limit">限價 Limit</button><button data-v="stop">停損單 Stop</button></div>
   <div class="two ticketQty"><label class="f"><span>手數（0.01～100）</span><input id="oLots" inputmode="decimal" value="${S.lots}"></label><label class="f" id="oPriceW"><span>掛單價格</span><input id="oPrice" inputmode="decimal"></label></div>
   <div class="two"><label class="f"><span>停損 SL（選填）</span><input id="oSL" inputmode="decimal" placeholder="不設定"></label><label class="f"><span>停利 TP（選填）</span><input id="oTP" inputmode="decimal" placeholder="不設定"></label></div>
-  <div class="tpRow" id="tpRow"><span>參考停利（點差倍數）：</span>${[10,20,30].map(m=>`<button data-m="${m}">點差×${m}</button>`).join('')}<button data-m="0">不設</button><span class="live" id="tpLive"></span></div>
+  <div class="tpRow" id="tpRow"><span>參考停利（進場價變動）：</span>${[10,20,30].map(m=>`<button data-m="${m}">${(m/100).toFixed(2)}%</button>`).join('')}<button data-m="0">不設</button><span class="live" id="tpLive"></span></div>
   <div class="hint num" id="oInfo"></div><div class="err" id="oErr"></div><button class="btn full" id="oGo"></button><p class="disc">${discShort()}</p>`;if(modal)sheet(head('新訂單　'+sym)+html);else el.innerHTML=html;
   if(S.mode==='novice'){O.kind='market';const R=el||$('#sheet'),k=R.querySelector('#oKind');if(k)k.style.display='none';
     O.tpMode='off';const tr=R.querySelector('#tpRow');if(tr)tr.style.display='none';R.querySelector('#oTP').value='';
@@ -1535,9 +1576,9 @@ function orderSheet(side,el){
     $('#oPriceW').style.visibility=market?'hidden':'visible';
     $('#oPriceW').parentElement.classList.toggle('market',market);
     const cur0=O.side==='buy'?ask(sym):bid(sym),pr0=O.kind==='market'?cur0:(num($('#oPrice').value)||cur0);
-    if(O.tpMode==='auto'&&pr0!=null){const v=tpFor(sym,O.side,pr0,O.tpM);if(document.activeElement!==$('#oTP'))$('#oTP').value=fP(sym,v)}
-    document.querySelectorAll('#tpRow button').forEach(b=>b.classList.toggle('on',(O.tpMode==='auto'&&+b.dataset.m===O.tpM)||(O.tpMode==='off'&&b.dataset.m==='0')));
-    $('#tpLive').textContent=O.tpMode==='auto'?'● 跟隨市價中':O.tpMode==='manual'?'自訂':'';
+    if(O.tpMode==='auto'&&pr0!=null){const v=tpFor(sym,O.side,pr0,O.tpBps);if(document.activeElement!==$('#oTP'))$('#oTP').value=fP(sym,v)}
+    document.querySelectorAll('#tpRow button').forEach(b=>b.classList.toggle('on',(O.tpMode==='auto'&&+b.dataset.m===O.tpBps)||(O.tpMode==='off'&&b.dataset.m==='0')));
+    $('#tpLive').textContent=O.tpMode==='auto'?(O.kind==='market'?'依目前進場報價':'依掛單價格'):O.tpMode==='manual'?'自訂':'';
     const cur=cur0,lots=num($('#oLots').value)||0,pr=pr0,sl=num($('#oSL').value),tp=num($('#oTP').value),k=q2usd(sym),pv=k==null?null:lots*SYMS[sym].contract*SYMS[sym].pip*k,m=pr?marginFor(sym,lots,pr):null;
     const cc=costOf(sym);let t=`現價 ${fP(sym,cur)}　所需保證金 ${m==null?'—':fM(m)}　每點 ${pv==null?'—':fM(pv)}`;
     if(pv!=null)t+=`<br>開倉成本：點差 ${cc.sp} 點 ≈ <span class="dn">${fM(-cc.sp*pv)}</span>${cc.cm?`＋手續費 <span class="dn">${fM(-cc.cm*lots)}</span>`:''}　隔夜利息每晚 ${fM((O.side==='buy'?cc.swL:cc.swS)*lots)}`;
@@ -1555,7 +1596,7 @@ function orderSheet(side,el){
     }
     $('#oInfo').innerHTML=t;const g=$('#oGo');g.className='btn full '+(O.side==='buy'?'pri':'red');g.textContent=(O.kind==='market'?'以市價':'掛單：')+(O.side==='buy'?'買入':'賣出')+(O.kind==='market'?'':' '+O.kind.toUpperCase())};
   $('#oSide').onclick=e=>{const b=e.target.closest('button');if(b){O.side=b.dataset.v;if(O.tpMode==='manual'){O.tpMode='off';$('#oTP').value=''}upd()}};
-  $('#tpRow').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m;S.tpM=m;save();O.tpM=m;O.tpMode=m>0?'auto':'off';if(!m)$('#oTP').value='';upd()};
+  $('#tpRow').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m;S.tpBps=m;save();O.tpBps=m;O.tpMode=m>0?'auto':'off';if(!m)$('#oTP').value='';upd()};
   $('#oTP').addEventListener('input',()=>{O.tpMode=$('#oTP').value.trim()?'manual':'off'});
   $('#oKind').onclick=e=>{const b=e.target.closest('button');if(b){O.kind=b.dataset.v;if(O.kind!=='market'&&!$('#oPrice').value)$('#oPrice').value=fP(sym,O.side==='buy'?ask(sym):bid(sym));upd()}};
   (el||$('#sheet')).oninput=upd;O.upd=upd;upd();
@@ -1564,7 +1605,7 @@ function orderSheet(side,el){
     if(O.kind==='market'){
       if(!demo()){if(!marketOpen())return err('市場休市中，無法以市價成交（可以改用掛單）');$('#oGo').disabled=true;try{await fetchPrices(neededSyms())}catch(e){$('#oGo').disabled=false;return err(e.message)}$('#oGo').disabled=false}
       const price=O.side==='buy'?ask(sym):bid(sym);if(price==null)return err('尚無報價，請稍候');
-      if(O.tpMode==='auto')tp=tpFor(sym,O.side,price,O.tpM);
+      if(O.tpMode==='auto')tp=tpFor(sym,O.side,price,O.tpBps);
       const e=checkStops(sym,O.side,price,sl,tp)||openPos(sym,O.side,lots,price,sl,tp,Date.now());if(e)return err(e);
       toast(`成交：${sym} ${O.side==='buy'?'買入':'賣出'} ${lots} @ ${fP(sym,price)}`);
     }else{
@@ -1573,7 +1614,7 @@ function orderSheet(side,el){
       if(O.side==='buy'&&O.kind==='stop'&&price<=a)return err('Buy Stop 的價格必須高於現價 '+fP(sym,a));
       if(O.side==='sell'&&O.kind==='limit'&&price<=b)return err('Sell Limit 的價格必須高於現價 '+fP(sym,b));
       if(O.side==='sell'&&O.kind==='stop'&&price>=b)return err('Sell Stop 的價格必須低於現價 '+fP(sym,b));
-      if(O.tpMode==='auto')tp=tpFor(sym,O.side,price,O.tpM);
+      if(O.tpMode==='auto')tp=tpFor(sym,O.side,price,O.tpBps);
       const e=checkStops(sym,O.side,price,sl,tp);if(e)return err(e);
       S.orders.push({id:S.nextId++,sym,type:O.side+' '+O.kind,lots,price,sl:sl||null,tp:tp||null,t:Date.now()});S.lastSeen[sym]=Date.now();
       toast('掛單已建立');
