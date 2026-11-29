@@ -570,6 +570,25 @@ html.snapOn #snapBar,html.snapOn #snapFrame{display:flex}
  #vTrade .chBan.ch{--tc:#64b8ed!important;background:linear-gradient(105deg,#102942,#171d3d 75%,#10172a)}
  #ticket :is(button,input):focus-visible{outline:2px solid #78dbf0;outline-offset:1px}
 }
+
+.officialPane{padding:10px 13px}
+.officialPane h3{margin:5px 0 10px;color:var(--tx)}
+.officialDirectory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:7px}
+.officialDirectory a{display:grid;grid-template-columns:1fr auto;gap:4px;padding:8px 10px;background:#10192c;border:1px solid #283955;border-radius:8px;color:#e6eeff;text-decoration:none}
+.officialDirectory small{grid-column:1/-1;color:#67d9ec;letter-spacing:.12em}
+.officialDirectory a:hover{border-color:#66cde5}
+.officialFeedHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+@media (min-width:1000px) and (min-height:600px){
+ #sheet.stDesktop{width:min(820px,calc(100vw - 72px));max-width:none;height:min(530px,calc(100dvh - 80px));max-height:none;padding:0;display:flex;flex-direction:column;overflow:hidden;background:#10192c;border:1px solid #334363;border-radius:16px}
+ #sheet.stDesktop>h2{position:static;flex:none;margin:0;padding:13px 18px;border-bottom:1px solid #283955;background:#121d31}
+ #sheet.stDesktop .stWrap{display:grid;grid-template-columns:182px minmax(0,1fr);min-height:0;flex:1;margin:0;padding:0}
+ #sheet.stDesktop .stRail{display:flex;flex-direction:column;gap:5px;padding:13px 10px;overflow:auto;background:#0a1325;border-right:1px solid #263550}
+ #sheet.stDesktop .stRail button{text-align:left;font-weight:650;color:#b9c7e0;border-radius:8px;padding:10px 11px}
+ #sheet.stDesktop .stRail button[aria-selected=true]{color:#ebf8ff;background:#192c48;box-shadow:inset 2px 0 #00c7e6}
+ #sheet.stDesktop .stRail button:focus-visible{outline:2px solid #72ddef;outline-offset:-2px}
+ #sheet.stDesktop .stDetail{overflow:auto;padding:16px 22px;min-width:0}
+ #sheet.stDesktop .stDetail .stGrpT{font-size:1.1em;color:#edf5ff;margin:2px 0 9px}
+}
 </style>
 </head>
 <body>
@@ -1286,7 +1305,7 @@ $('#ctabs').onclick=e=>{const c=e.target.closest('[data-c]');
   if(+b.dataset.i!==S.tab)showTab(+b.dataset.i)};
 function renderTfs(){$('#tfs').innerHTML=tfList().map(t=>`<button data-tf="${t[0]}" class="${t[0]===S.tf?'on':''}">${t[1]}</button>`).join('');const h=$('#hub');if(h)h.textContent=tfName(S.tf)}
 $('#tfs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='indBtn')return indSheet();S.tf=b.dataset.tf;S.tabs[S.tab].tf=S.tf;C.off=0;save();renderTfs();renderTabs();loadChart()};
-function setSym(sym){tool=null;pend=[];sel=null;updDbar();newsKey2='';S.sym=sym;S.tabs[S.tab]={sym,tf:S.tf};renderTabs();C.off=0;if(view==='vNews')setTimeout(rNews,0);else newsKey='';['#oPrice','#oSL','#oTP'].forEach(i=>{const e=document.querySelector('#ticket '+i);if(e)e.value=''});save();loadChart();schedule();if(!demo()&&!px[sym])tick();renderLive()}
+function setSym(sym){tool=null;pend=[];sel=null;updDbar();newsKey2='';S.sym=sym;S.tabs[S.tab]={sym,tf:S.tf};renderTabs();C.off=0;if(view==='vNews')setTimeout(rNews,0);['#oPrice','#oSL','#oTP'].forEach(i=>{const e=document.querySelector('#ticket '+i);if(e)e.value=''});save();loadChart();schedule();if(!demo()&&!px[sym])tick();renderLive()}
 function renderLive(){
   $('#hSym').textContent=S.sym+' ▾';$('#hBid').textContent=fP(S.sym,bid(S.sym));$('#hAsk').textContent=fP(S.sym,ask(S.sym));
   $('#qBid').textContent=fP(S.sym,bid(S.sym));$('#qAsk').textContent=fP(S.sym,ask(S.sym));
@@ -1300,157 +1319,107 @@ function renderLive(){
   if(view==='vChart')draw();else if(view!=='vInfo'&&view!=='vHist'&&view!=='vNews')render();
 }
 function render(){({vQuotes:rQuotes,vTrade:rTrade,vHist:rHist,vInfo:rInfo,vNews:rNews,vChart:draw})[view]()}
-/* ---------- 新聞與財經日曆（TradingView 官方嵌入元件） ---------- */
-let newsMode='market',newsKey='';
-const tvSym=s=>s==='XAU/USD'?'OANDA:XAUUSD':'FX:'+s.replace('/','');
-function tvWidget(el,name,cfg){cfg=Object.assign({locale:{'zh-TW':'zh_TW',en:'en',ja:'ja',ko:'kr'}[LG()]||'zh_TW'},cfg);
-  el.innerHTML='<div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div>';
-  const sc=document.createElement('script');sc.type='text/javascript';sc.async=true;sc.src='https://s3.tradingview.com/external-embedding/embed-widget-'+name+'.js';
-  sc.innerHTML=JSON.stringify(Object.assign({width:'100%',height:'100%',colorTheme:'dark',isTransparent:true},cfg));el.firstChild.appendChild(sc);
+
+/* 官方發布：第一手來源與原文連結 */
+let newsTab='news',newsKey2='',officialRequest,officialAttempt=0;
+const officialSources=[
+  ['Fed','美國聯準會','https://www.federalreserve.gov/newsevents/pressreleases.htm','https://www.federalreserve.gov/feeds/press_all.xml'],
+  ['ECB','歐洲央行','https://www.ecb.europa.eu/press/pubbydate/html/index.en.html','https://www.ecb.europa.eu/rss/press.html'],
+  ['BOJ','日本銀行','https://www.boj.or.jp/en/whatsnew/index.htm','https://www.boj.or.jp/en/rss/whatsnew.xml'],
+  ['CBC','臺灣中央銀行','https://www.cbc.gov.tw/tw/lp-302-1.html'],
+  ['BLS','美國勞工統計局','https://www.bls.gov/bls/newsrels.htm','https://www.bls.gov/feed/bls_latest.rss'],
+  ['BEA','美國經濟分析局','https://www.bea.gov/news/current-releases']
+];
+const officialCalendar=[
+  ['FOMC','聯準會利率會議','https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'],
+  ['BLS','就業與物價公布','https://www.bls.gov/schedule/'],
+  ['BEA','GDP 與個人消費支出公布','https://www.bea.gov/news/schedule'],
+  ['BOJ','日本銀行貨幣政策會議','https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm']
+];
+function officialLink(raw,source){
+  try{const u=new URL(raw,source[2]);return u.protocol==='https:'&&u.origin===new URL(source[2]).origin?u.href:null}catch(_){return null}
 }
-/* ---------- 中文新聞（Yahoo奇摩股市 國際財經）＋ 繁中財經日曆（Forex Factory 資料＋術語對照） ---------- */
-let newsTab='news',newsAll=false,nwMode='fx',calImp='mid',newsKey2='';
-const NEWS_FEEDS=['https://tw.stock.yahoo.com/rss?category=intl-markets','https://tw.stock.yahoo.com/rss?category=news'];
-const CAL_URL='https://nfs.faireconomy.media/ff_calendar_thisweek.json';
-const FX_KW=['匯','美元','美金','日圓','日元','歐元','英鎊','澳幣','澳元','加幣','瑞郎','人民幣','黃金','金價','聯準會','Fed','央行','利率','降息','升息','通膨','CPI','非農','就業','殖利率','美債','日銀','歐銀','關稅','美指','外資'];
-async function fetchText(url,ok){const enc=encodeURIComponent,ways=[u=>u,u=>'https://api.allorigins.win/raw?url='+enc(u),u=>'https://api.codetabs.com/v1/proxy?quest='+enc(u),u=>'https://corsproxy.io/?url='+enc(u)];
-  let done=false;const ctls=[];
-  try{return await Promise.any(ways.map((w,i)=>new Promise((res,rej)=>setTimeout(async()=>{if(done)return rej(0);const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),10000);ctls.push(ctl);
-    try{const r=await fetch(w(url),{signal:ctl.signal});const t=r.ok?await r.text():'';clearTimeout(tm);if(t&&ok(t)){done=true;res(t)}else rej(0)}catch(e){clearTimeout(tm);rej(e)}},i*350))))}
-  catch(_){throw new Error('連不上資料來源')}finally{done=true;setTimeout(()=>ctls.forEach(c=>{try{c.abort()}catch(_){}}),0)}}
-const isRss=t=>/<item[\s>]/.test(t),isJson=t=>{try{JSON.parse(t);return true}catch(_){return false}};
-function parseFeedAs(name){return t=>parseFeed(t).map(i=>Object.assign(i,{src:name,off:1,desc:''}))}
-function parseFeed(t){const x=new DOMParser().parseFromString(t,'text/xml');return[...x.querySelectorAll('item')].map(i=>{const g=n=>{const e=i.getElementsByTagName(n)[0];return e?e.textContent.trim():''},sc=g('source');
-    return{title:g('title'),link:g('link'),date:Date.parse(g('pubDate'))||Date.now(),desc:g('description').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim(),src:'Yahoo'+(sc?'・'+sc:'')}})}
-function parseCnyes(t){const j=JSON.parse(t),d=(j.items&&j.items.data)||j.data||[];
-  return d.map(i=>({title:(i.title||'').trim(),link:'https://news.cnyes.com/news/id/'+i.newsId,date:(i.publishAt||0)*1000||Date.now(),desc:(i.summary||'').replace(/<[^>]+>/g,'').replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim(),src:'鉅亨網'}))}
-// 混合來源：鉅亨網（外匯、國際政經）＋ Yahoo奇摩股市（國際財經、最新）；依時間混排、去除重複標題
-
-/* 官方一手資料（央行、統計機關的新聞稿屬公文，不受著作權保護；只顯示標題＋連結） */
-const OFF_SRC=[{n:'Fed 聯準會',u:'https://www.federalreserve.gov/feeds/press_all.xml'},{n:'ECB 歐洲央行',u:'https://www.ecb.europa.eu/rss/press.html'},
-  {n:'BOJ 日本央行',u:'https://www.boj.or.jp/en/rss/whatsnew.xml'},{n:'BLS 美國勞工統計局',u:'https://www.bls.gov/feed/bls_latest.rss'}];
-async function loadOfficial(){const rs=await Promise.allSettled(OFF_SRC.map(async x=>parseFeedAs(x.n)(await fetchText(x.u,isRss))));
-  const all=[],src=[];rs.forEach((r,i)=>{if(r.status==='fulfilled'&&r.value.length){all.push(...r.value.slice(0,15));src.push(OFF_SRC[i].n)}});if(!all.length)throw new Error('連不上官方資料來源');
-  const o={at:Date.now(),data:all.sort((a,b)=>b.date-a.date).slice(0,50),src};cacheSet('fxp_off',o);return o}
-/* 官方英文標題翻譯（繁中／日／韓），翻過的記住 */
-const offTr={};let offTrBusy=false;
-function offTitle(i){const L=LG();if(L==='en'||!i.off)return i.title;const m=(TRC['off_'+L]||{});return m[i.title]||null}
-async function offTranslate(items,done){const L=LG();if(L==='en'||offTrBusy)return;const m=TRC['off_'+L]=TRC['off_'+L]||{};
-  const need=[...new Set(items.filter(i=>i.off&&!m[i.title]&&!offTr[i.title]).map(i=>i.title))].slice(0,40);if(!need.length)return;offTrBusy=true;need.forEach(k=>offTr[k]=1);
-  try{const out=await mtFetch(need,L==='zh-TW'?'zh-TW':L);need.forEach((k,j)=>{if(out[j])m[k]=out[j]});trcSave();done&&done()}catch(_){}finally{offTrBusy=false}}
-const NEWS_SRC=[{n:'鉅亨網',u:'https://api.cnyes.com/media/api/v1/newslist/category/forex?limit=30',ok:isJson,p:parseCnyes},{n:'鉅亨網',u:'https://api.cnyes.com/media/api/v1/newslist/category/wd_macro?limit=30',ok:isJson,p:parseCnyes},
-  {n:'Yahoo奇摩股市',u:'https://tw.stock.yahoo.com/rss?category=intl-markets',ok:isRss,p:parseFeed},{n:'Yahoo奇摩股市',u:'https://tw.stock.yahoo.com/rss?category=news',ok:isRss,p:parseFeed}];
-function cacheGet(k){try{const j=JSON.parse(localStorage.getItem(k));if(j&&j.at&&j.data)return j}catch(_){}return null}
-function cacheSet(k,o){try{localStorage.setItem(k,JSON.stringify(o))}catch(_){}}
-async function loadNews(){const rs=await Promise.allSettled(NEWS_SRC.map(async x=>x.p(await fetchText(x.u,x.ok)).map(i=>Object.assign(i,{n:x.n}))));
-  const all=[],src=new Set();rs.forEach((r,i)=>{if(r.status==='fulfilled'&&r.value.length){all.push(...r.value);src.add(NEWS_SRC[i].n)}});if(!all.length)throw new Error('連不上新聞來源');
-  const norm=t=>t.replace(/[\s　「」『』【】《》()（）:：,，.。!！?？、\-—–'"“”‘’]/g,'').slice(0,20),seen=new Set();
-  const items=all.filter(i=>i.title&&!seen.has(norm(i.title))&&seen.add(norm(i.title))).sort((a,b)=>b.date-a.date).slice(0,80);
-  const o={at:Date.now(),data:items,src:[...src]};cacheSet('fxp_news',o);return o}
-async function loadCal(){const t=await fetchText(CAL_URL,t=>{try{return Array.isArray(JSON.parse(t))}catch(_){return false}});const o={at:Date.now(),data:JSON.parse(t)};cacheSet('fxp_cal',o);return o}
-/* 財經術語對照（台灣慣用） */
-const CAL_DICT={'Non-Farm Employment Change':'非農就業人數變化','ADP Non-Farm Employment Change':'ADP 非農就業人數變化','Unemployment Rate':'失業率','Unemployment Claims':'初領失業救濟金人數',
- 'Average Hourly Earnings':'平均時薪','JOLTS Job Openings':'JOLTS 職位空缺數','Employment Change':'就業人數變化','Claimant Count Change':'失業金申請人數變化','Average Earnings Index':'平均薪資指數',
- 'CPI':'消費者物價指數（CPI）','PPI':'生產者物價指數（PPI）','PCE Price Index':'個人消費支出物價指數（PCE）','Trimmed Mean CPI':'截尾平均 CPI','Median CPI':'中位數 CPI','Common CPI':'通用 CPI','HICP':'調和消費者物價指數',
- 'Retail Sales':'零售銷售','Personal Spending':'個人支出','Personal Income':'個人所得','GDP':'國內生產毛額（GDP）','Industrial Production':'工業生產','Manufacturing Production':'製造業產出',
- 'Manufacturing PMI':'製造業採購經理人指數（PMI）','Services PMI':'服務業採購經理人指數（PMI）','Composite PMI':'綜合採購經理人指數（PMI）','ISM Manufacturing PMI':'ISM 製造業採購經理人指數','ISM Services PMI':'ISM 服務業採購經理人指數','ISM Manufacturing Prices':'ISM 製造業物價指數',
- 'Trade Balance':'貿易收支','Current Account':'經常帳','Durable Goods Orders':'耐久財訂單','Factory Orders':'工廠訂單','Building Permits':'營建許可','Housing Starts':'新屋開工','Existing Home Sales':'成屋銷售','New Home Sales':'新屋銷售','Pending Home Sales':'成屋簽約銷售',
- 'CB Consumer Confidence':'諮商會（CB）消費者信心指數','UoM Consumer Sentiment':'密西根大學消費者信心指數','UoM Inflation Expectations':'密西根大學通膨預期','Consumer Confidence':'消費者信心指數','Business Confidence':'企業信心指數',
- 'Empire State Manufacturing Index':'紐約州製造業指數','Philly Fed Manufacturing Index':'費城聯準會製造業指數','Richmond Manufacturing Index':'里奇蒙聯準會製造業指數','Chicago PMI':'芝加哥採購經理人指數',
- 'Crude Oil Inventories':'原油庫存','Natural Gas Storage':'天然氣庫存','Bank Holiday':'銀行休假（休市）','Federal Funds Rate':'聯邦基金利率（利率決議）','FOMC Statement':'聯準會利率聲明','FOMC Meeting Minutes':'聯準會會議紀要','FOMC Press Conference':'聯準會記者會','FOMC Economic Projections':'聯準會經濟預測',
- 'Main Refinancing Rate':'主要再融資利率（歐洲央行利率決議）','Monetary Policy Statement':'貨幣政策聲明','ECB Press Conference':'歐洲央行記者會','Official Bank Rate':'官方利率（英國央行利率決議）','MPC Official Bank Rate Votes':'英國央行利率投票結果',
- 'BOJ Policy Rate':'日本央行政策利率','BOJ Outlook Report':'日本央行經濟展望報告','BOJ Press Conference':'日本央行記者會','Cash Rate':'現金利率（澳洲央行利率決議）','RBA Rate Statement':'澳洲央行利率聲明','Overnight Rate':'隔夜利率（加拿大央行利率決議）','BOC Rate Statement':'加拿大央行利率聲明','SNB Policy Rate':'瑞士央行政策利率','Official Cash Rate':'官方現金利率（紐西蘭央行利率決議）',
- 'ifo Business Climate':'ifo 商業景氣指數','ZEW Economic Sentiment':'ZEW 經濟景氣指數','Tankan Manufacturing Index':'短觀大型製造業指數','Tankan Non-Manufacturing Index':'短觀大型非製造業指數','Westpac Consumer Sentiment':'西太平洋銀行消費者信心','Sentix Investor Confidence':'Sentix 投資人信心',
- 'Core CPI':'核心消費者物價指數','Core PPI':'核心生產者物價指數','Core PCE Price Index':'核心個人消費支出物價指數','Core Retail Sales':'核心零售銷售','Core Durable Goods Orders':'核心耐久財訂單','Treasury Currency Report':'美國財政部匯率報告','Federal Budget Balance':'聯邦預算收支','Prelim GDP Price Index':'GDP 平減指數（初值）','Employment Cost Index':'就業成本指數','Labor Cost Index':'勞動成本指數','Wage Price Index':'薪資價格指數','Import Prices':'進口物價','Leading Indicators':'領先指標','Retail Sales Monitor':'零售監測'};
-const CAL_PFX=[['German ','德國'],['French ','法國'],['Italian ','義大利'],['Spanish ','西班牙'],['Tokyo ','東京'],['National ','全國'],['BRC ','英國零售商協會 '],['Halifax ','Halifax '],['Nationwide ','Nationwide '],['RICS ','RICS '],['NAB ','NAB '],['ANZ ','ANZ '],['Ivey ','Ivey ']];
-const CAL_MOD=[['Flash ','（初值）'],['Prelim ','（初值）'],['Advance ','（預估值）'],['Final ','（終值）'],['Revised ','（修正值）']];
-const CAL_SUF=[[' m/m','（月增率）'],[' y/y','（年增率）'],[' q/q','（季增率）'],[' 3m/y','（三個月年增率）'],[' 3m/3m','（三個月比三個月）']];
-const CB={FOMC:'聯準會',Fed:'聯準會',ECB:'歐洲央行',BOE:'英國央行',BOJ:'日本央行',RBA:'澳洲央行',BOC:'加拿大央行',SNB:'瑞士央行',RBNZ:'紐西蘭央行',PBOC:'中國人民銀行'};
-const ROLE={'Chair':'主席','Chairman':'主席','Gov':'總裁','Governor':'總裁','President':'總裁','Member':'官員','Deputy Gov':'副總裁','Vice Chair':'副主席'};
-function calZh(t0){let t=t0.trim();if(CAL_DICT[t])return CAL_DICT[t];
-  let m=t.match(/^(FOMC|Fed|ECB|BOE|BOJ|RBA|BOC|SNB|RBNZ|PBOC)\s+(Deputy Gov|Vice Chair|Chairman|Chair|Governor|Gov|President|Member)\s+(.+?)\s+Speaks$/);if(m)return`${CB[m[1]]}${ROLE[m[2]]} ${m[3]} 談話`;
-  m=t.match(/^(.+?)\s+Speaks$/);if(m)return`${m[1]} 談話`;
-  let pre='';const tags=[];for(const[x,z]of CAL_SUF)if(t.endsWith(x)){t=t.slice(0,-x.length);tags.push(z.slice(1,-1));break}
-  for(const[p,z]of CAL_PFX)if(t.startsWith(p)){t=t.slice(p.length);pre=z;break}
-  for(let k=0;k<2;k++)for(const[p,z]of CAL_MOD)if(t.startsWith(p)){t=t.slice(p.length);tags.push(z.slice(1,-1))}
-  let core=CAL_DICT[t];if(!core&&t.startsWith('Core ')&&CAL_DICT[t.slice(5)])core='核心'+CAL_DICT[t.slice(5)].replace(/（(CPI|PPI|PCE)）/,'');
-  if(!core)return null;if(tags.length)core=core.replace(/（([A-Z]{2,5})）$/,' $1');if(pre&&/^[A-Za-z]/.test(core))pre+=' ';
-  return pre+core+(tags.length?`（${tags.join('，')}）`:'')}
-const CCY={USD:'美國',EUR:'歐元區',GBP:'英國',JPY:'日本',AUD:'澳洲',CAD:'加拿大',CHF:'瑞士',NZD:'紐西蘭',CNY:'中國',ALL:'全球'};
-const IMP={High:['高','#ef5350'],Medium:['中','#f0883e'],Low:['低','#e3b341'],Holiday:['假','#8491b4'],'Non-Economic':['—','#8491b4']};
-
-/* ================= 事件提醒（只陳述事實：什麼事、何時、影響哪些商品；不提供方向或買賣建議） ================= */
-const evCcys=()=>{const set=new Set();const add=s=>{if(!s)return;s.split('/').forEach(c=>set.add(c==='XAU'?'USD':c))};add(S.sym);(S.tabs||[]).forEach(t=>add(t.sym));S.pos.forEach(p=>add(p.sym));return set};
-const evSyms=c=>[...new Set([S.sym,...(S.tabs||[]).map(t=>t.sym),...S.pos.map(p=>p.sym)])].filter(s=>s&&(s.includes(c)||(c==='USD'&&s==='XAU/USD')));
+function officialItems(items){
+  if(!Array.isArray(items))return [];
+  return items.filter(i=>i&&typeof i.title==='string'&&Number.isFinite(i.date)&&officialSources.some(source=>source[0]===i.src&&officialLink(i.link,source)===i.link));
+}
+const officialSnapshotURL='https://raw.githubusercontent.com/miler-du/FX/main/official-news.json';
+function officialCache(){
+  try{const o=JSON.parse(localStorage.getItem('fxp_official_v3'));return {at:Number(o.at)||0,checked:o.checked||{},data:officialItems(o.data)}}catch(_){return {at:0,checked:{},data:[]}}
+}
+function loadOfficial(){
+  if(officialRequest)return officialRequest;
+  officialAttempt=Date.now();
+  officialRequest=(async()=>{
+    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),3000);
+    const previous=officialCache();
+    try{
+      const response=await fetch(officialSnapshotURL,{signal:controller.signal,credentials:'omit',cache:'no-cache'});
+      if(!response.ok)throw new Error('Snapshot unavailable');
+      const input=await response.json(), data=officialItems(input.data);
+      if(!data.length||!Number.isFinite(input.at)||input.at<previous.at)throw new Error('Invalid snapshot');
+      const o={at:input.at,checked:input.checked||{},data};
+      try{localStorage.setItem('fxp_official_v3',JSON.stringify(o))}catch(_){}
+      evOfficial(o);
+      return o;
+    }catch(_){return {...previous,unavailable:true}}
+    finally{clearTimeout(timer);officialRequest=null}
+  })();
+  return officialRequest;
+}
 function evMark(k){const d=S.nt.evDone;d[k]=Date.now();const ks=Object.keys(d);if(ks.length>300)ks.sort((a,b)=>d[a]-d[b]).slice(0,100).forEach(x=>delete d[x])}
-async function evCheck(){const n=S.nt,e=n.ev;if(!n.on||!e.cal)return;let c=cacheGet('fxp_cal');
-  if(!c||Date.now()-c.at>30*60e3){try{c=await loadCal()}catch(_){}}if(!c)return;
-  const now=Date.now(),lv={High:3,Medium:2},min=e.imp==='high'?3:2,mine=evCcys();
-  for(const x of c.data){const t=Date.parse(x.date);if(!t||(lv[x.impact]||0)<min)continue;if(e.mine&&!mine.has(x.country))continue;
-    const nm=calZh(x.title)||x.title,cc=(CCY[x.country]||x.country),syms=evSyms(x.country),rel=syms.length?`相關商品：${syms.join('、')}。`:'',key=x.country+'|'+x.title+'|'+x.date;
-    if(t-now>0&&t-now<=e.pre*60e3&&!n.evDone['p'+key]){evMark('p'+key);notify(`📅 ${e.pre} 分鐘內公布：${cc} ${nm}`,`公布時間 ${fT(t)}（${x.impact==='High'?'高':'中'}影響）。${x.forecast?'預測 '+x.forecast+'，':''}${x.previous?'前值 '+x.previous+'。':''}${rel}數據公布前後，價格波動與點差可能擴大。`,'ev'+key)}
-    else if(now>=t&&now-t<10*60e3&&!n.evDone['r'+key]){evMark('r'+key);notify(`📢 已到公布時間：${cc} ${nm}`,`${x.actual?'公布值 '+x.actual+'。':''}${x.forecast?'預測 '+x.forecast+'，':''}${x.previous?'前值 '+x.previous+'。':''}${rel}`,'evr'+key)}}
-  save()}
 function evOfficial(o){const n=S.nt;if(!o||!o.data.length)return;const last=n.offSeen||0;n.offSeen=Math.max(last,...o.data.map(i=>i.date||0));
   if(!last||!n.on||!n.ev.off){save();return}const fresh=o.data.filter(i=>i.date>last).slice(0,3);
-  fresh.forEach(i=>notify(`🏛 官方發布：${i.src}`,(offTitle(i)||i.title),'off'+i.link));save()}
+  fresh.forEach(i=>notify(`🏛 官方發布：${i.src}`,i.title,'off'+i.link));save()}
 const volBuf={};
 function evVol(sym,mid){const n=S.nt,e=n.ev;if(!n.on||!e.vol)return;const now=Date.now(),b=volBuf[sym]=(volBuf[sym]||[]).filter(q=>now-q[0]<=5*60e3);b.push([now,mid]);if(b.length<2)return;
   const pip=SYMS[sym].pip,lim=mvOf(sym).pips*e.volx,lo=Math.min(...b.map(q=>q[1])),hi=Math.max(...b.map(q=>q[1])),rng=(hi-lo)/pip;
   if(rng>=lim&&!(n.evDone['v'+sym]&&now-n.evDone['v'+sym]<15*60e3)){evMark('v'+sym);const up=mid-b[0][1]>=0;
     notify(`⚡ 異常波動：${sym}`,`5 分鐘內價格區間 ${rng.toFixed(0)} 點（${fP(sym,lo)}～${fP(sym,hi)}），目前 ${fP(sym,mid)}，較 5 分鐘前${up?'高':'低'}。點差可能擴大，請留意持倉風險。`,'vol'+sym);save()}}
-setInterval(()=>{if(!document.hidden)evCheck()},60e3);setTimeout(()=>{evCheck();if(S.nt.on&&S.nt.ev.off)loadOfficial().then(evOfficial).catch(()=>{})},8000);
-setInterval(()=>{if(!document.hidden&&S.nt.on&&S.nt.ev.off)loadOfficial().then(evOfficial).catch(()=>{})},10*60e3);
-function rNews(){
-  const k=newsTab;if(k===newsKey2&&$('#nwBody'))return;newsKey2=k;
-  const L=[['Investing.com 財經日曆','https://hk.investing.com/economic-calendar/'],['鉅亨網 外匯','https://news.cnyes.com/news/cat/forex'],['Yahoo 外匯新聞','https://tw.stock.yahoo.com/currency-news']];
-  $('#vNews').innerHTML=`<div class="nwBar"><div class="seg" id="nwTab"><button data-v="news" class="${k==='news'?'on':''}">新聞</button><button data-v="cal" class="${k==='cal'?'on':''}">財經日曆</button><button data-v="tv" class="${k==='tv'?'on':''}">TradingView</button></div>
-   <div class="nwLinks">${L.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div></div><div id="nwBody"></div>`;
-  if(k==='news')drawNews();else if(k==='cal')drawCal();else{
-    $('#nwBody').innerHTML=`<div class="nwBox" id="nwNews" style="height:min(560px,70vh)"></div><p class="hint" style="padding:0 12px">TradingView 的新聞來源多為英文媒體，介面語言改成中文也只會翻譯按鈕，標題仍是原文。</p>`;
-    tvWidget($('#nwNews'),'timeline',{feedMode:'market',market:'forex',displayMode:'regular'})}
+
+function refreshOfficialAlerts(){if(!document.hidden&&S.nt.on&&S.nt.ev.off)loadOfficial()}
+setTimeout(refreshOfficialAlerts,8000);
+setInterval(refreshOfficialAlerts,10*60e3);
+function officialDirectory(sources){
+  return `<div class="officialDirectory">${sources.map(([id,name,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer"><small data-noi18n>${id}</small><b>${name}</b><span aria-hidden="true">↗</span></a>`).join('')}</div>`;
 }
-const RFB=id=>`<button class="ibtn" id="${id}" aria-label="更新" title="更新">${ico('refresh')}</button>`;
-let newsSeq=0,calSeq=0;
-function paintNews(r,busy){const B=$('#nwBody');if(!B||newsTab!=='news')return;const off=cacheGet('fxp_off'),offD=off?off.data:[];
-  const base=nwMode==='off'?offD:nwMode==='all'?[...r.data,...offD]:r.data.filter(i=>FX_KW.some(w=>i.title.includes(w)));
-  const list=base.slice().sort((a,b)=>b.date-a.date).slice(0,80);const srcs=[...new Set([...(r.src||[]),...((off&&off.src)||[])])];
-  B.innerHTML=`<div class="nwTools"><div class="seg"><button data-f="off" class="${nwMode==='off'?'on':''}">官方一手</button><button data-f="fx" class="${nwMode==='fx'?'on':''}">外匯／黃金</button><button data-f="all" class="${nwMode==='all'?'on':''}">全部</button></div>${RFB('nwRefresh')}<span class="mut sm">${fT(r.at)} 更新・<span data-noi18n>${srcs.join('、')}</span></span></div>`
-   +(list.length?list.map(i=>{const tt=i.off?offTitle(i):null;return`<a class="nwItem${i.off?' off':''}" ${i.off?'':'data-mtw'} href="${esc(i.link)}" target="_blank" rel="noopener">${i.off?`<b data-noi18n>${esc(tt||i.title)}</b>${tt&&tt!==i.title?`<small class="mut nwOrig" data-noi18n>${esc(i.title)}</small>`:''}`:`<b>${esc(i.title)}</b>`}<span class="mut sm"><span class="nwSrc${i.off?' o':''}" data-noi18n>${i.off?'官方・':''}${esc(i.src||i.n||'')}</span>${fT(i.date)}</span></a>`}).join(''):`<div class="empty">${nwMode==='off'?'官方資料載入中或暫時連不上，請稍後按更新':'目前沒有相關新聞，可切換「全部」'}</div>`)
-   +`<p class="hint" style="padding:6px 12px">只顯示標題與原文連結，內容請點開至來源網站閱讀。官方一手為央行、統計機關公開發布之新聞稿${LG()!=='en'?'，標題為即時機器翻譯，下方小字是原文':''}。</p>`;
-  if(busy)$('#nwRefresh').classList.add('spin');
-  if(offD.length&&LG()!=='en')offTranslate(offD,()=>{if(newsTab==='news'&&$('#nwBody'))paintNews(cacheGet('fxp_news')||r)})}
-async function drawNews(force){const B=$('#nwBody');if(!B)return;const seq=++newsSeq,c=cacheGet('fxp_news');
-  if(c)paintNews(c);else B.innerHTML='<div class="empty">載入新聞中…</div>';
-  if(c&&!force&&Date.now()-c.at<10*60e3){const o=cacheGet('fxp_off');if(!o||Date.now()-o.at>10*60e3)loadOfficial().then(o2=>{evOfficial(o2);paintNews(cacheGet('fxp_news'))}).catch(()=>{});return}if(c)paintNews(c,true);
-  loadOfficial().then(o=>{evOfficial(o);if(newsTab==='news'&&$('#nwBody'))paintNews(cacheGet('fxp_news')||{at:Date.now(),data:[],src:[]})}).catch(()=>{});
-  try{const r=await loadNews();if(seq===newsSeq)paintNews(r)}
-  catch(e){if(seq!==newsSeq||!$('#nwBody'))return;if(c){paintNews(c);toast('新聞更新失敗，先顯示上次的資料')}else B.innerHTML=`<div class="empty">${e.message}。可以點上方的連結，直接看外匯新聞網站。<br><br><button class="btn" id="nwRetry">重試</button></div>`}}
-async function drawCal(force){const B=$('#nwBody');if(!B)return;const seq=++calSeq,c=cacheGet('fxp_cal');
-  if(c)paintCal(c);else B.innerHTML='<div class="empty">載入財經日曆中…</div>';
-  if(c&&!force&&Date.now()-c.at<30*60e3)return;if(c)paintCal(c,true);
-  try{const r=await loadCal();if(seq===calSeq)paintCal(r)}
-  catch(e){if(seq!==calSeq||!$('#nwBody'))return;if(c){paintCal(c);toast('日曆更新失敗，先顯示上次的資料')}
-    else{B.innerHTML=`<div class="empty">${e.message}，改用 TradingView 日曆。</div><div class="nwBox" id="nwCal" style="height:min(560px,70vh)"></div>`;tvWidget($('#nwCal'),'events',{importanceFilter:'0,1',countryFilter:'us,jp,eu,gb,au,ca,ch,cn'})}}}
-function paintCal(r,busy){const B=$('#nwBody');if(!B||newsTab!=='cal')return;const L=LG();
-  const lv={High:3,Medium:2,Low:1,Holiday:2},min=calImp==='high'?3:calImp==='mid'?2:0,cur=S.sym.split('/'),now=Date.now();
-  const ev=r.data.filter(e=>(lv[e.impact]||0)>=min).map(e=>Object.assign({},e,{t:Date.parse(e.date)})).sort((a,b)=>a.t-b.t);
-  let day='',html=`<div class="nwTools"><div class="seg"><button data-i="high" class="${calImp==='high'?'on':''}">高影響</button><button data-i="mid" class="${calImp==='mid'?'on':''}">中以上</button><button data-i="all" class="${calImp==='all'?'on':''}">全部</button></div>${RFB('calRefresh')}<span class="mut sm">本週・${L==='zh-TW'?'台灣時間':'本機時間'}・${fT(r.at)} 更新</span></div>`;
-  const W=['日','一','二','三','四','五','六'];
-  for(const e of ev){const d=new Date(e.t),dk=L==='zh-TW'?`${d.getMonth()+1}/${d.getDate()}（${W[d.getDay()]}）`:d.toLocaleDateString(L,{month:'numeric',day:'numeric',weekday:'short'});
-    if(dk!==day){day=dk;html+=`<div class="calDay" data-noi18n>${dk}</div>`}
-    const zh=calZh(e.title),im=IMP[e.impact]||['—','#8491b4'],hot=cur.includes(e.country)||(e.country==='USD'&&S.sym==='XAU/USD'),past=e.t<now,act=e.actual;
-    const tm=e.title==='Bank Holiday'||/All Day|Tentative/.test(e.time||'')?'全天':`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
-    const main=L==='en'?`<b data-noi18n>${esc(e.title)}</b>`:`<b>${esc(zh||e.title)}</b>${zh?`<small class="mut" data-noi18n>${esc(e.title)}</small>`:(L==='zh-TW'?'<small class="mut">（尚無對照翻譯，顯示原文）</small>':'')}`;
-    html+=`<div class="calRow${hot?' hot':''}${past?' past':''}"><span class="calT num">${tm}</span><span class="calImp" style="background:${im[1]}">${im[0]}</span><span class="calC">${CCY[e.country]||e.country}<small>${e.country}</small></span>
-      <div class="g">${main}<span class="sm num calV">${act?`公布 <b>${esc(act)}</b>　`:''}${e.forecast?`預測 ${esc(e.forecast)}　`:''}${e.previous?`前值 ${esc(e.previous)}`:''}</span></div></div>`}
-  B.innerHTML=html+(ev.length?'':'<div class="empty">本週沒有符合條件的事件</div>')+`<p class="hint" style="padding:6px 12px">${L==='en'?'Source: Forex Factory. Highlighted rows affect the current symbol.':'資料來源 Forex Factory。中文為財經術語對照翻譯，下方小字是原文。標示亮框的是會影響目前商品的貨幣。'}</p>`;
-  if(busy)$('#calRefresh').classList.add('spin')}
-$('#vNews').onclick=e=>{const t=e.target.closest('button');if(!t)return;
-  if(t.closest('#nwTab')){newsTab=t.dataset.v;newsKey2='';rNews();return}
-  if(t.dataset.f){nwMode=t.dataset.f;newsAll=nwMode==='all';const c=cacheGet('fxp_news');c?paintNews(c):drawNews();return}
-  if(t.dataset.i){calImp=t.dataset.i;const c=cacheGet('fxp_cal');c?paintCal(c):drawCal();return}
-  if(t.id==='nwRefresh'||t.id==='nwRetry')drawNews(true);if(t.id==='calRefresh')drawCal(true)};
+function rNews(){
+  const tab=newsTab;
+  if(tab===newsKey2&&$('#nwBody'))return;
+  newsKey2=tab;
+  $('#vNews').innerHTML=`<div class="nwBar"><div class="seg" id="nwTab"><button data-v="news" aria-pressed="${tab==='news'}" class="${tab==='news'?'on':''}">官方新聞</button><button data-v="cal" aria-pressed="${tab==='cal'}" class="${tab==='cal'?'on':''}">官方發布日程</button></div></div><div id="nwBody"></div>`;
+  if(tab==='cal'){
+    $('#nwBody').innerHTML=`<section class="officialPane"><p class="hint">發布時間與時區以各機構公布為準。</p>${officialDirectory(officialCalendar)}</section>`;
+    return;
+  }
+  $('#nwBody').innerHTML=`<section class="officialPane"><h3>官方發布入口</h3>${officialDirectory(officialSources)}<div class="officialFeedHead"><h3>官方新聞標題</h3><button class="btn" id="nwRefresh">更新</button></div><p class="hint" id="officialStatus" role="status"></p><div id="officialFeed"></div></section>`;
+  const cached=officialCache();
+  paintOfficial(cached,cached.at?'上次取得 '+fT(cached.at):'正在取得官方標題，上方原文入口可直接使用。');
+  refreshOfficialNews();
+}
+function paintOfficial(o,status){
+  const feed=$('#officialFeed');if(!feed)return;
+  $('#officialStatus').textContent=status;
+  feed.innerHTML=o.data.map(i=>`<a class="nwItem off" href="${esc(i.link)}" target="_blank" rel="noopener noreferrer"><b data-noi18n>${esc(i.title)}</b><span class="mut sm" data-noi18n>${esc(i.src)} ・ ${i.date?fT(i.date):'官方未提供發布時間'}</span></a>`).join('');
+}
+async function refreshOfficialNews(){
+  const button=$('#nwRefresh');if(!button)return;
+  button.disabled=true;
+  $('#officialStatus').textContent='正在向官方來源查詢，原文入口可直接使用。';
+  const o=await loadOfficial();
+  if($('#nwRefresh')!==button)return;
+  const stale=o.at&&Date.now()-o.at>35*60e3;
+  const gaps=officialSources.filter(source=>source[3]&&Date.now()-(o.checked[source[0]]||0)>35*60e3).map(source=>source[0]);
+  const status=o.at?'發布端最後更新 '+fT(o.at)+(stale?'・快取已超過 35 分鐘':'')+(gaps.length?'・待更新：'+gaps.join('、'):'')+(o.unavailable?'・本次連線失敗':''):'目前未取得新聞快取，請使用上方官方入口。';
+  paintOfficial(o,status);
+  button.disabled=false;
+}
+setInterval(()=>{if(!document.hidden&&view==='vNews'&&newsTab==='news')refreshOfficialNews()},5*60e3);
+$('#vNews').onclick=e=>{
+  const tab=e.target.closest('#nwTab [data-v]');
+  if(tab){newsTab=tab.dataset.v;rNews()}
+  else if(e.target.closest('#nwRefresh'))refreshOfficialNews();
+};
 function rQuotes(){
   $('#vQuotes').innerHTML=(desk()?'<div class="ph">報價 MARKET WATCH</div>':'')+symList().map(s=>{const p=px[s];return`<div class="row${s===S.sym?' cur':''}" data-s="${s}"><div class="g"><b>${s}</b>${s===S.sym?'<span class="tag">圖表中</span>':''}<div class="sm mut">${SYMS[s].name}　點差 ${costOf(s).sp}${p&&!desk()?'　'+fT(p.t):''}</div></div>
    <div class="num" style="text-align:right"><span class="cs">${fP(s,bid(s))}</span>　<span class="cb">${fP(s,ask(s))}</span></div></div>`}).join('')
@@ -1527,15 +1496,15 @@ function rInfo(){
   <h3>${sym}・${tfName(S.tf)} 技術指標狀態（客觀讀數）</h3><div class="card">${tech}<p class="hint">以上為依歷史K線以數學公式算出的客觀數值，不構成買賣邀約、投資建議或獲利保證。切換圖表週期會跟著改變。</p><p class="disc">${discShort()}</p></div>
   <h3>${sym} 樞軸點（依前一日）</h3><div class="card">${piv}</div>
   ${S.creator?specCard(sym):''}
-  <h3>新聞與經濟日曆（外部網站）</h3><div class="card"><p style="margin:0 0 8px"><a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener">Forex Factory 經濟日曆</a></p><p style="margin:0 0 8px"><a href="https://hk.investing.com/economic-calendar/" target="_blank" rel="noopener">Investing.com 財經日曆（中文）</a></p><p style="margin:0"><a href="https://news.cnyes.com/news/cat/forex" target="_blank" rel="noopener">鉅亨網 外匯新聞</a></p><p class="hint">即時新聞需要付費資料源，這裡先提供連結。重大數據（非農、CPI、央行利率決議）公布前後波動會放大。</p></div>`;
+  <h3>官方發布入口</h3>${officialDirectory(officialSources)}`;
   $('#uzSur').onclick=()=>openExt(SURVEY_URL,'問卷準備中，敬請期待');$('#uzSp').onclick=sponsorSheet;
 }
 $('#vInfo').onclick=async e=>{if(e.target.id==='loadD'){try{const bars=await getSeries(S.sym,'1day',30);cache[S.sym+'|1day']={bars,at:Date.now()};rInfo()}catch(err){toast(err.message)}}};
 
 /* ---------- 底部面板 ---------- */
 let sheetAt=0;
-function sheet(html){if(window.__chClose)window.__chClose();sheetAt=Date.now();if(/data-back|data-go/.test(html))$('#sheet').onclick=e=>{const g=e.target.closest('[data-go]');if(g){e.stopPropagation();stGo(g.dataset.go);return}if(e.target.closest('[data-back]')){e.stopPropagation();setSheet('home')}};if(!/class="stHead"|stWrap/.test(html)){$('#sheet').classList.remove('stSheet')}$('#sheet').innerHTML=html;$('#shade').classList.add('on')}
-function closeSheet(){$('#shade').classList.remove('on');$('#sheet').innerHTML='';$('#sheet').classList.remove('stSheet');$('#sheet').onclick=null;renderLive()}
+function sheet(html){if(window.__chClose)window.__chClose();sheetAt=Date.now();$('#sheet').classList.remove('stDesktop');if(/data-back|data-go/.test(html))$('#sheet').onclick=e=>{const g=e.target.closest('[data-go]');if(g){e.stopPropagation();stGo(g.dataset.go);return}if(e.target.closest('[data-back]')){e.stopPropagation();setSheet('home')}};if(!/class="stHead"|stWrap/.test(html)){$('#sheet').classList.remove('stSheet')}$('#sheet').innerHTML=html;$('#shade').classList.add('on')}
+function closeSheet(){$('#shade').classList.remove('on');$('#sheet').innerHTML='';$('#sheet').classList.remove('stSheet','stDesktop');$('#sheet').onclick=null;renderLive()}
 $('#shade').addEventListener('click',e=>{if(e.target.id==='shade'&&Date.now()-sheetAt<450)return;if(e.target.id==='shade'||e.target.dataset.x)closeSheet()});
 const head=t=>`<h2><span>${t}</span><button data-x="1">×</button></h2>`;
 function checkStops(sym,side,price,sl,tp){
@@ -1664,9 +1633,6 @@ function ntSettings(){
    <div class="sub">鄰近停損</div>
    <div class="ntrow"><div class="g">價格離停損剩不到<div class="hint" style="margin:0">每筆持倉提醒一次；價格拉開到兩倍距離後會重新啟用</div></div><input class="pin" data-n="sl.pips" inputmode="decimal" value="${n.sl.pips}"><span class="sm">點</span>${sw('sl.on',n.sl.on)}</div>
    <div class="sub">事件提醒</div>
-   <div class="ntrow"><div class="g">重要數據公布提醒<div class="hint" style="margin:0">公布前與公布時各提醒一次（財經日曆）</div></div><input class="pin" data-n="ev.pre" inputmode="numeric" value="${n.ev.pre}"><span class="sm">分前</span>${sw('ev.cal',n.ev.cal)}</div>
-   <div class="ntrow"><div class="g">提醒等級</div><div class="seg" id="evImp"><button data-imp="high" class="${n.ev.imp==='high'?'on':''}">只限高影響</button><button data-imp="mid" class="${n.ev.imp==='mid'?'on':''}">中以上</button></div></div>
-   <label class="chk"><span>只提醒與我的商品、持倉相關的貨幣</span>${sw('ev.mine',n.ev.mine)}</label>
    <label class="chk"><span>官方一手發布（Fed、ECB、BOJ、BLS 新聞稿）<div class="hint" style="margin:0">App 開著時每 10 分鐘檢查一次</div></span>${sw('ev.off',n.ev.off)}</label>
    <div class="ntrow"><div class="g">異常波動<div class="hint" style="margin:0">5 分鐘內價格區間超過「價格變動設定 × 倍數」時提醒</div></div><input class="pin" data-n="ev.volx" inputmode="decimal" value="${n.ev.volx}"><span class="sm">倍</span>${sw('ev.vol',n.ev.vol)}</div>
    <p class="hint">事件提醒只說明發生什麼事、何時公布、影響哪些商品，不提供漲跌方向或買賣建議。</p>
@@ -1684,7 +1650,7 @@ function ntSettings(){
     save();rBell();schedule();
     if(k==='on'&&t.checked&&!S.nt.asked)bgAsk()};
   $('#sheet').onchange=apply;$('#sheet').oninput=e=>{if(e.target.type!=='checkbox')apply(e)};
-  $('#evImp').onclick=e=>{const b=e.target.closest('[data-imp]');if(!b)return;S.nt.ev.imp=b.dataset.imp;save();$('#evImp').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+
   const bgB=$('#ntBg');if(bgB)bgB.onclick=async()=>{if(S.nt.bg&&perm==='granted'){S.nt.bg=false;save();return ntSettings()}await askPerm();ntSettings()};
   $('#ntTest').onclick=()=>{const was=S.nt.on;notify('測試通知','如果你看到這則提示並聽到聲音，通知功能正常。','test');if(!was)toast('提醒：通知總開關目前是關閉的')};
 }
@@ -1756,7 +1722,40 @@ function stHome(){stUnlocked=false;const c=S.cloud&&S.cloud.email,L=(LANGS.find(
    ${S.creator?`<div class="stGrpT">創作端 <span class="crTag">CREATOR</span></div><div class="stCard">${stRow('spec','info','合約規格',S.sym)}${stRow('backup','backup','備份碼與備份檔')}${stRow('crOff','shield','離開創作端')}</div>`:''}
    ${stRowWrap()}<p class="slogan" style="text-align:center">${BRAND.slogan}</p><button class="stVer" id="stVer">${BRAND.app}　版本 1.3${S.creator?'・創作端':''}</button><p class="crFoot" data-noi18n>${CR_LINE}</p>
    <p class="disc" style="text-align:center">${discShort()}</p></div>`);
+  if(desk())layoutDesktopSettings();
   let taps=0,tt=0;$('#stVer').onclick=()=>{clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(S.creator)return;if(++taps>=7){taps=0;S.creator=true;save();toast('已進入創作端');stHome()}else if(taps>=4)toast(`再點 ${7-taps} 下進入創作端`,900)}}
+let desktopSettingsGroup=0;
+function layoutDesktopSettings(){
+  const sheetEl=$('#sheet'), wrap=sheetEl.querySelector('.stWrap');
+  const rail=document.createElement('div'), detail=document.createElement('div');
+  rail.className='stRail';rail.setAttribute('role','tablist');rail.setAttribute('aria-label','設定分類');rail.setAttribute('aria-orientation','vertical');
+  detail.className='stDetail';
+  const groups=Array.from(wrap.querySelectorAll(':scope > .stGrpT')).map(heading=>[heading,heading.nextElementSibling]);
+  const about=document.createElement('div');about.className='stGrpT';about.textContent='關於';
+  const footer=document.createElement('div');footer.className='stAbout';
+  const grouped=new Set(groups.flat());
+  for(const node of [...wrap.children])if(!grouped.has(node)&&!node.classList.contains('stProfile'))footer.append(node);
+  groups.push([about,footer]);
+  const panels=[],tabs=[];
+  function select(index,focus=false){
+    desktopSettingsGroup=index;
+    tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;panels[i].hidden=i!==index});
+    detail.scrollTop=0;
+    if(focus)tabs[index].focus();
+  }
+  groups.forEach(([heading,card],i)=>{
+    const pane=document.createElement('section'), tab=document.createElement('button');
+    tab.type='button';tab.id='stTab'+i;tab.textContent=heading.textContent.trim();tab.setAttribute('role','tab');tab.setAttribute('aria-controls','stPane'+i);
+    pane.id='stPane'+i;pane.setAttribute('role','tabpanel');pane.setAttribute('aria-labelledby',tab.id);
+    if(i===0)pane.append(wrap.querySelector('.stProfile'));
+    pane.append(heading,card);tabs.push(tab);panels.push(pane);rail.append(tab);detail.append(pane);
+    tab.onclick=()=>select(i);
+    tab.onkeydown=e=>{const target={ArrowUp:(i+groups.length-1)%groups.length,ArrowDown:(i+1)%groups.length,Home:0,End:groups.length-1}[e.key];if(target!==undefined){e.preventDefault();select(target,true)}};
+  });
+  wrap.replaceChildren(rail,detail);
+  sheetEl.classList.add('stDesktop');
+  select(Math.min(desktopSettingsGroup,tabs.length-1));
+}
 /* ---- 行情金鑰（可上鎖） ---- */
 function stKey(){const locked=S.sec&&S.sec.h;
   sheet(subHead('行情金鑰')+`<label class="f"><span>Twelve Data API 金鑰（留空＝示範模式）</span><input id="sKey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="貼上金鑰"></label>
