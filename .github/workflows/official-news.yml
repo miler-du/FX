@@ -1,0 +1,114 @@
+name: Refresh official FX news
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/official-news.yml']
+permissions:
+  contents: write
+concurrency:
+  group: official-fx-news
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh official headlines
+        run: |
+          python3 - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime, timezone
+          from email.utils import parsedate_to_datetime
+          from pathlib import Path
+          from urllib.parse import urljoin, urlsplit
+          from urllib.request import Request, urlopen
+          import json
+          import xml.etree.ElementTree as ET
+
+          sources = {
+              'Fed': 'https://www.federalreserve.gov/feeds/press_all.xml',
+              'ECB': 'https://www.ecb.europa.eu/rss/press.html',
+              'BOJ': 'https://www.boj.or.jp/en/rss/whatsnew.xml',
+              'BLS': 'https://www.bls.gov/feed/bls_latest.rss',
+          }
+          out = Path('official-news.json')
+
+          def approved(url, source):
+              u = urlsplit(url)
+              return u.scheme == 'https' and u.netloc == urlsplit(sources[source]).netloc
+
+          def fetch(source):
+              url = sources[source]
+              with urlopen(Request(url, headers={'User-Agent': 'HAIYAI FX official release index'}), timeout=10) as response:
+                  if not approved(response.geturl(), source):
+                      raise ValueError('Unexpected feed host')
+                  payload = response.read(2_000_001)
+              if len(payload) > 2_000_000 or b'<!DOCTYPE' in payload.upper():
+                  raise ValueError('Unsupported feed format')
+              root = ET.fromstring(payload)
+              records = []
+              for item in root.iter():
+                  if item.tag.split('}')[-1] not in ('item', 'entry'):
+                      continue
+                  fields = {e.tag.split('}')[-1]: e for e in item}
+                  title = ''.join(fields['title'].itertext()).strip() if 'title' in fields else ''
+                  link_tag = fields.get('link')
+                  raw_link = (link_tag.get('href') or link_tag.text or '').strip() if link_tag is not None else ''
+                  link = urljoin(url, raw_link)
+                  if not title or not raw_link or not approved(link, source):
+                      continue
+                  date = 0
+                  for field in ('pubDate', 'published', 'date', 'updated'):
+                      raw_date = fields[field].text if field in fields else None
+                      if not raw_date:
+                          continue
+                      try:
+                          try:
+                              value = parsedate_to_datetime(raw_date)
+                          except ValueError:
+                              value = datetime.fromisoformat(raw_date.replace('Z', '+00:00'))
+                          date = int(value.astimezone(timezone.utc).timestamp()*1000)
+                          break
+                      except (TypeError, ValueError, OverflowError):
+                          continue
+                  records.append({'src': source, 'title': title[:400], 'link': link, 'date': date})
+                  if len(records) == 20:
+                      break
+              if not records:
+                  raise ValueError('No official items')
+              return records
+
+          previous = json.loads(out.read_text(encoding='utf-8')) if out.exists() else {}
+          data = previous.get('data', [])
+          checked = previous.get('checked', {})
+          now = int(datetime.now(timezone.utc).timestamp()*1000)
+          updated = 0
+          with ThreadPoolExecutor(max_workers=len(sources)) as pool:
+              jobs = {source: pool.submit(fetch, source) for source in sources}
+              for source, job in jobs.items():
+                  try:
+                      records = job.result()
+                  except Exception as exc:
+                      print(f'{source}: {type(exc).__name__}')
+                      continue
+                  data = [item for item in data if item['src'] != source] + records
+                  checked[source] = now
+                  updated += 1
+          if not updated:
+              raise SystemExit('No official feed updated; existing snapshot retained.')
+          data = sorted({item['link']: item for item in data}.values(), key=lambda item:item['date'], reverse=True)
+          out.write_text(json.dumps({'at': now,'checked': checked,'data': data}, ensure_ascii=False, indent=2)+'\n',encoding='utf-8')
+          PY
+      - name: Publish snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add official-news.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh official news snapshot"
+          git pull --rebase origin main
+          git push origin HEAD:main
