@@ -676,7 +676,7 @@ html.snapOn #snapBar,html.snapOn #snapFrame{display:flex}
 <div id="app">
   <header>
     <button id="menuBtn" aria-label="選單"></button>
-    <div id="brand" data-noi18n><b>HAIYAI.FX</b></div>
+    <div id="brand" data-noi18n><b>HAIYI FX</b></div>
     <button id="hSym"></button>
     <div id="hPx"><div><small>賣出 Bid</small><span id="hBid" class="num">—</span></div><div><small>買入 Ask</small><span id="hAsk" class="num">—</span></div></div>
     <div id="acctBar"></div>
@@ -845,7 +845,7 @@ const I18N={
 '水平線':['Horizontal line','水平線','수평선'],'水平射線':['Horizontal ray','水平レイ','수평 레이'],'垂直線':['Vertical line','垂直線','수직선'],'趨勢線':['Trend line','トレンドライン','추세선'],'射線':['Ray','レイ','레이'],
 '延長線':['Extended line','延長線','연장선'],'矩形':['Rectangle','四角形','사각형'],'斐波那契回撤':['Fibonacci retracement','フィボナッチ・リトレースメント','피보나치 되돌림'],'價格範圍':['Price range','値幅','가격 범위'],'文字':['Text','テキスト','텍스트'],
 '十字線':['Crosshair','十字線','십자선'],'格線':['Grid','グリッド','격자'],'警報':['Alert','アラート','알림'],'價格警報':['Price alert','価格アラート','가격 알림'],'取消警報':['Remove alert','アラート解除','알림 해제'],
-'示範':['Demo','デモ','데모'],'即時':['Live','リアルタイム','실시간'],'休市中':['Market closed','市場休場中','휴장 중'],'離線':['Offline','オフライン','오프라인'],
+'示範':['Demo','デモ','데모'],'即時':['Live','リアルタイム','실시간'],'休市中':['Market closed','市場休場中','휴장 중'],'休市':['Closed','休場','휴장'],'離線':['Offline','オフライン','오프라인'],
 '新聞與財經日曆':['News & Calendar','ニュースと経済指標','뉴스 및 경제 캘린더'],'中文新聞':['News','ニュース','뉴스'],'財經日曆':['Calendar','経済指標カレンダー','경제 캘린더'],
 '外匯／黃金':['FX / Gold','為替・金','외환/금'],'全部財經':['All finance','全ての経済ニュース','전체 경제'],'高影響':['High','高','높음'],'中以上':['Medium+','中以上','중간 이상'],'全部':['All','すべて','전체'],
 '載入新聞中…':['Loading news…','ニュースを読み込み中…','뉴스 불러오는 중…'],'載入財經日曆中…':['Loading calendar…','経済指標を読み込み中…','캘린더 불러오는 중…'],'載入K線中…':['Loading chart…','チャートを読み込み中…','차트 불러오는 중…'],
@@ -965,7 +965,14 @@ function marginFor(sym,lots,price){const k=q2usd(sym);if(k==null)return null;ret
 const closePx=p=>p.side==='buy'?bid(p.sym):ask(p.sym);
 const netPL=(p,c)=>{const v=pnl(p,c);return v==null?null:v+(p.swap||0)};
 function acct(){let fl=0,mg=0;for(const p of S.pos){fl+=netPL(p,closePx(p))||0;mg+=p.margin}const eq=S.bal+fl;return{fl,mg,eq,free:eq-mg,lvl:mg?eq/mg*100:null}}
-function marketOpen(){if(demo())return true;const d=new Date(),w=d.getUTCDay(),h=d.getUTCHours();return!(w===6||(w===5&&h>=22)||(w===0&&h<22))}
+/* 交易時段：外匯週五 17:00～週日 17:00（紐約時間，自動處理夏令時間）休市；黃金、白銀另有每日 17:00～18:00 的休息時段 */
+const NYF=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',hourCycle:'h23'}),NYW={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+function nyAt(ms){let w=0,h=0;for(const q of NYF.formatToParts(new Date(ms))){if(q.type==='weekday')w=NYW[q.value];else if(q.type==='hour')h=+q.value%24}return{w,h}}
+const isMetal=sym=>/^XA[GU]\//.test(sym||'');
+function closedAt(sym,ms){const{w,h}=nyAt(ms);if(w===6||(w===5&&h>=17)||(w===0&&h<17))return true;return isMetal(sym)&&h===17}
+function marketOpen(sym){if(demo())return true;return!closedAt(sym||S.sym,Date.now())}
+// 整根K線都落在休市時段內的（例如休市期間的平盤假K線）直接移除；日線以上不處理
+function cleanBars(sym,tf,bars){const sec=tfSec(tf);if(sec>=86400)return bars;return bars.filter(b=>!(closedAt(sym,b.t*1000)&&closedAt(sym,(b.t+sec)*1000-1000)))}
 
 /* ================= 交易引擎 ================= */
 // 隔夜利息：每個交易日 UTC 21:00（台灣隔天 05:00）結算一次；週三那次（台灣週四早上）收三天，週末不結算
@@ -1087,7 +1094,7 @@ function parseT(s){const m=s.match(/(\d+)-(\d+)-(\d+)(?:[ T](\d+):(\d+):(\d+))?/
 async function getSeries(sym,tf,n){
   if(demo())return demoCandles(sym,tfSec(tf),n);
   const j=await td('time_series',{symbol:sym,interval:tf,outputsize:n,timezone:'UTC'},1);
-  return (j.values||[]).map(v=>({t:parseT(v.datetime),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).filter(b=>isFinite(b.c)).sort((a,b)=>a.t-b.t);
+  return cleanBars(sym,tf,(j.values||[]).map(v=>({t:parseT(v.datetime),o:+v.open,h:+v.high,l:+v.low,c:+v.close})).filter(b=>isFinite(b.c)).sort((a,b)=>a.t-b.t));
 }
 function demoCandles(sym,sec,n){
   n=Math.min(n,600);let c=px[sym]?px[sym].mid:DEMO_BASE[sym];const now=Math.floor(Date.now()/1000/sec)*sec,vol=c*0.0004*Math.sqrt(sec/60),out=[];
@@ -1126,7 +1133,7 @@ async function loadChart(force){
   }catch(e){if(e.net)netHelp();if(seq===loadSeq){C.msg=e.message;draw()}setStatus(e.rate?'wait':'err',e.message)}
 }
 function liveCandle(mid,t,quiet){
-  const d=C.data;if(!d.length)return;const sec=tfSec(S.tf),last=d[d.length-1],now=t/1000;
+  const d=C.data;if(!d.length)return;if(!demo()&&closedAt(S.sym,t))return;const sec=tfSec(S.tf),last=d[d.length-1],now=t/1000;
   if(sec<86400&&now>=last.t+sec){
     const nt=last.t+Math.floor((now-last.t)/sec)*sec;d.push({t:nt,o:mid,h:mid,l:mid,c:mid});
     if(!demo()&&Date.now()-lastResync>300000){lastResync=Date.now();resync()}
@@ -1239,6 +1246,12 @@ function draw(){
   if(J.sar){x.fillStyle='#d2a8ff';for(let i=i0;i<=i1;i++){const v=J.sar[i];if(v==null)continue;x.beginPath();x.arc(X(i),Y(v),Math.max(1.3,Math.min(2.6,C.barW*0.22)),0,7);x.fill()}}
   const axL=[];
   C.hits=[];drawShapes(x,{X,Y,xOfT,pw,mainH,sym,axL});
+  if(!demo()&&sec<86400){ // 休市標示：跳過的休市時段畫虛線＋「休市」，不畫平盤
+    x.save();x.setLineDash([4,4]);x.strokeStyle='#e3b34166';x.lineWidth=1;x.font=FNT(10);x.textAlign='center';
+    const ly=mainH-18*F,mark=xx=>{x.beginPath();x.moveTo(xx,0);x.lineTo(xx,ly);x.stroke();const tw=x.measureText(T('休市')).width+10;x.fillStyle='#2a2410';x.fillRect(xx-tw/2,ly,tw,15*F);x.fillStyle='#e3b341';x.fillText(T('休市'),xx,ly+7.5*F)};
+    for(let i=Math.max(1,i0);i<=i1;i++){const g=d[i].t-d[i-1].t;if(g>sec*1.5&&closedAt(sym,(d[i-1].t+sec)*1000+60000))mark(Math.round(X(i-0.5))+.5)}
+    if(!marketOpen(sym)&&i1===N-1){const xx=Math.round(X(N-0.5))+.5;if(xx<pw-4)mark(xx)}
+    x.restore()}
   if(S.showTr)drawTrades(x,{xOfT,Y,pw,sym});
   if(pend.length&&tool){x.fillStyle='#22d3ee';for(const q of pend){x.beginPath();x.arc(xOfT(q.t),Y(q.p),5,0,7);x.fill()}}
   x.restore();
