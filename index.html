@@ -590,6 +590,86 @@ html.snapOn #snapBar,html.snapOn #snapFrame{display:flex}
  #sheet.stDesktop .stDetail{overflow:auto;padding:16px 22px;min-width:0}
  #sheet.stDesktop .stDetail .stGrpT{font-size:1.1em;color:#edf5ff;margin:2px 0 9px}
 }
+
+/* Desktop trading workspace */
+#deskMode,#focusChart,.orderExtra summary,#ticketQuotes{display:none}
+@media (min-width:1000px) and (min-height:600px){
+  #app{font-family:Inter,"Segoe UI","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
+  #app>header{min-height:56px;padding:7px 14px;gap:clamp(8px,1.1vw,18px);background:#10192b;border-image:none;border-color:#283654}
+  #brand{flex:none;margin:0;padding-right:12px}
+  #hPx{display:flex;gap:9px;font-size:calc(13px*var(--fz,1))}
+  #hPx>div{display:none}
+  #hPx::before{font-size:calc(14px*var(--fz,1))}
+  #stat{flex:0 1 auto;min-width:0}
+  #acctBar{gap:0;white-space:nowrap}
+  #acctBar>div+div{margin-left:clamp(10px,1.5vw,24px)}
+  #acctBar small{margin-bottom:4px}
+  #deskMode,#focusChart{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:3px 9px;border:1px solid #354868;border-radius:7px;background:#14223a;color:#e4eeff;white-space:nowrap}
+  #deskMode{margin:0 7px}
+  #deskMode .tav{width:26px;height:26px}
+  #focusChart[aria-pressed=true]{border-color:var(--cy);color:var(--cy)}
+  #banner{padding:4px 12px}
+  main{grid-template-columns:clamp(174px,16vw,238px) minmax(0,1fr) clamp(252px,24vw,340px);grid-template-rows:minmax(0,1fr) auto clamp(126px,23vh,224px)}
+  main.big{grid-template-rows:minmax(0,1fr) auto min(45vh,460px)}
+  #vQuotes{min-width:0;background:#10192b}
+  .marketHead{position:sticky;top:0;z-index:2;padding:14px 12px 9px;background:#10192b;border-bottom:1px solid var(--line)}
+  .marketHead h2{margin:0 0 9px;font-size:calc(14px*var(--fz,1));color:#eef4ff}
+  .marketHead input{width:100%;padding:7px 8px;border:1px solid #354868;border-radius:6px;background:#0b1425;color:#eef4ff;font:inherit}
+  .marketLabels,.marketRow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px}
+  .marketLabels{margin-top:9px;color:#a8b9d6;font-size:calc(10px*var(--fz,1))}
+  #vQuotes .marketRow{width:100%;text-align:left;min-height:48px}
+  #vQuotes .marketRow[hidden]{display:none}
+  .marketRow .num{display:grid;grid-template-columns:max-content max-content;justify-content:end;column-gap:7px;font-size:calc(11px*var(--fz,1))}
+  .marketRow .sm{font-size:calc(10px*var(--fz,1))}
+  #marketEmpty,.marketRefresh{padding:10px 12px}
+  #marketEmpty{color:var(--mut)}
+  #vChart{background:#0a1222}
+  #ctabsRow{min-width:0}
+  #tools{align-items:center;gap:5px}
+  #dockTabs{gap:5px;align-items:center;min-width:0;overflow-x:auto;padding:0 6px;background:#10192b}
+  #dockTabs button{flex:none;white-space:nowrap;padding:8px 11px;font-size:calc(12px*var(--fz,1))}
+  #dockTabs b{margin-left:5px;color:var(--mut);font-size:.86em;font-variant-numeric:tabular-nums}
+  #vTrade,#vHist,#vNews,#vInfo{min-width:0;background:#0c1526}
+  .workLedger table{min-width:520px}
+  .workLedger .tb td,.workLedger .tb th{padding:8px 9px}
+  .workLedger .editTrade{padding:0;color:#9de7f4;text-align:left}
+  #side{padding:0;background:#10192b}
+  #side .deskCard{margin:0;border:0;border-radius:0;background:transparent;overflow:visible}
+  #side .deskTitle{justify-content:space-between;padding:12px;border-bottom:1px solid #283654}
+  #side .deskTitle::before{display:none}
+  #side .deskTitle small{font-size:.86em;letter-spacing:0;color:#a8c8ef}
+  #ticket{padding:11px 12px 8px}
+  #ticketQuotes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 8px}
+  #ticketQuotes button{padding:7px 4px;border:1px solid #394665;border-radius:7px;min-width:0;background:#0e172a;color:#dce8fc}
+  #ticketQuotes button[data-v=buy].on{border-color:#59dcca;background:#12323c}
+  #ticketQuotes button[data-v=sell].on{border-color:#fe9cae;background:#39243a}
+  #ticketQuotes strong{display:block;margin-top:4px;font-variant-numeric:tabular-nums;font-size:calc(14px*var(--fz,1))}
+  #ticket .deskSideProxy{display:none}
+  #ticket #oGo{min-height:40px;margin-top:9px}
+  #ticket #oErr:empty{display:none}
+  #ticket .f{margin:5px 0}
+  #ticket .f input{padding:8px}
+  #ticket #oInfo{margin:8px 0 0;background:#0e1829}
+  #ticket #oCosts{padding:0;border:0;background:none}
+  #ticket #oCosts:not(:empty){margin:7px 0;display:grid;gap:4px}
+  #ticket .orderExtra{margin-top:8px;border-top:1px solid #283654}
+  #ticket .orderExtra summary,#side .accountDetails summary{display:list-item;padding:8px 2px;color:#b4c8e5;cursor:pointer;font-weight:600}
+  #side .accountDetails{margin:3px 12px 0;border-top:1px solid #283654}
+  #acctBox{padding:0 0 8px}
+  #side .disc{font-size:calc(10px*var(--fz,1))}
+  .accountBroker{padding:7px 0;color:#a5bfdc;text-align:left}
+  body.novice .accountBroker,body.novice #marketRefresh{display:none}
+  main.chartFocus{grid-template-columns:0 minmax(0,1fr) 0;grid-template-rows:minmax(0,1fr) 0 0}
+  main.chartFocus #vQuotes,main.chartFocus #side,main.chartFocus #dockTabs,
+  main.chartFocus #vTrade,main.chartFocus #vHist,main.chartFocus #vNews,main.chartFocus #vInfo{display:none}
+  :is(#deskMode,#focusChart,#vQuotes,#dockTabs,#side,#vTrade) :is(button,input,summary):focus-visible,#deskMode:focus-visible,#focusChart:focus-visible{outline:2px solid #79e6f5;outline-offset:-2px}
+}
+@media (min-width:1000px) and (max-width:1199px) and (min-height:600px){
+  #acctBar{font-size:calc(11px*var(--fz,1))}
+  .marketLabels,#vQuotes .marketRow{grid-template-columns:minmax(0,1fr)}
+  .marketLabels span:last-child{text-align:right}
+  .marketRow .num{grid-template-columns:1fr 1fr;justify-content:stretch}
+}
 </style>
 </head>
 <body>
@@ -600,6 +680,7 @@ html.snapOn #snapBar,html.snapOn #snapFrame{display:flex}
     <button id="hSym"></button>
     <div id="hPx"><div><small>賣出 Bid</small><span id="hBid" class="num">—</span></div><div><small>買入 Ask</small><span id="hAsk" class="num">—</span></div></div>
     <div id="acctBar"></div>
+    <button id="deskMode"></button>
     <div id="stat"><span id="statTx"></span><span id="dot"></span></div>
     <button id="chatBtn" aria-label="聊天室"><b id="chatN" hidden></b></button>
     <button id="cloudBtn" aria-label="雲端同步" hidden><i id="cloudDot"></i></button>
@@ -611,7 +692,7 @@ html.snapOn #snapBar,html.snapOn #snapFrame{display:flex}
     <section class="view" id="vQuotes"></section>
     <section class="view" id="vChart">
       <div id="tbar"><div id="tbHead"><span>工具 TOOLS</span><button id="tbClose" aria-label="收起工具">›</button></div>
-      <div id="ctabsRow"><div id="ctabs"></div><div id="tools"><button id="drawBtn">✎<span class="tx"> 繪圖</span></button><button id="indBtn">ƒ<span class="tx"> 指標</span></button></div></div>
+      <div id="ctabsRow"><div id="ctabs"></div><div id="tools"><button id="drawBtn">✎<span class="tx"> 繪圖</span></button><button id="indBtn">ƒ<span class="tx"> 指標</span></button><button id="focusChart" aria-pressed="false">專注圖表</button></div></div>
       <div class="tbSub">時間週期</div><div id="tfs"></div><p class="tbHint">往右滑或點圖表即可收起；在圖表上點兩下可叫出週期圓盤。</p></div>
       <div id="tbShade"></div>
       <div id="cwrap"><canvas id="cv"></canvas><div id="wmark" data-noi18n aria-hidden="true"><b>HAIYI SIMULATION</b><em>© HAIYI</em><span id="wmTx"></span></div><div id="dbar"></div><button id="goLive">⇥ 最新</button><button id="edgeH" aria-label="開啟工具">‹</button><div id="dial" hidden></div><div id="snapFrame"></div><div id="snapBar"><button id="snapNo">取消</button><button id="snapGo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3"/></svg>擷取</button></div></div>
@@ -626,7 +707,10 @@ html.snapOn #snapBar,html.snapOn #snapFrame{display:flex}
     <section class="view" id="vInfo"></section>
     <section class="view" id="vNews"></section>
     <div id="dockTabs"></div>
-    <aside id="side"><section class="deskCard"><h2 class="deskTitle">下單 <small>ORDER</small></h2><div id="ticket"></div></section><section class="deskCard"><h2 class="deskTitle">帳戶 <small>ACCOUNT</small></h2><div id="acctBox"></div></section></aside>
+    <aside id="side" aria-label="模擬下單">
+      <section class="deskCard"><h2 class="deskTitle">模擬下單 <small id="ticketSym"></small></h2><div id="ticket"></div></section>
+      <details class="accountDetails"><summary>帳戶明細</summary><div id="acctBox"></div><button class="accountBroker" data-broker="1">券商官方入口 ↗</button></details>
+    </aside>
   </main>
   <nav id="nav"></nav>
   <div id="navShade"></div>
@@ -709,6 +793,34 @@ Object.assign(IC,CHAT_IC);
 const ico=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 for(const[id,k]of[['menuBtn','menu'],['chatBtn','talk'],['cloudBtn','cloud'],['bell','bell'],['gear','gear']]){const e=document.getElementById(id);if(e)e.insertAdjacentHTML('afterbegin',ico(k))}
 const I18N={
+'示範模式：目前是':['Demo mode: these are ','デモモード：現在は','데모 모드: 현재 '],'隨機產生的假行情':['randomly generated prices','ランダムに生成された仮の値動き','무작위로 생성된 가상 시세'],'。到右上角「設定」輸入 Twelve Data 金鑰後才是真實K線。':['. Enter a Twelve Data key in Settings (top right) to see real candles.','です。右上の「設定」で Twelve Data キーを入力すると実際のローソク足になります。','입니다. 오른쪽 위 「설정」에서 Twelve Data 키를 입력하면 실제 캔들이 표시됩니다.'],'示範模式':['Demo mode','デモモード','데모 모드'],'點擊下方空白處關閉・或把面板往上滑':['Tap the empty area below to close, or swipe the panel up','下の空白をタップして閉じる・パネルを上にスワイプ','아래 빈 곳을 눌러 닫거나 패널을 위로 밀기'],'你是交易新手，還是有經驗？':['Are you new to trading, or experienced?','取引は初めてですか？経験がありますか？','거래가 처음인가요, 경험이 있나요?'],'之後可以隨時在「設定 › 使用模式」切換。':['You can switch anytime in Settings › Mode.','あとで「設定 › 利用モード」でいつでも切り替えられます。','나중에 「설정 › 사용 모드」에서 언제든 바꿀 수 있습니다.'],'我是新手':["I'm new", '初心者です','처음이에요'],'精簡介面＋互動引導，從看圖、下單、設停損開始':['Simple screens with a guided tour: read a chart, place an order, set a stop loss','シンプルな画面＋ガイド付き：チャートの見方、注文、損切り設定から','간단한 화면+안내: 차트 보기, 주문, 손절 설정부터'],'我有經驗':["I'm experienced", '経験があります','경험이 있어요'],'完整專業介面：多圖表、技術指標、繪圖工具':['Full pro screens: multiple charts, indicators, drawing tools','フル機能：複数チャート、テクニカル指標、描画ツール','전체 화면: 여러 차트, 기술 지표, 그리기 도구'],'使用模式':['Mode','利用モード','사용 모드'],'新手版':['Beginner','初心者版','초보자 버전'],'精簡介面：3 個商品、市價下單、停損停利、水平線與趨勢線，附新手引導':['Simple screens: 3 symbols, market orders, stop loss / take profit, horizontal and trend lines, with a guided tour','シンプル画面：3銘柄、成行注文、損切り・利確、水平線とトレンドライン、ガイド付き','간단한 화면: 3개 종목, 시장가 주문, 손절·익절, 수평선과 추세선, 안내 포함'],'使用新手版':['Use Beginner','初心者版を使う','초보자 버전 사용'],'切換到精簡介面，使用自由練習帳戶':['Switch to simple screens with the free-practice account','シンプル画面に切り替え、フリー練習口座を使用','간단한 화면으로 바꾸고 자유 연습 계좌 사용'],'重看引導':['Replay the tour','ガイドをもう一度','안내 다시 보기'],'從頭跑一次互動式新手引導':['Run the guided tour again from the start','インタラクティブガイドを最初から','처음부터 안내를 다시 진행'],'API 金鑰教學':['API key video guide','API キーの取得方法','API 키 안내 영상'],'影片教你申請 Twelve Data 金鑰，看真實K線':['A video on getting a Twelve Data key for real candles','Twelve Data キーの取得方法を動画で説明','Twelve Data 키 발급 방법을 영상으로 안내'],'專業版':['Pro','プロ版','프로 버전'],'完整介面：多圖表、技術指標、繪圖、掛單':['Full screens: multiple charts, indicators, drawing, pending orders','フル機能：複数チャート、テクニカル指標、描画、指値・逆指値','전체 화면: 여러 차트, 기술 지표, 그리기, 지정가 주문'],'選擇練習方式':['Choose how to practice','練習方法を選ぶ','연습 방식 선택'],'自由練習':['Free practice','フリー練習','자유 연습'],'自由入金出金，不計段位':['Deposit and withdraw freely, no ranking','入出金自由、ランクなし','자유 입출금, 등급 없음'],'段位挑戰':['Rank challenge','ランクチャレンジ','등급 도전'],'固定資金、完成任務升級':['Fixed funds; complete tasks to rank up','固定資金、タスク達成でランクアップ','고정 자금, 과제 완료 시 승급'],'自由練習與段位挑戰是兩個獨立帳戶，切換前需先平倉、取消掛單。新手版使用自由練習帳戶。':['Free practice and the rank challenge are separate accounts. Close all positions and cancel pending orders before switching. Beginner mode uses the free-practice account.','フリー練習とランクチャレンジは別々の口座です。切り替える前に全ポジションを決済し、予約注文を取り消してください。初心者版はフリー練習口座を使います。','자유 연습과 등급 도전은 별도 계좌입니다. 전환 전에 모든 포지션을 청산하고 대기 주문을 취소하세요. 초보자 버전은 자유 연습 계좌를 사용합니다.'],'管理訂閱':['Subscription','サブスクリプション','구독 관리'],'目前方案':['Current plan','現在のプラン','현재 플랜'],'免費版':['Free','無料版','무료'],'升級方案':['Upgrade','アップグレード','업그레이드'],'你的方案':['Your plan','あなたのプラン','내 플랜'],'其他方案':['Other plans','その他のプラン','다른 플랜'],'推薦':['Recommended','おすすめ','추천'],'進階版':['Plus','プラス','플러스'],'給想更深入記錄與分享的練習者':['For learners who want deeper records and sharing','記録と共有をもっと深めたい方へ','기록과 공유를 더 깊이 하고 싶은 분께'],'價格即將公布':['Pricing coming soon','価格は近日発表','가격 곧 공개'],'方案確定前不會收取任何費用':['Nothing is charged until the plan is final','プラン確定まで料金は発生しません','플랜 확정 전에는 요금이 청구되지 않습니다'],'即將推出':['Coming soon','近日公開','곧 출시'],'收合福利 ▴':['Hide benefits ▴','特典を閉じる ▴','혜택 접기 ▴'],'查看所有福利 ▾':['See all benefits ▾','すべての特典を見る ▾','모든 혜택 보기 ▾'],'綜合歷史':['Combined history','統合履歴','통합 내역'],'歷史頁可切換「本模式／綜合」，同時查看自由練習與段位挑戰的紀錄，合併計算已實現損益':['Switch History between "This mode" and "Combined" to see free-practice and challenge trades together, with combined realized P/L','履歴で「このモード／統合」を切り替え、フリー練習とチャレンジの記録をまとめて表示し、確定損益も合算','내역에서 「현재 모드／통합」을 전환해 자유 연습과 도전 기록을 함께 보고 실현 손익도 합산'],'把調好的K線、指標與畫線擷取成圖片，分享到戰區':['Capture your chart, indicators and drawings as an image and share it in the Arena','チャート・指標・描画を画像にしてアリーナで共有','차트·지표·그림을 이미지로 캡처해 아레나에 공유'],'更多功能陸續加入':['More features on the way','機能を順次追加','기능이 계속 추가됩니다'],'新功能推出時，進階版會優先開放':['Plus members get new features first','新機能はプラス会員に先行公開','새 기능은 플러스에 먼저 제공'],'練習交易需要的完整基本功能':['Everything you need to practice trading','練習に必要な基本機能をすべて','연습에 필요한 기본 기능 전부'],'使用中':['Current','利用中','사용 중'],'免費':['Free','無料','무료'],'本模式':['This mode','このモード','현재 모드'],'綜合':['Combined','統合','통합'],'目前餘額':['Current balance','現在の残高','현재 잔고'],'預覽付費功能（測試用）':['Preview paid features (testing)','有料機能をプレビュー（テスト用）','유료 기능 미리보기(테스트)'],'幫助我們改進':['Help us improve','改善にご協力ください','개선에 도움 주기'],'前往真實券商':['Go to a real broker','実際の証券会社へ','실제 증권사로 이동'],'每月小額・搶先體驗':['Small monthly support · early access','少額の月額支援・先行体験','소액 월 후원 · 먼저 체험'],'未設定':['Not set','未設定','미설정'],'官方':['Official','公式','공식'],'新手':['Beginner','初心者','초보'],
+'市場報價':['Market quotes','市場気配値','시장 시세'],
+'搜尋商品':['Search instruments','銘柄を検索','종목 검색'],
+'賣價 ／ 買價':['Bid / Ask','売値 / 買値','매도 / 매수'],
+'找不到符合的商品':['No matching instruments','銘柄が見つかりません','일치하는 종목이 없습니다'],
+'更新全部報價':['Refresh all quotes','全気配値を更新','모든 시세 새로 고침'],
+'模擬下單':['Paper order','模擬注文','모의 주문'],
+'帳戶明細':['Account details','口座詳細','계좌 상세'],
+'券商官方入口 ↗':['Broker website ↗','業者の公式サイト ↗','브로커 공식 사이트 ↗'],
+'專注圖表':['Focus chart','チャートに集中','차트 집중 모드'],
+'返回工作台':['Back to workspace','ワークスペースに戻る','작업 공간으로 돌아가기'],
+'交易紀錄':['History','取引履歴','거래 내역'],
+'新聞與日曆':['News & calendar','ニュースとカレンダー','뉴스 및 일정'],
+'商品資訊':['Instrument details','銘柄情報','종목 정보'],
+'限價':['Limit','指値','지정가'],
+'停損掛單':['Stop entry','逆指値注文','스톱 진입 주문'],
+'停損（必填）':['Stop loss (required)','損切り（必須）','손절 (필수)'],
+'停利預設':['Take-profit presets','利確のプリセット','익절 프리셋'],
+'停損、停利與成本':['Stops and costs','損切り・利確とコスト','손절, 익절 및 비용'],
+'所需保證金':['Required margin','必要証拠金','필요 증거금'],
+'模擬買入':['Simulate buy','模擬買い注文','모의 매수'],
+'模擬賣出':['Simulate sell','模擬売り注文','모의 매도'],
+'送出限價買單':['Place buy limit','買い指値を送信','지정가 매수 주문'],
+'送出限價賣單':['Place sell limit','売り指値を送信','지정가 매도 주문'],
+'送出停損買單':['Place buy stop','買い逆指値を送信','스톱 매수 주문'],
+'送出停損賣單':['Place sell stop','売り逆指値を送信','스톱 매도 주문'],
+'目前沒有持倉。送出市價模擬單後，成交部位會顯示在這裡。':['No open positions. Market orders filled in the simulator appear here.','保有ポジションがありません。模擬成行注文の約定はここに表示されます。','보유 포지션이 없습니다. 모의 시장가 주문이 체결되면 여기에 표시됩니다.'],
+'目前沒有掛單。可在右側選擇限價或停損掛單。':['No pending orders. Choose Limit or Stop entry in the order ticket.','未約定注文がありません。注文パネルで指値または逆指値を選択できます。','대기 주문이 없습니다. 주문 패널에서 지정가 또는 스톱 주문을 선택하세요.'],
 '戰區':['Arena','アリーナ','아레나'],'公告':['Board','お知らせ','공지'],'聊天室':['Chat','チャット','채팅'],'擷取':['Capture','キャプチャ','캡처'],'擷取圖表':['Capture chart','チャートをキャプチャ','차트 캡처'],'戰績':['Results','戦績','전적'],'規範':['Rules','ルール','규칙'],'點擊輸入':['Type a message','メッセージを入力','메시지 입력'],'聊天規範':['Chat rules','チャットルール','채팅 규칙'],'戰績卡':['Result card','戦績カード','전적 카드'],'系統認證':['Verified','システム認証','시스템 인증'],'檢舉':['Report','通報','신고'],'複製文字':['Copy text','テキストをコピー','텍스트 복사'],
 '報價':['Quotes','気配値','시세'],'圖表':['Chart','チャート','차트'],'交易':['Trade','取引','거래'],'歷史':['History','履歴','내역'],'新聞':['News','ニュース','뉴스'],'資訊':['Info','情報','정보'],
 '設定':['Settings','設定','설정'],'通知':['Alerts','通知','알림'],'語言':['Language','言語','언어'],'選單':['Menu','メニュー','메뉴'],'雲端同步':['Cloud sync','クラウド同期','클라우드 동기화'],
@@ -872,7 +984,8 @@ function openPos(sym,side,lots,price,sl,tp,t,note){
 }
 function closePos(p,price,t,reason){
   const i=S.pos.indexOf(p);if(i<0)return;
-  rollPos(p,t);const g=pnl(p,price)||0,sw=p.swap||0,fee=p.fee||0,v=g+sw;S.pos.splice(i,1);S.bal=r2(S.bal+v);
+  const g0=pnl(p,price);if(g0==null){toast(`${p.sym} 缺少換算匯率，暫時無法結算，稍後會自動重試`,3500);return}
+  rollPos(p,t);const g=g0,sw=p.swap||0,fee=p.fee||0,v=g+sw;S.pos.splice(i,1);S.bal=r2(S.bal+v);
   S.hist.unshift({id:p.id,sym:p.sym,side:p.side,lots:p.lots,open:p.open,close:price,ot:p.t,ct:t,pnl:r2(v-fee),gross:r2(g),swap:r2(sw),fee,reason,sl:p.sl||null,tut:p.tut?1:undefined});
   save();
   const R={sl:'停損觸發',tp:'停利觸發',so:'保證金不足，強制平倉',manual:'已平倉',off:'離線期間觸發'};
@@ -1284,15 +1397,48 @@ function drawSheet(){
 
 /* ================= 介面 ================= */
 const mq=matchMedia('(min-width:1000px) and (min-height:600px)'),desk=()=>mq.matches,lq=matchMedia('(orientation:landscape) and (max-height:599px)'),land=()=>lq.matches;
-let view='vChart',histN=-1;
+let view='vChart',histN=-1,deskLedger='positions',marketQuery='',deskModeKey;
 const TABS=[['vQuotes','報價','quotes'],['vChart','圖表','chart'],['vTrade','交易','trade'],['vHist','歷史','history'],['vNews','新聞','news'],['vInfo','資訊','info']];
 function go(v){if(desk()&&(v==='vChart'||v==='vQuotes'))v=(view==='vChart'||view==='vQuotes')?'vTrade':view;view=v;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id===v));
   $('#nav').innerHTML=TABS.filter(t=>S.mode!=='novice'||NOV_TABS.includes(t[0])).map(t=>`<button data-v="${t[0]}" class="${t[0]===v?'on':''}" aria-label="${t[1]}"${t[0]===v?' aria-current="page"':''}><i>${ico(t[2])}</i><span>${t[1]}</span></button>`).join('');
   $('main').classList.toggle('big',desk()&&v==='vNews');if(v==='vChart'||desk())requestAnimationFrame(resize);rDock();render()}
-function rDock(){$('#dockTabs').innerHTML=[['vTrade',`交易（持倉 ${S.pos.length}／掛單 ${S.orders.length}）`],['vHist','歷史'],['vNews','新聞・財經日曆'],['vInfo','資訊']].filter(t=>S.mode!=='novice'||NOV_TABS.includes(t[0])).map(t=>`<button data-v="${t[0]}" class="${t[0]===view?'on':''}">${t[1]}</button>`).join('')}
-$('#dockTabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
+function rDock(){
+  if(!desk())return;
+  const tabs=[['vTrade','持倉','positions',S.pos.length],['vTrade','掛單','orders',S.orders.length],['vHist','交易紀錄'],['vNews','新聞與日曆'],['vInfo','商品資訊']];
+  const dock=$('#dockTabs');
+  if(!dock.children.length)dock.innerHTML=tabs.filter(t=>S.mode!=='novice'||NOV_TABS.includes(t[0])).map(([v,label,ledger,count])=>`<button data-v="${v}"${ledger?` data-ledger="${ledger}"`:''}>${label}${count==null?'':'<b></b>'}</button>`).join('');
+  for(const button of dock.children){
+    const ledger=button.dataset.ledger,active=button.dataset.v===view&&(!ledger||ledger===deskLedger);
+    button.classList.toggle('on',active);
+    button.setAttribute('aria-pressed',active);
+    if(ledger){
+      const count=String(ledger==='positions'?S.pos.length:S.orders.length);
+      if(button.lastElementChild.textContent!==count)button.lastElementChild.textContent=count;
+    }
+  }
+}
+$('#dockTabs').onclick=e=>{
+  const button=e.target.closest('button');
+  if(!button)return;
+  if(button.dataset.ledger)deskLedger=button.dataset.ledger;
+  go(button.dataset.v);
+};
+$('#focusChart').onclick=()=>{
+  const focus=$('main').classList.toggle('chartFocus');
+  $('#focusChart').setAttribute('aria-pressed',focus);
+  $('#focusChart').textContent=focus?'返回工作台':'專注圖表';
+};
+function rDeskMode(){
+  const tier=myTier(),key=S.mode+':'+tier;
+  if(key===deskModeKey)return;
+  deskModeKey=key;
+  const button=$('#deskMode');
+  button.innerHTML=tierAv(ME(),tier)+(S.mode==='novice'?'新手版':tierName(tier));
+  button.toggleAttribute('data-rank',tier!=='free');
+  button.toggleAttribute('data-modes',tier==='free');
+}
 function rAcct(){const a=acct(),c=v=>v>=0?'up':'dn',L=[['餘額',fM(S.bal)],['淨值',fM(a.eq)],['已用保證金',fM(a.mg)],['可用保證金',fM(a.free)],['保證金比例',a.lvl==null?'—':a.lvl.toFixed(0)+'%'],['浮動損益',fM(a.fl),c(a.fl)]];
-  $('#acctBar').innerHTML=[0,1,3,4,5].map(i=>`<div><small>${L[i][0]}</small><span class="${L[i][2]||''}">${L[i][1]}</span></div>`).join('');
+  $('#acctBar').innerHTML=(desk()?[1,3,5]:[0,1,3,4,5]).map(i=>`<div><small>${L[i][0]}</small><span class="${L[i][2]||''}">${L[i][1]}</span></div>`).join('');
   $('#acctBox').innerHTML=L.concat([['槓桿','1:'+S.lev]]).map(l=>`<div class="kv"><span>${l[0]}</span><span class="${l[2]||''}">${l[1]}</span></div>`).join('')}
 async function closeNow(p){if(!demo()){if(!marketOpen())return'休市中，無法平倉';try{await fetchPrices(neededSyms())}catch(e){return e.message}}
   if(!S.pos.includes(p))return null;const c=closePx(p);if(c==null)return'尚無報價';closePos(p,c,Date.now(),'manual');schedule();return null}
@@ -1307,7 +1453,7 @@ $('#ctabs').onclick=e=>{const c=e.target.closest('[data-c]');
   if(+b.dataset.i!==S.tab)showTab(+b.dataset.i)};
 function renderTfs(){$('#tfs').innerHTML=tfList().map(t=>`<button data-tf="${t[0]}" class="${t[0]===S.tf?'on':''}">${t[1]}</button>`).join('');const h=$('#hub');if(h)h.textContent=tfName(S.tf)}
 $('#tfs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='indBtn')return indSheet();S.tf=b.dataset.tf;S.tabs[S.tab].tf=S.tf;C.off=0;save();renderTfs();renderTabs();loadChart()};
-function setSym(sym){tool=null;pend=[];sel=null;updDbar();newsKey2='';S.sym=sym;S.tabs[S.tab]={sym,tf:S.tf};renderTabs();C.off=0;if(view==='vNews')setTimeout(rNews,0);['#oPrice','#oSL','#oTP'].forEach(i=>{const e=document.querySelector('#ticket '+i);if(e)e.value=''});save();loadChart();schedule();if(!demo()&&!px[sym])tick();renderLive()}
+function setSym(sym){tool=null;pend=[];sel=null;updDbar();newsKey2='';S.sym=sym;S.tabs[S.tab]={sym,tf:S.tf};renderTabs();C.off=0;if(view==='vNews')setTimeout(rNews,0);['#oPrice','#oSL','#oTP'].forEach(i=>{const e=document.querySelector('#ticket '+i);if(e)e.value=''});if(desk()&&O.tpMode==='manual')O.tpMode='off';save();loadChart();schedule();if(!demo()&&!px[sym])tick();renderLive()}
 function renderLive(){
   $('#hSym').textContent=S.sym+' ▾';$('#hBid').textContent=fP(S.sym,bid(S.sym));$('#hAsk').textContent=fP(S.sym,ask(S.sym));
   $('#qBid').textContent=fP(S.sym,bid(S.sym));$('#qAsk').textContent=fP(S.sym,ask(S.sym));
@@ -1315,7 +1461,7 @@ function renderLive(){
   else if(demo()){bn.style.display='block';bn.innerHTML='示範模式：目前是<b>隨機產生的假行情</b>。到右上角「設定」輸入 Twelve Data 金鑰後才是真實K線。';setStatus('demo','示範')}
   else if(!marketOpen()){bn.style.display='block';bn.textContent='外匯市場休市中（週末）。可看圖、掛單，市價單要等開盤。'}
   else bn.style.display='none';
-  if(desk()){$('#hPx').dataset.sym=S.sym;draw();rQuotes();rDock();rAcct();if(view==='vTrade')rTrade();else if(view==='vHist'&&histN!==S.hist.length)rHist();if(O.upd&&document.querySelector('#ticket #oInfo'))O.upd();return}
+  if(desk()){$('#hPx').dataset.sym=S.sym;draw();rQuotes();rDock();rAcct();rDeskMode();if(view==='vTrade')rTrade();else if(view==='vHist'&&histN!==S.hist.length)rHist();if(O.upd&&document.querySelector('#ticket #oInfo'))O.upd();return}
   if(land())rAcct();
   if(O.upd&&$('#shade').classList.contains('on')&&document.querySelector('#sheet #oInfo'))O.upd();
   if(view==='vChart')draw();else if(view!=='vInfo'&&view!=='vHist'&&view!=='vNews')render();
@@ -1456,8 +1602,42 @@ $('#vNews').onclick=e=>{
   if(tab){newsTab=tab.dataset.v;rNews()}
   else if(e.target.closest('#nwRefresh'))refreshOfficialNews();
 };
+function filterMarket(){
+  const normalized=value=>value.replace(/[\s/]/g,'').toLowerCase();
+  const query=normalized(marketQuery);
+  let count=0;
+  for(const row of $('#marketRows').children){
+    row.hidden=!normalized(row.dataset.s+' '+SYMS[row.dataset.s].name).includes(query);
+    if(!row.hidden)count++;
+  }
+  $('#marketEmpty').hidden=count>0;
+}
+function rMarketDesk(){
+  const panel=$('#vQuotes'),symbols=symList();
+  if(!$('#marketRows')){
+    panel.innerHTML=`<div class="marketHead"><h2>市場報價</h2><input id="marketSearch" type="search" aria-label="搜尋商品" placeholder="搜尋商品"><div class="marketLabels"><span>商品</span><span>賣價 ／ 買價</span></div></div>
+      <div id="marketRows">${symbols.map(sym=>`<button class="row marketRow" data-s="${sym}"><span class="g"><b>${sym}</b><span class="sm mut" style="display:block">${SYMS[sym].name}</span></span><span class="num"><span class="cs"></span><span class="cb"></span></span></button>`).join('')}</div>
+      <p id="marketEmpty" hidden>找不到符合的商品</p><div class="marketRefresh" id="marketRefresh"><button class="btn full" id="refAll">更新全部報價</button><p class="hint" id="marketCredits"></p></div>`;
+    $('#marketSearch').value=marketQuery;
+    $('#marketSearch').oninput=e=>{marketQuery=e.target.value;filterMarket()};
+    filterMarket();
+  }
+  for(const row of $('#marketRows').children){
+    const sym=row.dataset.s;
+    row.classList.toggle('cur',sym===S.sym);
+    row.setAttribute('aria-pressed',sym===S.sym);
+    row.querySelector('.cs').textContent=fP(sym,bid(sym));
+    row.querySelector('.cb').textContent=fP(sym,ask(sym));
+  }
+  $('#marketRefresh').hidden=demo();
+  if(!demo()){
+    const used=S.credits.day===new Date().toISOString().slice(0,10)?S.credits.n:0;
+    $('#marketCredits').textContent=`今日額度 ${used} / 800。每個商品更新需 1 點；平時自動更新目前商品及持倉、掛單商品。`;
+  }
+}
 function rQuotes(){
-  $('#vQuotes').innerHTML=(desk()?'<div class="ph">報價 MARKET WATCH</div>':'')+symList().map(s=>{const p=px[s];return`<div class="row${s===S.sym?' cur':''}" data-s="${s}"><div class="g"><b>${s}</b>${s===S.sym?'<span class="tag">圖表中</span>':''}<div class="sm mut">${SYMS[s].name}　點差 ${costOf(s).sp}${p&&!desk()?'　'+fT(p.t):''}</div></div>
+  if(desk())return rMarketDesk();
+  $('#vQuotes').innerHTML=symList().map(s=>{const p=px[s];return`<div class="row${s===S.sym?' cur':''}" data-s="${s}"><div class="g"><b>${s}</b>${s===S.sym?'<span class="tag">圖表中</span>':''}<div class="sm mut">${SYMS[s].name}　點差 ${costOf(s).sp}${p&&!desk()?'　'+fT(p.t):''}</div></div>
    <div class="num" style="text-align:right"><span class="cs">${fP(s,bid(s))}</span>　<span class="cb">${fP(s,ask(s))}</span></div></div>`}).join('')
    +(demo()?'':`<div style="padding:12px"><button class="btn full" id="refAll">更新全部報價（每個商品用 1 點額度）</button><p class="hint">為了節省免費額度，平常只會自動更新「圖表中的商品」和「有持倉／掛單的商品」。今日已用額度：${S.credits.day===new Date().toISOString().slice(0,10)?S.credits.n:0} / 800</p></div>`);
 }
@@ -1465,10 +1645,38 @@ $('#vQuotes').onclick=async e=>{if(e.target.id==='refAll'){const all=Object.keys
     if(!all.length)return toast('每分鐘額度已滿，請稍候');try{await fetchPrices(all);if(all.length<8)toast('額度有限，本次更新 '+all.length+' 個商品')}catch(err){toast(err.message)}rQuotes();return}
   const r=e.target.closest('.row');if(r){setSym(r.dataset.s);go('vChart')}};
 function rTradeDesk(){
-  const cls=v=>v>=0?'up':'dn',f=(s,v)=>v?fP(s,v):'—';
-  const rows=S.pos.map(p=>{const c=closePx(p),v=netPL(p,c);return`<tr data-p="${p.id}"><td>#${p.id}</td><td>${fT(p.t)}</td><td><b>${p.sym}</b></td><td class="${p.side==='buy'?'cb':'cs'}">${p.side==='buy'?'買 BUY':'賣 SELL'}</td><td>${p.lots}</td><td>${fP(p.sym,p.open)}</td><td>${f(p.sym,p.sl)}</td><td>${f(p.sym,p.tp)}</td><td>${fP(p.sym,c)}</td><td class="${v==null?'mut':cls(v)}"><b>${v==null?'—':fM(v)}</b></td><td><button class="x" data-close="${p.id}">平倉</button></td></tr>`}).join('')
-   +S.orders.map(o=>`<tr data-o="${o.id}"><td>#${o.id}</td><td>${fT(o.t)}</td><td><b>${o.sym}</b></td><td class="${o.type[0]==='b'?'cb':'cs'}">${o.type.toUpperCase()}</td><td>${o.lots}</td><td>${fP(o.sym,o.price)}</td><td>${f(o.sym,o.sl)}</td><td>${f(o.sym,o.tp)}</td><td>${fP(o.sym,px[o.sym]?px[o.sym].mid:null)}</td><td class="mut">掛單中</td><td><button class="x" data-del="${o.id}">取消</button></td></tr>`).join('');
-  $('#vTrade').innerHTML=chBanner()+(rows?`<table class="tb"><thead><tr><th>單號</th><th>時間</th><th>商品</th><th>方向</th><th>手數</th><th>價格</th><th>停損</th><th>停利</th><th>現價</th><th>損益</th><th>${S.pos.length>1?'<button class="x" id="closeAll">全部平倉</button>':''}</th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="empty">沒有持倉或掛單。用右側的下單面板開始練習；點一下列表中的訂單可以修改停損／停利。</div>')+'<button class="bkEntry" data-broker="1" style="max-width:420px">'+ico('feed')+'<span>前往真實券商下單<small>開啟你自選券商的官方 App／網頁</small></span><b>›</b></button>';
+  const panel=$('#vTrade');
+  const positions=deskLedger==='positions';
+  const data=positions?S.pos:S.orders;
+  if(!data.length){
+    const message=positions?'目前沒有持倉。送出市價模擬單後，成交部位會顯示在這裡。':'目前沒有掛單。可在右側選擇限價或停損掛單。';
+    if(panel.dataset.layout!==deskLedger+':empty'){
+      panel.dataset.layout=deskLedger+':empty';
+      panel.innerHTML=`<p class="empty">${message}</p>`;
+    }
+    return;
+  }
+  const cols=positions?['商品','方向','手數','進場價','現價','浮動損益']:['商品','類型','手數','掛單價','現價'];
+  const key=deskLedger+':'+data.map(p=>[p.id,p.price]).join('|');
+  if(panel.dataset.layout!==key){
+    panel.dataset.layout=key;
+    panel.innerHTML=`<div class="workLedger"><table class="tb"><thead><tr>${cols.map(label=>`<th scope="col">${label}</th>`).join('')}<th scope="col">${positions&&data.length>1?'<button class="x" id="closeAll">全部平倉</button>':'操作'}</th></tr></thead><tbody>
+      ${data.map(p=>`<tr ${positions?'data-p':'data-o'}="${p.id}"><td><button class="editTrade" aria-label="${positions?'編輯':'查看'} ${p.sym} #${p.id}">${p.sym} <small>#${p.id}</small></button></td>
+      <td class="${(positions?p.side:p.type.split(' ')[0])==='buy'?'cb':'cs'}">${positions?(p.side==='buy'?'買入':'賣出'):p.type.toUpperCase()}</td>
+      <td>${p.lots}</td><td>${fP(p.sym,positions?p.open:p.price)}</td><td class="livePrice"></td>${positions?'<td class="livePnl"></td>':''}
+      <td><button class="x" ${positions?'data-close':'data-del'}="${p.id}">${positions?'平倉':'取消'}</button></td></tr>`).join('')}
+      </tbody></table></div>`;
+  }
+  const rows=panel.querySelectorAll('tbody tr');
+  data.forEach((p,i)=>{
+    const price=positions?closePx(p):px[p.sym]?.mid;
+    rows[i].querySelector('.livePrice').textContent=fP(p.sym,price);
+    if(positions){
+      const value=netPL(p,price),cell=rows[i].querySelector('.livePnl');
+      cell.className='livePnl '+(value==null?'mut':value>=0?'up':'dn');
+      cell.textContent=value==null?'—':fM(value);
+    }
+  });
 }
 function rHistDesk(){
   histN=S.hist.length;const HD=histData(),H=HD.list,t=H.filter(h=>h.sym),w=t.filter(h=>h.pnl>0),l=t.filter(h=>h.pnl<0),net=t.reduce((s,h)=>s+h.pnl,0),gw=w.reduce((s,h)=>s+h.pnl,0),gl=-l.reduce((s,h)=>s+h.pnl,0);
@@ -1494,7 +1702,7 @@ function rTrade(){
 $('#vTrade').onclick=async e=>{
   if(e.target.id==='closeAll'){if(!demo()){if(!marketOpen())return toast('休市中，無法平倉');try{await fetchPrices(neededSyms())}catch(err){return toast(err.message)}}
     for(const p of S.pos.slice()){const c=closePx(p);if(c!=null)closePos(p,c,Date.now(),'manual')}schedule();render();return}
-  const cb=e.target.closest('[data-close]');if(cb){const p=S.pos.find(x=>x.id===+cb.dataset.close);if(p){cb.disabled=true;const m=await closeNow(p);if(m)toast(m);renderLive()}return}
+  const cb=e.target.closest('[data-close]');if(cb){const p=S.pos.find(x=>x.id===+cb.dataset.close);if(p){cb.disabled=true;try{const m=await closeNow(p);if(m)toast(m)}finally{cb.disabled=false;renderLive()}}return}
   const db=e.target.closest('[data-del]');if(db){const o=S.orders.find(x=>x.id===+db.dataset.del);if(o){S.orders.splice(S.orders.indexOf(o),1);save();schedule();toast('掛單已取消');renderLive()}return}
   const r=e.target.closest('[data-p],[data-o]');if(!r)return;if(r.dataset.p)posSheet(+r.dataset.p);else if(r.dataset.o)ordSheet(+r.dataset.o)};
 function rHist(){
@@ -1556,7 +1764,8 @@ function tpFor(sym,side,price,bps){
   return (buy?Math.ceil(target-1e-8):Math.floor(target+1e-8))/scale;
 }
 function orderSheet(side,el){
-  const preset=[0,10,20,30].includes(S.tpBps)?S.tpBps:S.tpM===0?0:10;
+  const defaultPreset=(el&&S.tpM==null)||S.tpM===0?0:10;
+  const preset=[0,10,20,30].includes(S.tpBps)?S.tpBps:defaultPreset;
   O={side,kind:'market',tpMode:preset>0?'auto':'off',tpBps:preset};let sym=S.sym;const modal=!el;
   const html=`<div class="seg" id="oSide"><button data-v="sell" class="s">賣出 SELL</button><button data-v="buy" class="b">買入 BUY</button></div>
   <div class="seg" id="oKind"><button data-v="market">市價</button><button data-v="limit">限價 Limit</button><button data-v="stop">停損單 Stop</button></div>
@@ -1571,6 +1780,36 @@ function orderSheet(side,el){
     sf.closest('.two').insertAdjacentHTML('afterend',`<div class="nvChips" id="nvSL"><span>停損距離</span>${[10,20,30].map(v=>`<button data-p="${v}">${v} 點</button>`).join('')}</div>`);
     R.querySelector('#nvLots').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;window.__nvLot=+b.dataset.l;R.querySelector('#oLots').value=b.dataset.l;R.querySelector('#oLots').dispatchEvent(new Event('input',{bubbles:true}))};
     R.querySelector('#nvSL').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;window.__nvSL=1;const pp=SYMS[sym].pip*(+b.dataset.p),v=O.side==='buy'?ask(sym)-pp:bid(sym)+pp;R.querySelector('#oSL').value=fP(sym,v);R.querySelector('#oSL').dispatchEvent(new Event('input',{bubbles:true}))}}
+  if(!modal){
+    const kind=el.querySelector('#oKind'),side=el.querySelector('#oSide');
+    side.classList.add('deskSideProxy');
+    side.insertAdjacentHTML('afterend',`<div id="ticketQuotes" aria-label="買賣方向">
+      <button data-v="sell">賣出<strong></strong></button><button data-v="buy">買入<strong></strong></button></div>`);
+    $('#ticketQuotes').onclick=e=>{
+      const btn=e.target.closest('button');
+      if(btn)side.querySelector(`[data-v="${btn.dataset.v}"]`).click();
+    };
+    kind.querySelector('[data-v=limit]').textContent='限價';
+    kind.querySelector('[data-v=stop]').textContent='停損掛單';
+    const stopRow=$('#oSL').closest('.two');
+    $('#oSL').placeholder='';
+    $('#oTP').placeholder='';
+    $('#oSL').previousElementSibling.textContent=chNeedSL()?'停損（必填）':'停損';
+    $('#oTP').previousElementSibling.textContent='停利';
+    $('#oErr').setAttribute('role','alert');
+    $('#tpRow').firstElementChild.textContent='停利預設';
+    $('#oGo').insertAdjacentHTML('afterend','<details class="orderExtra"><summary>停損、停利與成本</summary><div id="oCosts" class="num"></div></details>');
+    const extra=el.querySelector('.orderExtra'),costs=$('#oCosts');
+    extra.open=!!(chNeedSL()||S.mode==='novice'||O.tpMode==='auto');
+    extra.insertBefore(stopRow,costs);
+    if($('#nvSL'))extra.insertBefore($('#nvSL'),costs);
+    extra.insertBefore($('#tpRow'),costs);
+    if(chNeedSL()||S.mode==='novice'){
+      $('#oInfo').before(stopRow);
+      if($('#nvSL'))$('#oInfo').before($('#nvSL'));
+      if(S.mode==='novice')extra.open=false;
+    }
+  }
   const upd=()=>{if(!$('#oInfo'))return;sym=S.sym;document.querySelectorAll('#oSide button').forEach(b=>b.classList.toggle('on',b.dataset.v===O.side));document.querySelectorAll('#oKind button').forEach(b=>b.classList.toggle('on',b.dataset.v===O.kind));
     const market=O.kind==='market';
     $('#oPriceW').style.visibility=market?'hidden':'visible';
@@ -1585,25 +1824,37 @@ function orderSheet(side,el){
     if(pv!=null&&pr){if(sl)t+=`<br>停損距離 ${(Math.abs(pr-sl)/SYMS[sym].pip).toFixed(1)} 點 ≈ <span class="dn">${fM(-Math.abs(pr-sl)/SYMS[sym].pip*pv)}</span>`;if(tp)t+=`<br>停利距離 ${(Math.abs(tp-pr)/SYMS[sym].pip).toFixed(1)} 點 ≈ <span class="up">${fM(Math.abs(tp-pr)/SYMS[sym].pip*pv)}</span>`}
     if(!modal){
       const metric=(label,value)=>`<div class="orderMetric"><span>${label}</span><strong>${value}</strong></div>`;
-      t=metric('現價',fP(sym,cur))+metric('所需保證金',m==null?'—':fM(m))+metric('每點價值',pv==null?'—':fM(pv));
+      $('#ticketSym').textContent=sym;
+      for(const button of $('#ticketQuotes').children){
+        const buy=button.dataset.v==='buy',active=button.dataset.v===O.side;
+        button.classList.toggle('on',active);
+        button.setAttribute('aria-pressed',active);
+        button.lastElementChild.textContent=fP(sym,buy?ask(sym):bid(sym));
+      }
+      t=metric('現價',fP(sym,cur))+metric('所需保證金',m==null?'—':fM(m));
+      let costs=metric('每點價值',pv==null?'—':fM(pv));
       if(pv!=null){
-        t+=metric('開倉點差・'+cc.sp+' 點',`<span class="dn">${fM(-cc.sp*pv)}</span>`);
-        if(cc.cm)t+=metric('開倉手續費',`<span class="dn">${fM(-cc.cm*lots)}</span>`);
-        t+=metric('隔夜利息／晚',fM((O.side==='buy'?cc.swL:cc.swS)*lots));
+        costs+=metric('開倉點差・'+cc.sp+' 點',`<span class="dn">${fM(-cc.sp*pv)}</span>`);
+        if(cc.cm)costs+=metric('開倉手續費',`<span class="dn">${fM(-cc.cm*lots)}</span>`);
+        costs+=metric('隔夜利息／晚',fM((O.side==='buy'?cc.swL:cc.swS)*lots));
         if(pr&&sl)t+=metric('停損估計',`<span class="dn">${fM(-Math.abs(pr-sl)/SYMS[sym].pip*pv)}</span>`);
         if(pr&&tp)t+=metric('停利估計',`<span class="up">${fM(Math.abs(pr-tp)/SYMS[sym].pip*pv)}</span>`);
       }
+      $('#oCosts').innerHTML=costs;
     }
-    $('#oInfo').innerHTML=t;const g=$('#oGo');g.className='btn full '+(O.side==='buy'?'pri':'red');g.textContent=(O.kind==='market'?'以市價':'掛單：')+(O.side==='buy'?'買入':'賣出')+(O.kind==='market'?'':' '+O.kind.toUpperCase())};
+    $('#oInfo').innerHTML=t;const g=$('#oGo');g.className='btn full '+(O.side==='buy'?'pri':'red');g.textContent=modal?(O.kind==='market'?'以市價':'掛單：')+(O.side==='buy'?'買入':'賣出')+(O.kind==='market'?'':' '+O.kind.toUpperCase()):O.kind==='market'?'模擬'+(O.side==='buy'?'買入':'賣出'):'送出'+(O.kind==='limit'?'限價':'停損')+(O.side==='buy'?'買單':'賣單')};
   $('#oSide').onclick=e=>{const b=e.target.closest('button');if(b){O.side=b.dataset.v;if(O.tpMode==='manual'){O.tpMode='off';$('#oTP').value=''}upd()}};
   $('#tpRow').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m;S.tpBps=m;save();O.tpBps=m;O.tpMode=m>0?'auto':'off';if(!m)$('#oTP').value='';upd()};
   $('#oTP').addEventListener('input',()=>{O.tpMode=$('#oTP').value.trim()?'manual':'off'});
   $('#oKind').onclick=e=>{const b=e.target.closest('button');if(b){O.kind=b.dataset.v;if(O.kind!=='market'&&!$('#oPrice').value)$('#oPrice').value=fP(sym,O.side==='buy'?ask(sym):bid(sym));upd()}};
   (el||$('#sheet')).oninput=upd;O.upd=upd;upd();
-  $('#oGo').onclick=async()=>{const err=m=>{$('#oErr').textContent=m},lots=r2(num($('#oLots').value)||0),sl=num($('#oSL').value);let tp=num($('#oTP').value);
+  $('#oGo').onclick=async e=>{const button=e.currentTarget,error=$('#oErr'),submitted=O,submittedSym=sym,submittedSide=O.side;
+    const err=m=>{error.textContent=m},lots=r2(num($('#oLots').value)||0),sl=num($('#oSL').value);let tp=num($('#oTP').value);
     if(!(lots>=0.01&&lots<=100))return err('手數需在 0.01 到 100 之間');if(chNeedSL()&&!sl)return err(`段位挑戰 Lv${S.ch.lv} 規定：每一筆都要設定停損`);if(S.mode==='novice'){if(lots>1)return err('新手版單筆上限 1 手');if(!sl&&!O._noSL){O._noSL=1;return err('還沒設停損！價格往反方向走時，虧損不會自動停止。建議先設停損；確定不設的話，再按一次送出。')}}if(lots>(S.maxLots||5))return err(`超過你設定的單筆上限 ${S.maxLots||5} 手（可在右上角「設定」修改）`);S.lots=lots;$('#lotIn').value=lots;
     if(O.kind==='market'){
-      if(!demo()){if(!marketOpen())return err('市場休市中，無法以市價成交（可以改用掛單）');$('#oGo').disabled=true;try{await fetchPrices(neededSyms())}catch(e){$('#oGo').disabled=false;return err(e.message)}$('#oGo').disabled=false}
+      if(!demo()){if(!marketOpen())return err('市場休市中，無法以市價成交（可以改用掛單）');button.disabled=true;try{await fetchPrices(neededSyms())}catch(e){return err(e.message)}finally{button.disabled=false}
+        if(!button.isConnected||submitted!==O)return;
+        if(submittedSym!==sym||submittedSide!==O.side||O.kind!=='market')return err('訂單條件已變更，請確認後重新送出。')}
       const price=O.side==='buy'?ask(sym):bid(sym);if(price==null)return err('尚無報價，請稍候');
       if(O.tpMode==='auto')tp=tpFor(sym,O.side,price,O.tpBps);
       const e=checkStops(sym,O.side,price,sl,tp)||openPos(sym,O.side,lots,price,sl,tp,Date.now());if(e)return err(e);
@@ -1619,7 +1870,7 @@ function orderSheet(side,el){
       S.orders.push({id:S.nextId++,sym,type:O.side+' '+O.kind,lots,price,sl:sl||null,tp:tp||null,t:Date.now()});S.lastSeen[sym]=Date.now();
       toast('掛單已建立');
     }
-    save();schedule();err('');if(modal)closeSheet();else{$('#oSL').value='';if(O.tpMode!=='auto')$('#oTP').value='';if(O.kind!=='market')$('#oPrice').value='';renderLive()}};
+    save();schedule();err('');if(modal)closeSheet();else{$('#oSL').value='';if(O.tpMode!=='auto')$('#oTP').value='';if(O.kind!=='market')$('#oPrice').value='';deskLedger=O.kind==='market'?'positions':'orders';go('vTrade');renderLive()}};
 }
 function posSheet(id){
   const p=S.pos.find(x=>x.id===id);if(!p)return;const c=closePx(p),v=pnl(p,c);
@@ -1635,7 +1886,7 @@ function posSheet(id){
 function ordSheet(id){
   const o=S.orders.find(x=>x.id===id);if(!o)return;
   sheet(head(`掛單 #${o.id}　${o.sym}`)+`<p class="num"><b class="${o.type[0]==='b'?'cb':'cs'}">${o.type.toUpperCase()}</b>　${o.lots} 手 @ ${fP(o.sym,o.price)}${o.sl?'　SL '+fP(o.sym,o.sl):''}${o.tp?'　TP '+fP(o.sym,o.tp):''}</p><p class="hint">建立於 ${fT(o.t)}。價格碰到掛單價時會自動成交。</p><button class="btn red full" id="oDel">取消掛單</button>`);
-  $('#oDel').onclick=()=>{S.orders.splice(S.orders.indexOf(o),1);save();schedule();toast('掛單已取消');closeSheet()};
+  $('#oDel').onclick=()=>{const index=S.orders.indexOf(o);if(index<0)return closeSheet();S.orders.splice(index,1);save();schedule();toast('掛單已取消');closeSheet()};
 }
 function indSheet(){
   const ic=S.ic,MAC=['#e3b341','#bc8cff','#f778ba'],ck=(k,on)=>`<input type="checkbox" class="sw" data-k="${k}" ${on?'checked':''}>`,
@@ -1944,18 +2195,18 @@ function novApply(on){if(on){if(!S.icPro)S.icPro=JSON.parse(JSON.stringify(S.ic)
 let TUT=null;
 const TUT_STEPS=[
  {t:'歡迎來到新手練習',x:'用 3 分鐘學會看圖、下第一筆單。我們用「美元兌日圓 USD/JPY」示範。\n※ 這只是操作示範，不代表現在應該買或賣。',pre:()=>{if(S.sym!=='USD/JPY'){S.tabs[S.tab]={sym:'USD/JPY',tf:S.tf};setSym('USD/JPY')}go('vChart')}},
- {el:'#hSym',t:'這是 USD/JPY',x:'意思是「1 美元可以換多少日圓」。例如 155.000 就是 1 美元換 155 日圓。數字變大＝美元變貴。'},
+ {el:'#hSym',alt:'#hPx',t:'這是 USD/JPY',x:'意思是「1 美元可以換多少日圓」。例如 155.000 就是 1 美元換 155 日圓。數字變大＝美元變貴。'},
  {el:'#cwrap',t:'K 線',x:'每一根 K 線代表一段時間（上方可切換 15 分鐘、1 小時、4 小時、1 天）。綠色：這段時間價格上漲；紅色：下跌。上下細線是這段時間到過的最高、最低價。'},
  {el:'#qbar',alt:'#ticket',t:'賣價、買價與點差',x:'左邊是賣價、右邊是買價，買價永遠比賣價高一點點，差距叫「點差」，也就是交易成本。USD/JPY 的 1 點＝0.01，例如 155.000 → 155.010 就是 1 點。'},
  {el:'#cwrap',t:'均線（MA20）',x:'圖上那條黃色的線是「最近 20 根 K 線的平均價格」。K 線在線上方，代表近期價格比平均高；在下方則比平均低。它只是統計數字，不是買賣訊號。'},
  {el:'#drawBtn',t:'畫一條水平線',x:'請點「繪圖」。',wait:()=>!!document.querySelector('#sheet .tgrid')},
  {el:'#sheet .tgrid [data-t="hline"]',t:'選擇水平線',x:'水平線可以標出你在意的價位。請點「水平線」。',wait:()=>tool==='hline'},
  {el:'#cwrap',t:'放到圖上',x:'在 K 線區點一下，就會在那個價位畫出一條線。',pre:T=>{T.n0=drawsOf(S.sym).length},wait:T=>drawsOf(S.sym).length>T.n0},
- {el:'#qBuy',alt:'#ticket #oGo',t:'下第一筆單',x:'假設你認為美元會變貴，就按「買入」；認為會變便宜就按「賣出」。現在請點「買入」練習看看。\n※ 這只是操作示範，不代表現在應該買。',wait:()=>!!(document.querySelector('#sheet #oLots')||document.querySelector('#ticket #oLots'))},
+ {el:'#qBuy',alt:'#ticketQuotes [data-v=buy]',t:'下第一筆單',x:'假設你認為美元會變貴，就按「買入」；認為會變便宜就按「賣出」。現在請點「買入」練習看看。\n※ 這只是操作示範，不代表現在應該買。',wait:()=>!!(document.querySelector('#sheet #oLots')||document.querySelector('#ticket #oLots'))},
  {el:'#nvLots',t:'手數',x:'手數決定部位大小，越大賺賠都越多。新手先選最小的「0.01 手」。',pre:()=>{window.__nvLot=0},wait:()=>window.__nvLot===0.01},
  {el:'#nvSL',t:'停損',x:'停損是「最多願意虧到哪裡」，價格碰到就自動出場，避免越虧越多。請選「20 點」。',pre:()=>{window.__nvSL=0},wait:()=>window.__nvSL===1},
  {el:'#sheet #oGo',alt:'#ticket #oGo',t:'送出訂單',x:'確認手數、停損後，按下按鈕送出。',pre:T=>{T.ids=S.pos.map(p=>p.id)},wait:T=>{const n=S.pos.find(p=>!T.ids.includes(p.id));if(!n)return false;n.tut=1;T.pid=n.id;save();return true}},
- {el:'#nav [data-v="vTrade"]',alt:'#dockTabs [data-v="vTrade"]',t:'查看持倉',x:'請點「交易」，看看你剛剛下的單。',wait:()=>view==='vTrade'},
+ {el:'#nav [data-v="vTrade"]',alt:'#dockTabs [data-ledger="positions"]',t:'查看持倉',x:'請打開持倉列表，看看你剛剛下的單。',wait:()=>view==='vTrade'},
  {el:T=>T.pid&&(`#vTrade .row[data-p="${T.pid}"]`),alt:T=>T.pid&&(`#vTrade tr[data-p="${T.pid}"]`),t:'這就是你的持倉',x:'',dyn:T=>{const p=S.pos.find(q=>q.id===T.pid);if(!p)return '這筆練習單已經平倉了。';const c=closePx(p),v=netPL(p,c);return`${p.sym} ${p.side==='buy'?'買入':'賣出'} ${p.lots} 手\n．進場價 ${fP(p.sym,p.open)}，現價 ${fP(p.sym,c)}\n．停損 ${p.sl?fP(p.sym,p.sl):'未設定'}\n．浮動損益 ${v==null?'—':fM(v)}\n「浮動」的意思是還沒平倉，數字會跟著價格一直跳動；一開倉通常是小小的負數，因為先付了點差成本。`}},
  {el:T=>T.pid&&(`#vTrade [data-close="${T.pid}"]`),t:'平倉',x:'按「平倉」就會用現在的價格結束這筆交易，浮動損益會變成「已實現損益」，賺賠才算確定。請點亮起的「平倉」。',wait:T=>!S.pos.some(p=>p.id===T.pid)},
  {el:'#nav [data-v="vHist"]',alt:'#dockTabs [data-v="vHist"]',t:'交易紀錄',x:'請點「歷史」，每一筆交易的進出場價格和損益都會記在這裡。',wait:()=>view==='vHist'},
@@ -2055,9 +2306,12 @@ let tierFrameId=0;
 function tierAv(name,tier){
   const frame=tierFrames[tier]||tierFrames.free;
   const id='tierFrame'+(++tierFrameId);
-  const artwork=frame.replace(/\b(fx|well)(?=["\)])/g,(_,key)=>id+key);
+  const primary=LV[Number(tier)-1]?.c||FREE_C;
+  const highlight=({'1':'#ffc48a','2':'#edf4ff','3':'#fff09b','4':'#c6fff0','5':'#eadbff'})[tier]||primary;
+  const colored=frame.replace(/#00c7e6/gi,primary).replace(/#a23bff/gi,highlight);
+  const artwork=colored.replace(/\b(fx|well)(?=["\)])/g,(_,key)=>id+key);
   const ini=esc(String(name).replace(/^[^#]*#/,'').slice(0,2));
-  return `<svg viewBox="0 0 256 256" class="tav">${artwork}<text x="128" y="${tier==='free'?163:148}" text-anchor="middle" font-size="${tier==='free'?61:71}" font-weight="800" fill="#eef7ff" font-family="system-ui,sans-serif">${ini}</text></svg>`;
+  return `<svg viewBox="0 0 256 256" class="tav" aria-hidden="true" data-noi18n="">${artwork}<text x="128" y="${tier==='free'?163:148}" text-anchor="middle" font-size="${tier==='free'?61:71}" font-weight="800" fill="#eef7ff" font-family="system-ui,sans-serif">${ini}</text></svg>`;
 }
 function chFresh(lv){const cap=LV[lv-1].cap;return{bal:cap,pos:[],orders:[],hist:[{note:`段位挑戰 Lv${lv} ${LV[lv-1].n} 開始`,amt:cap,ct:Date.now()}],lev:30}}
 function chState(){if(!S.ch)S.ch={lv:1,startAt:Date.now(),peak:LV[0].cap,fails:0,xp:0,certs:[],done:{},guided:false};return S.ch}
@@ -2388,7 +2642,7 @@ if(!S.chatId){S.chatId=['霧狐','青鯊','夜鷹','藍鯨','銀隼','赤狐','�
 const ME=()=>S.chatId;
 function chHash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 /* 匿名頭像：依代號產生的電路紋六角徽章（不提供上傳照片） */
-function chAvatar(name,ring,tier){if(tier!=null)return tierAv(name,tier,ring);const h=chHash(name),hue=[188,262,205,290,170,230][h%6],hue2=(hue+60)%360,r=n=>(h>>n)&7;
+function chAvatar(name,ring,tier){if(tier!=null)return tierAv(name,tier);const h=chHash(name),hue=[188,262,205,290,170,230][h%6],hue2=(hue+60)%360,r=n=>(h>>n)&7;
   const lines=[0,1,2].map(i=>{const y=7+i*5+r(i*3)%3,x1=5+r(i*2+1),x2=19-r(i*2+5)%4;return`<path d="M${x1} ${y}h${((x2-x1)*.55).toFixed(1)}l2 ${i%2?2:-2}H${x2}" stroke="hsl(${hue} 90% 70%)" stroke-width="1" fill="none" opacity=".75"/><circle cx="${x2}" cy="${y+(i%2?2:-2)}" r="1.1" fill="hsl(${hue2} 90% 75%)"/>`}).join('');
   return`<svg viewBox="0 0 24 24"><defs><linearGradient id="g${h}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hue} 70% 22%)"/><stop offset="1" stop-color="hsl(${hue2} 60% 16%)"/></linearGradient></defs>
    <path d="M12 1.5 21.1 6.75v10.5L12 22.5 2.9 17.25V6.75z" fill="url(#g${h})" stroke="${ring||`hsl(${hue} 80% 60%)`}" stroke-width="${ring?1.4:.9}"/>${lines}
@@ -2535,7 +2789,7 @@ function chInit(){
 window.__fx={get S(){return S},rollPos,px,C,I,setPx,openPos,closePos,checkBar,acct,pnl,marginFor,bid,ask};
 (async function init(){
   if(demo()){for(const s in SYMS)if(!px[s])px[s]={mid:DEMO_BASE[s],t:Date.now()}}
-  const layout=()=>{O={};$('#ticket').innerHTML='';if($('#shade').classList.contains('on'))closeSheet();if(desk())orderSheet('buy',$('#ticket'));go(desk()?'vTrade':'vChart');renderLive()};
+  const layout=()=>{O={};$('#ticket').innerHTML='';$('#vQuotes').innerHTML='';$('#vTrade').removeAttribute('data-layout');if($('#shade').classList.contains('on'))closeSheet();if(desk())orderSheet('buy',$('#ticket'));go(desk()?'vTrade':'vChart');renderLive()};
   mq.addEventListener('change',layout);lq.addEventListener('change',()=>{renderLive();setTimeout(()=>{fitApp();resize()},80)});
   applyBrand();i18nInit();consentGate();modeInit();{const w=$('#wmTx');if(w)w.textContent=DL().short}renderTabs();renderTfs();layout();rBell();cloudInit();chInit();
   if(!demo())setStatus('wait','連線中…');
