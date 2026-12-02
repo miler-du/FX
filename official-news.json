@@ -1,10 +1,40 @@
 {
-  "at": 1796163987682,
+  "at": 1796233608401,
   "checked": {
-    "Fed": 1796163987682,
-    "ECB": 1796163987682
+    "Fed": 1796233608401,
+    "ECB": 1796233608401
   },
   "data": [
+    {
+      "src": "ECB",
+      "title": "Boris Vujčić: Effective macroprudential policy in an uncertain world",
+      "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+      "date": 1796232600000
+    },
+    {
+      "src": "ECB",
+      "title": "Philip R. Lane: Interview with Die Zeit",
+      "link": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261202~515cd68caf.en.html",
+      "date": 1796227200000
+    },
+    {
+      "src": "ECB",
+      "title": "Philip R. Lane: The euro yield curve: 2026 versus 2019",
+      "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_1~29936d0754.en.html",
+      "date": 1796223600000
+    },
+    {
+      "src": "ECB",
+      "title": "ECB publishes new digital euro progress report",
+      "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
+      "date": 1796202000000
+    },
+    {
+      "src": "ECB",
+      "title": "Christine Lagarde: Why financial literacy matters for Europe’s future",
+      "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202~325cf9f695.en.html",
+      "date": 1796200800000
+    },
     {
       "src": "Fed",
       "title": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
@@ -90,18 +120,6 @@
       "date": 1795518000000
     },
     {
-      "src": "ECB",
-      "title": "Philip R. Lane: Climate change and monetary policy",
-      "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261123~b5816801a0.en.pdf",
-      "date": 1795444200000
-    },
-    {
-      "src": "ECB",
-      "title": "ECB expands acceptance of DLT-based assets as eligible Eurosystem collateral",
-      "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261123~76b6f57b74.en.html",
-      "date": 1795428000000
-    },
-    {
       "src": "Fed",
       "title": "Federal Reserve announces College Fed Challenge winners",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
@@ -114,12 +132,6 @@
       "date": 1795186800000
     },
     {
-      "src": "ECB",
-      "title": "Christine Lagarde: Acting in time",
-      "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261120~e52bcc4db2.en.html",
-      "date": 1795163400000
-    },
-    {
       "src": "Fed",
       "title": "Federal Reserve Board issues enforcement action with former employee of First Security Bancorp",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261119a.htm",
@@ -130,18 +142,6 @@
       "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
       "date": 1795028400000
-    },
-    {
-      "src": "ECB",
-      "title": "Boris Vujčić: Financial Stability Review - November 2026",
-      "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261118~86f1e8147e.en.pdf",
-      "date": 1794992400000
-    },
-    {
-      "src": "ECB",
-      "title": "Risks from AI valuations, fiscal imbalances and geoeconomic tensions weigh on financial stability outlook",
-      "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261118~83c5c60158.en.html",
-      "date": 1794992400000
     },
     {
       "src": "Fed",
