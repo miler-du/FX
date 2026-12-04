@@ -1,10 +1,16 @@
 {
-  "at": 1796378070961,
+  "at": 1796410356381,
   "checked": {
-    "Fed": 1796378070961,
-    "ECB": 1796378070961
+    "Fed": 1796410356381,
+    "ECB": 1796410356381
   },
   "data": [
+    {
+      "src": "ECB",
+      "title": "Philip R. Lane: The next decade of the EU’s economic governance framework: the role of independent fiscal institutions (IFIs)",
+      "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204_1~02a5cfc894.en.pdf",
+      "date": 1796389200000
+    },
     {
       "src": "ECB",
       "title": "Boris Vujčić: The AI opportunity for the euro area and the ECB",
@@ -106,12 +112,6 @@
       "title": "ECB and Sveriges Riksbank conclude agreement for Sweden to join T2",
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261125_1~6333a90f3a.en.html",
       "date": 1795627800000
-    },
-    {
-      "src": "ECB",
-      "title": "Card payments edge past cash in shops; euro area consumers want both",
-      "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261125~26d1ade228.en.html",
-      "date": 1795600800000
     },
     {
       "src": "Fed",
